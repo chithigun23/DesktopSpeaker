@@ -46,3 +46,12 @@ Once those are closed, the board is viable as a first prototype. Two residual ri
 - `kicad-cli pcb drc` (KiCad 10.0.6) on RT-15H: 9 unconnected (matches the GUI README list) and 199 `lib_footprint_issues` from the broken library link (blocker 3). No other violations.
 - Pour coverage per layer and net, In1 GND hole scan, analog/I2S/USB reference-plane sampling every 0.5 mm, nearest switching copper per analog net, same-layer aggressor coupling within 0.75 mm, nearest decoupling capacitor per supply pin, vias inside exposed pads, output and power track widths, and distances between analog and switching parts.
 - Not checked here: signal integrity simulation, impedance (USB FS tolerates ±20 %), thermal simulation, and anything that needs hardware.
+
+## Changes applied (board RT-16, 2026-12-12)
+
+Work folder `pcb/work-rt16/` (README there has the details and rebuild steps). `RT-16.kicad_pcb`: DRC 0 violations, 9 unconnected (unchanged).
+
+- **Blocker 3 (library link): fixed.** `pcb/gui-finish/fp-lib-table` now points to the project library by a relative path (`${KIPRJMOD}/../../../DesktopSpeaker-kicad/kicad-library/footprint`) and the git symlink is removed, so the folder opens on Windows, macOS and Linux. `kicad-cli` DRC: 0 `lib_footprint_issues`.
+- **C2: partly done.** C317 and C318 (100 uF 25 V EEHZA1E101XP, same part as C275) added to the schematic and board, onto the main In2 PVDD plane: C317 22 mm from U6 (was 57 mm to C275), C318 26 mm from U7 (was 35 mm). The 10 mm target is not reachable without moving parts: a search of every site within 36 mm (`place16.py`) found nothing closer with a free courtyard and clear copper. BOM files updated. Check the 7.7 mm height against the enclosure in CAD v16 before ordering.
+- **C3: done.** One 0.5/0.2 GND via at the centre of the U10 exposed pad; paste re-windowed (4 panes, 60 %) on the board and in the library footprint.
+- **Blocker 1 (9 open connections): not done.** All nine still fail in the router, also with relaxed rules (rows 6/7 also with the slow control nets removed). Two of the RT-15 recipes conflict with copper that is on the board (row 1: AMP_PDN and the H1 pad; rows 6/7: the BT_AUDIO_R T-branch must go first). Corrected notes are in the work-folder README. Blocker 2 (teardrops, regen, adoption) waits for these.

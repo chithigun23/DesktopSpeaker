@@ -1,6 +1,8 @@
 # Finish the last 9 connections in the KiCad GUI (board RT-15H, 2026-11-03)
 
-Open `DesktopSpeaker-RT15H.kicad_pro` in this folder with KiCad 10 (close the other DesktopSpeaker project first: it has a lock file). The board is `DesktopSpeaker-RT15H.kicad_pcb`; its rules file and library link are already beside it (`kicad-library` is a link to the project library).
+Open `DesktopSpeaker-RT15H.kicad_pro` in this folder with KiCad 10 (close the other DesktopSpeaker project first: it has a lock file). The board is `DesktopSpeaker-RT15H.kicad_pcb`; its rules file and `fp-lib-table` are beside it (the table points to `DesktopSpeaker-kicad/kicad-library/footprint` by a relative path; the old `kicad-library` symlink was removed on 2026-12-12 because Windows checks it out as a text file).
+
+**2026-12-12: finish `../work-rt16/RT-16.kicad_pcb` instead.** It is this board plus the PVDD bulk caps C317/C318 and the U10 exposed-pad via (same 9 open connections; read `../work-rt16/README.md` first, it corrects rows 1, 6 and 7).
 
 State: DRC 0 violations, 9 unconnected (273 of 282 connections routed). Paste windows for the exposed pads, the LDO_3V3 stub fix and the footprint fixes are already applied. Teardrops are NOT yet generated (do that last, see below).
 
