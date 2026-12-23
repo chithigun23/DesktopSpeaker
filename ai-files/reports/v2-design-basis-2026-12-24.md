@@ -1,0 +1,92 @@
+# v2 design basis (2026-12-24)
+
+Why the v2 schematic (`DesktopSpeaker-v2-kicad/`) is the way it is. Prices are Mouser, one piece, AUD, 2026-12-24, unless stated. LCSC prices are converted at USD 1 = AUD 1.5393 (2026-12-23). Digi-Key could not be checked (the keys on this PC only return example data).
+
+## Decision
+Chithi chose the **4S pack on 2026-12-24**. It replaces the 1S4P decision of 2026-11-03. Same four 21700 cells, in series: 4S1P, 14.4 V nominal, 12 to 16.8 V, 5 Ah, about 72 Wh. The pack needs a 4S protection board **with cell balancing**, because the charger does not balance.
+
+## Supplies
+| Rail | Made by | On when | Feeds |
+|---|---|---|---|
+| SYS, 12 to about 17 V | charger BQ25798, from USB or battery | always | both amplifiers, both converters |
+| +3V3 | TPS62933 buck, 12 uA | always | MCU, radio, amplifier logic |
+| +5V | TPS62933 buck | MCU turns it on (`EN_5V`) | headphone supply, aux converter, relay, light |
+| +3V3A | LP5907, low noise | with +5V | headphone DAC, aux converter, plug detection |
+| +4V5 and -4V5 | LM27762 | `HP_EN` | headphone buffer |
+
+The 5 V boost converters, load switches, USB data switch, fuel gauge and always-on 3.0 V supply of v1 are gone. The charger measures the battery instead of a fuel gauge.
+
+**Charger:** BQ25798 at A$9.51 instead of BQ25792 at A$24.20: same family and pinout, both in stock. PROG = 27.0k (4 cells, 750 kHz, 2.2 uH). It charges at 1 A with no firmware running. The input is held to about 0.5 A until the MCU has read the USB source and lifts the limit by I2C.
+
+## Protection on the power input
+The rule is an eFuse plus reverse-polarity protection. What is used, and why:
+- **USB side:** the PD chip has back-to-back switches (no reverse current) and overvoltage lockout, the charger limits its input current, and a TVS2200 and a Schottky hold VBUS. An eFuse would repeat all of that.
+- **Battery side:** current flows both ways through one lead, so an eFuse cannot be used. Instead: a 7 A fuse for short circuits, a P-channel transistor (SI7101DN) for a reversed pack, and the pack's own board for over-current.
+- **Slow start:** closing the rocker charges about 500 uF. Without a limit that is tens of amps through the charger chip, which allows 10 A peak. A second SI7101DN ramps it at about 1.1 V/ms: 0.6 A for 15 ms, about 10 W at the start (the data sheet allows about 50 W for that time). Calculated, not simulated.
+- **Two-pole rocker:** the second pole switches the slow-start gate and the thermistor's return. With the rocker off the charger sees "too cold" and does not try to charge the empty capacitors when USB is plugged in. That needs no firmware. The pack's thermistor therefore needs **its own two wires**.
+- **Limit 1:** the reverse-polarity transistor blocks a reversed pack only while the charger side is discharged. With USB plugged in, or just after, only the fuse acts. Connect a new pack with USB unplugged and the rocker off. The plug is keyed, so it takes a wrongly wired pack.
+- **Limit 2:** the charger chip carries 6 A RMS from the battery. The 7 A fuse does not protect the range just above that, so firmware must cap amplifier power, and the pack board's trip point must suit.
+- **Plug-in ring:** the charger's BAT pin stands 20 V. A pack plugged in with the rocker already on, into ceramic capacitors alone, rings to about 30 V (calculated). A 100 uF electrolytic holds it to 17 to 19 V for 0.3 to 1 uH of lead. Measure it on the first board.
+
+## Standby current (calculated, typical)
+| Part | uA |
+|---|---|
+| Charger, battery only | 17 |
+| Two amplifiers, supply pin | 16 |
+| Two amplifiers, logic (about 5), and MCU in Standby (about 4) | about 9 |
+| 3.3 V buck, and the 5 V buck while off | 14 |
+| Gate resistors of the two battery transistors | 9 |
+| **Total** | **about 65** (goal: under 100) |
+
+Not in the total: leakage of the five 100 uF electrolytics, which is not known. Measure standby after a day under voltage.
+
+The rocker switch disconnects the pack completely for storage. In Standby every MCU pin floats, so each enable line has its own pull-down: amplifiers, 5 V, radio, headphone supply, relay and DAC all stay off. The knob's pull-ups are on the switched supply, because a knob can rest with its contacts closed.
+
+## Audio clocks
+The MCU is the I2S master for everything, from one 24 MHz crystal. Firmware trims the audio PLL to follow USB or the radio's buffer level, so there is no sample-rate converter. **To confirm in the STM32H503 reference manual before firmware starts:** that the PLL's fractional divider can be changed while it runs.
+
+| Bus | Out | In |
+|---|---|---|
+| I2S1 | left and right amplifier | radio |
+| I2S2 | woofer amplifier | aux converter |
+| I2S3 | headphone DAC | none |
+
+All MCU pin functions were checked against table 10 of the STM32H503 data sheet. The full list is `MCU` in `generator/sheets_logic.py`.
+
+**Crystal:** 8 pF load type on purpose. An 18 pF one needs about 2.8 mA/V to start; the MCU allows 1.5 mA/V.
+
+## Headphones (HD 660S2)
+PCM5102A, 470 ohm and 2.2 nF filter, OPA1688 inverting buffer (gain -1.02), 4.7 ohm, relay, then a 6.35 mm socket (NRJ6HF-1-AU) and the 3.5 mm socket in parallel. 2.1 V RMS into 300 ohm. The buffer inverts so that its inputs stay at 0 V: they only work up to 2 V below the positive supply, and a normal follower would pass that near full volume. Firmware inverts the data to match. With 32 ohm headphones the buffer runs out of current about 4 dB below full scale (about 50 mW), so firmware needs a low-impedance limit. The balanced 4.4 mm output is drawn but marked "not fitted": it doubles the voltage and needs a second buffer, relay and a panel socket.
+
+## Debug connectors
+MCU: TC2030-IDC (legged), because it holds itself on and the cable on the parts list is legged. The radio has no connector of its own: the MCU holds it in download mode and passes USB data through.
+
+## Parts to watch
+| Part | Status, 2026-12-24 |
+|---|---|
+| STM32H503RBT6 | 130 at Mouser |
+| LM27762DSSR | 120 at Mouser |
+| TPS7A2033, TLV75733 | 0 at Mouser, due January 2027. Replaced by LP5907MFX-3.3 (A$1.26, 104,978) |
+| PESD5V0S2BT | 0 at Mouser. 18,030 at LCSC (C49338, about A$0.12) |
+| 1977066-1 button | 0 at Mouser. 1,679 at LCSC (C2972219, A$1.22) |
+| SRP6060FA-100M (6 amplifier coils) | A$2.57 each. SRP5030TA-100M is A$1.51, due 2027-01-12 |
+| G6K-2F-Y-DC5 mute relay | A$7.13, the dearest small part. Kept, because it stops switch-on thumps reaching the headphones |
+
+| Rocker switch | Now needs two poles (DPST). Example: Apem MR210C2NBB, A$3.60, 5,262 at Mouser, 10 A at 125 V AC. Its rating at 17 V DC and its panel hole are not checked |
+
+## Independent review (2026-12-24)
+Two separate reviewers checked the circuit against the data sheets, one for power and one for audio and logic. They found no wrong pins, straps or dividers. Changed because of them: inverting headphone buffer, slow start, two-pole rocker, the USB-PD data line moved off PB4 (its pull-up after reset would feed the unpowered PD chip), aux filter 1 nF to 330 pF (was -1.3 dB at 20 kHz), two more MCU decoupling capacitors, a relay transistor specified for 3.3 V drive (AO3400A), and protection on the balanced option. These changes were checked by the generator's own checks, but not by a second review.
+
+## Firmware must
+1. Set PBTL on the woofer amplifier (0x4D, register 0x02 bit 2) and read it back before it leaves deep sleep, and after every PDN or supply reset. It starts in stereo mode, which would short its two halves.
+2. Turn on `EN_5V`, wait for +3V3A, then start I2S2 and I2S3 and set `HP_EN`, `DAC_UNMUTE`, and `HP_RELAY` last. Reverse the order before standby.
+3. Keep the battery current under 6 A RMS.
+4. Invert the headphone data, and limit the level for 32 ohm headphones.
+5. Turn off the charger's automatic battery discharge (EN_AUTO_IBATDIS).
+
+## Not verified
+- Nothing is built or simulated. The converters, plug-in ring and headphone stability need bench tests.
+- The fuse's 300 A DC breaking rating is from a distributor listing. Check it against the short-circuit current of the pack that is ordered.
+- 3D models are missing for 7 footprints (KiCad names files it does not ship). They are needed before the PCB can be called finished.
+- Contact current of the 6-way battery and rocker connectors with 22 AWG wire: two contacts share up to 6 A. Check Molex's table before the layout.
+- Confirm in the reference manual whether pull-ups stay active in Standby.

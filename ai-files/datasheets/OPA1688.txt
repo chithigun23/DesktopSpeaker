@@ -1,0 +1,2287 @@
+                                                                                                                                                 OPA1688
+
+                                                                                                                         SBOS724A ­ SEPTEMBER 2015 ­ REVISED JUNE 2022
+
+                 OPA1688 36-V, Single-Supply, 10-MHz, Rail-to-Rail Output,
+                          SoundPlusTM Audio Operational Amplifier
+
+1 Features                                                    3 Description
+
+· THD+N, 50 mW, 32 , 1 kHz, ­109 dB                           The OPA1688 36-V, single-supply, low-noise
+· Wide supply range:                                          SoundPlusTM audio operational amplifier is capable of
+                                                              operating on supplies ranging from 4.5 V (±2.25 V) to
+    ­ 4.5 V to 36 V, ±2.25 V to ±18 V                         36 V (±18 V). This latest addition of a high-voltage
+· Low offset voltage: ±0.25 mV                                audio operational amplifier in conjunction with the
+· Low offset drift: ±0.5 µV/°C                                OPA16xx devices provide a family of bandwidth,
+· Gain bandwidth: 10 MHz                                      noise, and power options to meet the needs of a wide
+· Low input bias current: ±10 pA                              variety of applications. The OPA1688 is available in
+· Low quiescent current: 1.6 mA per amplifier                 a WSON micropackage, and offers low offset, drift,
+· Low noise: 8 nV/Hz                                          and quiescent current. This device also offers wide
+· EMI- and RFI-filtered inputs                                bandwidth, fast slew rate, and high output current
+· Input range includes negative supply                        drive capability.
+· Input range operates to positive supply
+· Rail-to-rail output                                         Unlike most op amps that are specified at only one
+· High common-mode rejection: 120 dB                          supply voltage, the OPA1688 is specified from 4.5 V
+· Packages:                                                   to 36 V. Input signals beyond the supply rails do not
+                                                              cause phase reversal. The input can operate 100 mV
+    ­ Industry-standard SOIC-8                                below the negative rail and within 2 V of the top rail
+    ­ micro WSON-8                                            during normal operation. Note that this device can
+                                                              operate with full rail-to-rail input 100 mV beyond the
+2 Applications                                                top rail, but with reduced performance within 2 V of
+                                                              the top rail.
+· Professional microphones and wireless systems
+· Professional audio mixer and control surface                The OPA1688 is specified from ­40°C to +85°C.
+· Guitar amp and other music instrument amps
+· A/V receiver                                                             Device Information
+· Bookshelf stereo system
+· Professional audio amplifier (rack mount)                   PART NUMBER            PACKAGE(1)           BODY SIZE (NOM)
+· DJ equipment
+· Turntable                                                   OPA1688        SOIC (8)                     4.90 mm × 3.91 mm
+· Special function module                                                    WSON (8)                     3.00 mm × 3.00 mm
+
+                                                              (1) For all available packages, see the orderable addendum at
+                                                                      the end of the data sheet.
+
+                                       C1                     1                                               -40
+                                      47pF
+     +
+                                                                                                            Total Harmonic Distortion + Noise (%)ROUTR1¢R2£0.1-60
+                                                                                                                                                                                                             Total Harmonic Distortion + Noise (dB)VAC768750
+
+                                      ­5 V                                           Inverting
+                                      ­
+                                      + + OPA1688  Headphone  0.01                                            -80
+                                      5V           Output
+
+VDC        VAC           R3                                            Noninverting
+           ROUT        768
+                             ¡                                             16- Load
+                                                              0.001                                           -100
+
+                 ROUT             R4  C2                                   32- Load
+                             750      47pF
+Audio DAC                                                                  128- Load
+
+                                                              0.0001                                          -120
+
+Headphone Amplifier Circuit Configuration                     0.001        0.01       0.1              1  10
+
+                                                                                     Amplitude (VRMS)              C004
+
+                                                                       Superior THD Performance
+
+                                                              (f = 1 kHz, BW = 80 kHz, VS = ±5 V)
+
+An IMPORTANT NOTICE at the end of this data sheet addresses availability, warranty, changes, use in safety-critical applications,
+intellectual property matters and other important disclaimers. PRODUCTION DATA.
+OPA1688                                                                                         www.ti.com
+
+SBOS724A ­ SEPTEMBER 2015 ­ REVISED JUNE 2022
+
+                                               Table of Contents
+
+1 Features............................................................................1  9 Applications and Implementation................................ 22
+2 Applications..................................................................... 1       9.1 Application Information............................................. 22
+3 Description.......................................................................1       9.2 Typical Application.................................................... 22
+4 Revision History.............................................................. 2
+5 Device Comparison Table...............................................3                10 Power Supply Recommendations..............................26
+6 Pin Configuration and Functions...................................3                    11 Layout........................................................................... 27
+7 Specifications.................................................................. 4
+                                                                                            11.1 Layout Guidelines................................................... 27
+   7.1 Absolute Maximum Ratings........................................ 4                   11.2 Layout Example...................................................... 27
+   7.2 ESD Ratings............................................................... 4      12 Device and Documentation Support..........................28
+   7.3 Recommended Operating Conditions.........................4                           12.1 Device Support....................................................... 28
+   7.4 Thermal Information....................................................4             12.2 Documentation Support.......................................... 28
+   7.5 Electrical Characteristics.............................................5             12.3 Receiving Notification of Documentation Updates..28
+   7.6 Typical Characteristics................................................ 7            12.4 Support Resources................................................. 28
+8 Detailed Description......................................................16              12.5 Trademarks............................................................. 29
+   8.1 Overview................................................................... 16       12.6 Electrostatic Discharge Caution..............................29
+   8.2 Functional Block Diagram......................................... 16                 12.7 Glossary..................................................................29
+   8.3 Feature Description...................................................17          13 Mechanical, Packaging, and Orderable
+   8.4 Device Functional Modes..........................................19                  Information.................................................................... 29
+
+4 Revision History
+
+NOTE: Page numbers for previous revisions may differ from page numbers in the current version.
+
+Changes from Revision * (September 2015) to Revision A (June 2022)                              Page
+
+· Updated the numbering format for tables, figures, and cross-references throughout the document..................1
+· Added operating temperature to Recommended Operating Conditions table; moved from Electrical
+
+    Characteristics table........................................................................................................................................... 4
+· Deleted redundant power supply row from Electrical Characteristics table; content already listed in
+
+    Recommended Operating Conditions table........................................................................................................5
+· Deleted redundant specified temperature row from Electrical Characteristics table; content already listed in
+
+    Recommended Operating Conditions table........................................................................................................5
+· Deleted operating temperature row from Electrical Characteristics table; moved content to Recommended
+
+    Operating Conditions table................................................................................................................................. 5
+
+2  Submit Document Feedback                                                              Copyright © 2022 Texas Instruments Incorporated
+
+                                               Product Folder Links: OPA1688
+www.ti.com                                                                                                                       OPA1688
+
+                                                                                  SBOS724A ­ SEPTEMBER 2015 ­ REVISED JUNE 2022
+
+5 Device Comparison Table
+
+            DEVICE                QUIESCENT CURRENT       GAIN BANDWIDTH PRODUCT                  VOLTAGE NOISE DENSITY
+            OPA1688                             (IQ)                       (GBP)                                  (en)
+            OPA165x
+            OPA166x                         1650 µA                       10 MHz                              8 nV/Hz
+
+                                            2000 µA                       18 MHz                             4.5 nV/Hz
+
+                                            1500 µA                       22 MHz                             3.3 nV/Hz
+
+6 Pin Configuration and Functions
+
+            OUT A 1                              8 V+                             +IN A 1         8 -IN A
+             -IN A 2                             7 OUT B
+             +IN A 3                             6 -IN B                                       A
+                 V- 4                            5 +IN B
+                                                                                  V+ 2            7 OUT A
+
+                                                                                  V- 3            6 OUT B
+
+                                                                                               B
+
+                                                                                  +IN B 4         5 -IN B
+
+Figure 6-1. D (SOIC-8) Package, Top View                  Figure 6-2. DRG (WSON-8) Package, Top View
+
+                                                 Table 6-1. Pin Functions
+
+            PIN
+
+                     NO.
+
+   NAME        D            DRG   TYPE                                            DESCRIPTION
+­IN A       (SOIC)        (WSON)   Input
+­IN B                              Input
++IN A       2             8        Input         Inverting input, channel A
++IN B                              Input         Inverting input, channel B
+OUT A       6             5       Output         Noninverting input, channel A
+OUT B                             Output         Noninverting input, channel B
+V­          3             1       Power          Output, channel A
+V+                                Power          Output, channel B
+            5             4                      Negative (lowest) power supply
+                                                 Positive (highest) power supply
+            1             7
+
+            7             6
+
+            4             3
+
+            8             2
+
+Copyright © 2022 Texas Instruments Incorporated                                                   Submit Document Feedback                3
+
+                                                 Product Folder Links: OPA1688
+OPA1688                                                                                                                      www.ti.com
+
+SBOS724A ­ SEPTEMBER 2015 ­ REVISED JUNE 2022
+
+7 Specifications
+7.1 Absolute Maximum Ratings
+
+over operating free-air temperature range (unless otherwise noted)(1)
+
+   Supply voltage, VS       Voltage(2)            Common-mode                           MIN                           MAX    UNIT
+   Signal input pins        Current               Differential(4)                (V­) ­ 0.5    ±20 (40, single supply)         V
+   Output short circuit(3)                                                                                                     V
+   Temperature              Temperature range                                            ­55                   (V+) + 0.5      V
+                            Junction temperature                                         ­65                           ±0.5   mA
+                            Storage, Tstg                                                                               ±10
+                                                                                                                              °C
+                                                                                                    Continuous                °C
+                                                                                                                        150   °C
+                                                                                                                        150
+                                                                                                                        150
+
+(1) Stresses beyond those listed under Absolute Maximum Ratings may cause permanent damage to the device. These are stress
+        ratings only, which do not imply functional operation of the device at these or any other conditions beyond those indicated under
+        Recommended Operating Conditions. Exposure to absolute-maximum-rated conditions for extended periods may affect device
+        reliability.
+
+(2) Transient conditions that exceed these voltage ratings should be current limited to 10 mA or less.
+(3) Short-circuit to ground, one amplifier per package.
+(4) See Section 8.4.2 section for more information.
+
+7.2 ESD Ratings
+
+   V(ESD) Electrostatic discharge  Human-body model (HBM), per ANSI/ESDA/JEDEC JS-001(1)                           VALUE     UNIT
+                                   Charged-device model (CDM), per JEDEC specification JESD22-C101(2)              ±4000       V
+                                                                                                                   ±1000
+
+(1) JEDEC document JEP155 states that 500-V HBM allows safe manufacturing with a standard ESD control process.
+(2) JEDEC document JEP157 states that 250-V CDM allows safe manufacturing with a standard ESD control process.
+
+7.3 Recommended Operating Conditions
+
+over operating free-air temperature range (unless otherwise noted)                        MIN       NOM          MAX         UNIT
+                                                                                 4.5 (±2.25)                 36 (±18)          V
+Supply voltage, VS (V+ ­ V­)                                                                                                  °C
+Specified temperature                                                                     ­40                       85        °C
+Operating temperature                                                                     ­55                      125
+
+7.4 Thermal Information
+
+                                                                                                    OPA1688
+
+                            THERMAL METRIC(1)                                    D (SOIC)           DRG (WSON)               UNIT
+
+                                                                                 8 PINS                      8 PINS          °C/W
+                                                                                                                             °C/W
+   RJA       Junction-to-ambient thermal resistance                              116.1                       63.2            °C/W
+   RJC(top)  Junction-to-case (top) thermal resistance                                                                       °C/W
+   RJB       Junction-to-board thermal resistance                                             69.8           63.5            °C/W
+   JT        Junction-to-top characterization parameter                                                                      °C/W
+   JB        Junction-to-board characterization parameter                                     56.6           36.5
+   RJC(bot)  Junction-to-case (bottom) thermal resistance
+                                                                                              22.5           1.4
+
+                                                                                              56.1           36.6
+
+                                                                                              N/A            6.3
+
+(1) For more information about traditional and new thermal metrics, see the Semiconductor and IC Package Thermal Metrics application
+        report.
+
+4  Submit Document Feedback                                                                    Copyright © 2022 Texas Instruments Incorporated
+
+                                                  Product Folder Links: OPA1688
+www.ti.com                                                                                                                                OPA1688
+
+                                                                                           SBOS724A ­ SEPTEMBER 2015 ­ REVISED JUNE 2022
+
+7.5 Electrical Characteristics
+
+at TA = 25°C, VS = ±2.25 V to ±18 V, VCM = VOUT = VS / 2, and RL = 10 k connected to VS / 2 (unless otherwise noted)
+
+            PARAMETER                                   TEST CONDITIONS                    MIN             TYP        MAX UNIT
+
+AUDIO PERFORMANCE
+
+                                       G = 1, f = 1 kHz, VO = 3.5 VRMS , RL = 2 k                          0.00005%
+
+                                                                                                           ­126                   dB
+
+                                       G = 1, f = 1 kHz, VO = 3.5 VRMS , RL = 600                          0.000051%
+
+                                                                                                           ­126                   dB
+
+THD+N       Total harmonic distortion  G = 1, f = 1 kHz, PO = 10 mW, RL = 128                              0.000153%
+            + noise
+                                                                                                           ­116                   dB
+
+                                       G = 1, f = 1 kHz, PO = 10 mW, RL = 32                               0.000357%
+
+                                                                                                           ­109                   dB
+
+                                       G = 1, f = 1 kHz, PO = 10 mW, RL = 16                               0.000616%
+
+                                                                                                           ­104                   dB
+
+FREQUENCY RESPONSE
+
+GBP         Gain bandwidth product     G=1                                                                    10                  MHz
+SR                                     G=1                                                                      8                 V/µs
+            Slew rate                  VO = 1 VPP                                                                                 MHz
+            Full-power bandwidth(1)    VIN × gain > VS                                                       1.3                   ns
+                                                                                                            200
+            Overload recovery time     f = 1 kHz                                                                                   dB
+                                                                                                           ­120
+            Channel separation
+            (dual)
+
+tS          Settling time              To 0.1%, V S = ±18 V, G = 1, 10-V step                              3                      µs
+NOISE
+
+En          Input voltage noise        f = 0.1 Hz to 10 Hz                                                 2.5                    µVPP
+                                       f = 100 Hz
+en          Input voltage noise        f = 1 kHz                                                           14
+            density(2)                                                                                                                    nV/Hz
+                                       f = 1 kHz
+                                                                                                            8
+
+in          Input current noise                                                                            1.8                    fA/Hz
+            density
+
+OFFSET VOLTAGE
+
+VOS         Input offset voltage       TA = 25°C                                                           ±0.25      ±1.5
+                                       TA = ­40°C to +85°C                                                  ±0.5                   mV
+dVOS/dT     VOS over temperature(2)    TA = ­40°C to +85°C                                                     ±1
+PSRR                                   TA = ­40°C to +85°C                                                    0.1     ±1.6
+            Power-supply rejection     At dc                                                                 ±10        ±2 µV/°C
+            ratio                                                                                              ±3
+                                       TA = 25°C                                                                      ±2.5 µV/V
+            Channel separation, dc     TA = ­40°C to +85°C                                                                        µV/V
+                                       TA = 25°C
+INPUT BIAS CURRENT                     TA = ­40°C to +85°C
+
+IB          Input bias current         VS = ±2.25 V, (V­) ­ 0.1 V < VCM < (V+) ­ 2 V,                                 ±20         pA
+                                       TA = ­40°C to +85°C
+                                       VS = ±18 V, (V­) ­ 0.1 V < VCM < (V+) ­ 2 V,                                   ±1.5        nA
+                                       TA = ­40°C to +85°C
+IOS         Input offset current                                                                                      ±7          pA
+
+                                                                                                                      ±250        pA
+
+INPUT VOLTAGE RANGE
+
+VCM         Common-mode voltage                                                            (V­) ­ 0.1 V               (V+) ­ 2 V  V
+            range(3)                                                                                   90
+
+CMRR        Common-mode rejection                                                                     104  104
+            ratio                                                                                                                              dB
+
+                                                                                                           120
+
+INPUT IMPEDANCE                                                                                            100 || 7                M || pF
+                  Differential                                                                             6 || 1.5               1012 || pF
+                  Common-mode
+
+Copyright © 2022 Texas Instruments Incorporated                                                            Submit Document Feedback                5
+
+                                                            Product Folder Links: OPA1688
+OPA1688                                                                                                                              www.ti.com
+
+SBOS724A ­ SEPTEMBER 2015 ­ REVISED JUNE 2022
+
+7.5 Electrical Characteristics (continued)
+
+at TA = 25°C, VS = ±2.25 V to ±18 V, VCM = VOUT = VS / 2, and RL = 10 k connected to VS / 2 (unless otherwise noted)
+
+           PARAMETER                            TEST CONDITIONS                         MIN           TYP              MAX UNIT
+
+   OPEN-LOOP GAIN
+
+                                    (V­) + 0.35 V < VO < (V+) ­ 0.35 V, RL = 10 k,      108           130
+                                    TA = ­40°C to +85°C
+   AOL     Open-loop voltage gain   (V­) + 0.5 V < VO < (V+) ­ 0.5 V, RL = 2 k,                                                      dB
+
+                                    TA = ­40°C to +85°C                                               118
+
+   OUTPUT
+
+                                    IL = ±1 mA                                          (V­) + 0.1 V                   (V+) ­ 0.1 V
+
+   VO      Voltage output swing     VS = 36 V, RL = 10 k                                              70               90            mV
+           from rail
+
+                                    VS = 36 V, RL = 2 k                                               330              400
+
+   ZO      Open-loop output         f = 1 MHz, IO = 0 A                                               60                             
+           impedance
+
+   ISC     Short-circuit current                                                                      ±75                            mA
+
+   CLOAD   Capacitive load drive                                                                      See Section 7.6                pF
+
+   POWER SUPPLY
+
+   IQ      Quiescent current per    IO = 0 A                                                          1.6              1.8           mA
+           amplifier                IO = 0 A, TA = ­40°C to +85°C
+                                                                                                                       2
+
+(1) Full-power bandwidth = SR / (2 × VP), where SR = slew rate.
+(2) Specified by design and characterization.
+(3) Common-mode range can extend to the top rail with reduced performance.
+
+6         Submit Document Feedback                                                                    Copyright © 2022 Texas Instruments Incorporated
+
+                                                         Product Folder Links: OPA1688
+www.ti.com                                                                                                                       OPA1688
+
+                                                                                  SBOS724A ­ SEPTEMBER 2015 ­ REVISED JUNE 2022
+
+7.6 Typical Characteristics
+
+at VS = ±18 V, VCM = VS / 2, RLOAD = 10 k connected to VS / 2, and CL = 100 pF (unless otherwise noted)
+
+                                                 Table 7-1. List of Typical Characteristics
+
+                       DESCRIPTION                                                           FIGURE
+
+Offset Voltage Production Distribution                                                       Figure 7-1
+
+Offset Voltage Drift Distribution                                                            Figure 7-2
+
+Offset Voltage vs Temperature (VS = ±18 V)                                                   Figure 7-3
+Offset Voltage vs Common-Mode Voltage (VS = ±18 V)                                           Figure 7-4
+Offset Voltage vs Common-Mode Voltage (Upper Stage)                                          Figure 7-5
+
+Offset Voltage vs Power Supply                                                               Figure 7-6
+
+Input Bias Current vs Common-Mode Voltage                                                    Figure 7-7
+
+Input Bias Current vs Temperature                                                            Figure 7-8
+
+Output Voltage Swing vs Output Current (Maximum Supply)                                      Figure 7-9
+
+CMRR and PSRR vs Frequency (Referred-to-Input)                                               Figure 7-10
+
+CMRR vs Temperature                                                                          Figure 7-11
+
+PSRR vs Temperature                                                                          Figure 7-12
+
+0.1-Hz to 10-Hz Noise                                                                        Figure 7-13
+
+Input Voltage Noise Spectral Density vs Frequency                                            Figure 7-14
+
+THD+N Ratio vs Frequency                                                                     Figure 7-15
+
+THD+N vs Output Amplitude                                                                    Figure 7-16
+
+THD+N vs Frequency                                                                           Figure 7-17
+
+THD+N vs Amplitude                                                                           Figure 7-18
+
+Quiescent Current vs Temperature                                                             Figure 7-19
+
+Quiescent Current vs Supply Voltage                                                          Figure 7-20
+
+Open-Loop Gain and Phase vs Frequency                                                        Figure 7-21
+
+Closed-Loop Gain vs Frequency                                                                Figure 7-22
+
+Open-Loop Gain vs Temperature                                                                Figure 7-23
+
+Open-Loop Output Impedance vs Frequency                                                      Figure 7-24
+
+Small-Signal Overshoot vs Capacitive Load (100-mV Output Step)                    Figure 7-25, Figure 7-26
+
+Positive Overload Recovery                                                        Figure 7-27, Figure 7-28
+
+Negative Overload Recovery                                                        Figure 7-29, Figure 7-30
+
+Small-Signal Step Response (10 mV, G = ­1)                                                   Figure 7-31
+
+Small-Signal Step Response (10 mV, G = 1)                                                    Figure 7-32
+
+Small-Signal Step Response (100 mV, G = ­1)                                                  Figure 7-33
+
+Small-Signal Step Response (100 mV, G = 1)                                                   Figure 7-34
+
+Large-Signal Step Response (10 V, G = ­1)                                                    Figure 7-35
+
+Large-Signal Step Response (10 V, G = 1)                                                     Figure 7-36
+
+Large-Signal Settling Time (10-V Positive Step)                                              Figure 7-37
+
+Large-Signal Settling Time (10-V Negative Step)                                              Figure 7-38
+
+No Phase Reversal                                                                            Figure 7-39
+
+Short-Circuit Current vs Temperature                                                         Figure 7-40
+
+Maximum Output Voltage vs Frequency                                                          Figure 7-41
+
+EMIRR vs Frequency                                                                           Figure 7-42
+
+Channel Separation vs Frequency                                                              Figure 7-43
+
+Copyright © 2022 Texas Instruments Incorporated                                              Submit Document Feedback                     7
+
+                                                   Product Folder Links: OPA1688
+OPA1688                                                                                                                                                                                                           www.ti.com
+
+SBOS724A ­ SEPTEMBER 2015 ­ REVISED JUNE 2022
+
+7.6 Typical Characteristics
+
+at VS = ±18 V, VCM = VS / 2, RLOAD = 10 k connected to VS / 2, and CL = 100 pF (unless otherwise noted)
+
+   25                                                                                                                                                             25
+
+   Percentage of Amplifiers (%)20                                                                                                                                 20
+              -1
+                     -0. 815                                                                                                                                      15
+                             -0. 6
+                                     -0. 410                                                                                                                      10
+                                            -0. 2
+                                                    05                                                                                                            5
+                                                            0. 2
+                                                                   0. 4
+                                                                           0. 6
+                                                                                   0. 8
+                                                                                           1
+
+                                                                                                                Percentage of Amplifiers (%)
+                                                                                                                           0
+                                                                                                                                   0. 1
+                                                                                                                                           0. 2
+                                                                                                                                                  0. 3
+                                                                                                                                                          0. 4
+                                                                                                                                                                  0. 5
+                                                                                                                                                                         0. 6
+                                                                                                                                                                                 0. 7
+                                                                                                                                                                                         0. 8
+                                                                                                                                                                                                0. 9
+                                                                                                                                                                                                        1
+   0                                                                                                                                                                     0
+
+                                     Offset Voltage (mV)                                                                                                                                           Offset Voltage Drift (µV/C)
+
+                                                                                                                                                            C013                                                                                                                                                                  C013
+
+                Distribution taken from 5185 amplifiers                                                                                                             Distribution taken from 47 amplifiers, TA = ­40°C to +125°C
+   Figure 7-1. Offset Voltage Production Distribution                                                                                                             Figure 7-2. Offset Voltage Drift Production Distribution
+
+   250                                                                                                                                                                 225
+
+   200
+
+   150                                                                                                                                                            150                               VCM = 16 V
+
+   100                                                                                                                                                            75    VCM = -18.1 V
+
+   50
+   VOS ( V)
+                                                                                                                  VOS ( V)0                                       0
+
+   ±50
+
+   ±100                                                                                                                                                           ±75
+
+   ±150                                                                                                                                                           ±150
+
+   ±200
+
+   ±250                      25 50 75 100 125 150                                                                                                                 ±225                              5 10 15 20
+         ±75 ±50 ±25 0                                                                                                                                                  ±20 ±15 ±10 ±5 0
+
+                        Temperature (C)             C001                                                                                                                               VCM (V)                        C001
+
+             5 typical units shown, VS = ±18 V                                                                                                                          5 typical units shown, VS = ±18 V
+
+         Figure 7-3. Offset Voltage vs Temperature                                                                                                                Figure 7-4. Offset Voltage vs Common-Mode Voltage
+
+   20                                                                                                                                                             500
+
+   10                                                                                                                                                             400
+
+                                                                                                                                                                  300   Vs = ± 2.25 V
+
+   0                                                                                                                                                              200
+
+   VOS (mV)-10                                                                                                                                                    100
+                                                                                                                VOS ( V)
+                                                                                                                                                                  0
+
+   -20                                                                                                                                                            ±100
+
+   -30                                                                                                                                                            ±200
+
+                                                                                                                                                                  ±300
+
+   -40                                                                                                                                                            ±400
+
+   -50                                                                                                                                                            ±500
+                                                                                                                                                                          0 2 4 6 8 10 12 14 16 18
+         14  15              16                17   18
+
+                             VCM (V)                C001                                                                                                                               VSUPPLY (V)                    C001
+
+             5 typical units shown, VS = ±18 V                                                                                                                          5 typical units shown, VS = ±2.25 V to ±18 V
+
+   Figure 7-5. Offset Voltage vs Common-Mode Voltage (Upper                                                                                                           Figure 7-6. Offset Voltage vs Power Supply
+                                         Stage)
+
+8  Submit Document Feedback                                                                                                                                             Copyright © 2022 Texas Instruments Incorporated
+
+                                                   Product Folder Links: OPA1688
+www.ti.com                                                                                                                                                                                                                                OPA1688
+
+                                                                                                                                                                                           SBOS724A ­ SEPTEMBER 2015 ­ REVISED JUNE 2022
+
+7.6 Typical Characteristics (continued)
+
+at VS = ±18 V, VCM = VS / 2, RLOAD = 10 k connected to VS / 2, and CL = 100 pF (unless otherwise noted)
+
+                                                        12                                                                                     8000
+
+                                                        10                                 IbP                                                                                             IB+
+                                                                                                                                                                                           IB -
+
+                    Input Bias Current (pA)             8                                                             Input Bias Current (pA)  5500                                        Ios
+
+                                                        6
+
+                                                        4                                  IbN                                                 3000
+
+                                                        2
+
+                                                        0                                                                                         500
+
+                                                        ±2                                                                                     ±2000                                                                            Ios
+                                                                                                                                                       ±50 ±25 0
+                                                        ±4                                                                                                                                          25 50 75             100 125 150
+                                                           -18 -13.5 -9 -4.5 0 4.5 9 13.5 18                                                                                                        Temperature (C)
+                                                                                                                                                                                                                                                              C001
+                                                                                  VCM (V)                       C001
+
+                                                                          TA = 25°C
+
+Figure 7-7. Input Bias Current vs Common-Mode Voltage                                                                                                        Figure 7-8. Input Bias Current vs Temperature
+
+                    (V+) +1                                                                25°C                       Common-Mode Rejection Ratio (dB)      140
+                        (V+)                                                                         ±40°C               Power-Supply Rejection Ratio (dB)
+                                                                                                                                                                                                                               CMRR
+Output Voltage (V)  (V+) -1                                                                                                                                 120
+                    (V+) -2
+                    (V+) -3                                                                                                                                                                                                             PSRR+
+                    (V+) -4                                                                                                                                 100
+                    (V+) -5
+                    (V-) +5                                     125°C       85°C                                                                                                    80
+                    (V-) +4                                 125°C         85°C
+                    (V-) +3                                  10 20                                                                                                                  60                                   PSRR-
+                    (V-) +2
+                    (V-) +1                                                                                                                                                         40
+
+                         (V-)                                                                            ±40°C                                                                      20
+                     (V-) -1
+                                                                                                25°C
+                               0
+                                                                                                                                                                                    0
+
+                                                                          30 40 50 60 70 80 90 100                                                                                      1  10       100  1k              10k 100k 1M
+
+                                                                          Output Current (mA)                   C011                                                                                     Frequency (Hz)                        C006
+
+Figure 7-9. Output Voltage Swing vs Output Current (Maximum Figure 7-10. CMRR and PSRR vs Frequency (Referred-to-Input)
+                                       Supply)
+
+                    Common-Mode Rejection Ratio (µV/V)  30                                                                                                                          10
+
+                                                                                                                                               Power-Supply Rejection Ratio (µV/V)  8
+
+                                                        20  VS = ± 2.25 V, - 9 " 9CM "                9
+
+                                                                                                                                                                                    6
+
+                                                        10                                                                                                                          4
+
+                                                                                                                                                                                    2
+
+                                                        0
+
+                                                                          VS = "18 V, - 9 " 9CM " 9                                                                                 0
+
+                                                        ±10               0 25 50 75 100 125 150                                                                                    ±2              0 25 50 75 100 125 150
+                                                             ±75 ±50 ±25                                                                                                               ±75 ±50 ±25
+
+                                                                          Temperature (C)                       C001                                                                                Temperature (C)                            C001
+
+                                                            Figure 7-11. CMRR vs Temperature                                                                                               Figure 7-12. PSRR vs Temperature
+
+Copyright © 2022 Texas Instruments Incorporated                                                                                                                                                          Submit Document Feedback                                   9
+
+                                                                                                         Product Folder Links: OPA1688
+OPA1688                                                                                                                                                                                                           www.ti.com
+
+SBOS724A ­ SEPTEMBER 2015 ­ REVISED JUNE 2022
+
+7.6 Typical Characteristics (continued)
+
+at VS = ±18 V, VCM = VS / 2, RLOAD = 10 k connected to VS / 2, and CL = 100 pF (unless otherwise noted)
+
+                                                                                                                              1000
+
+                                                                                                              9ROWDJH 1RLVH 'HQVLW\ Q9 ¥+]               100
+
+                                       500 nV/div
+
+                                                                                                                                                         10
+
+                                                            Time (1 s/div)                                                                               1
+
+                                                                                                                                                                 0.1     1          10        100        1k  10k  100k
+
+                                                                                                   C001                                                                                  Frequency (Hz)                C002
+
+                                                             Peak-to-peak noise = 1.70 µVPP                   Figure 7-14. Input Voltage Noise Spectral Density vs Frequency
+                                                       Figure 7-13. 0.1-Hz to 10-Hz Noise
+
+                                        0.01           G = +1 V/V, 10-k Load                 -80   Total Harmonic Distortion + Noise (dB)                        1.                      G = +1 V/V, 10-k Load -40      Total Harmonic Distortion + Noise (dB)
+                                       0.001           G = +1 V/V, 2-k Load                                      Total Harmonic Distortion + Noise (%)
+Total Harmonic Distortion + Noise (%)                  G = +1 V/V, 600- Load                                                   0.1                                                       G = +1 V/V, 2-k Load
+                                                       G = -1 V/V, 10-k Load
+                                                       G = -1 V/V, 2-k Load                  -100                                                                                        G = -1 V/V, 10-k Load -60
+                                                       G = -1 V/V, 600- Load                                                 0.01                                                        G = -1 V/V, 2-k Load
+
+                                                                                                                                                                                         G = -1 V/V, 600- Load
+                                                                                                                                                                                         G = +1 V/V, 600- Load -80
+
+                                       0.0001                                                -120                                                         0.001                                                   -100
+                                                                                                                                                         0.0001                                                   -120
+
+                                       0.00001                                               -140                                                        0.00001                                                  -140
+                                                                                                                                                                   0.01
+                                                   10  100                1k            10k           C007                                                                          0.1             1        10             C008
+
+                                                            Frequency (Hz)                                                                                                  Output Amplitude (VRMS)               -40
+
+                                                       VOUT = 3.5 VRMS, BW = 50 kHz                                                                                         f = 1 kHz, BW = 80 kHz
+
+                                                   Figure 7-15. THD+N Ratio vs Frequency                                                                         Figure 7-16. THD+N vs Output Amplitude
+
+                                       0.1                                                   -60   Total Harmonic Distortion + Noise (dB)                1                                                                            Total Harmonic Distortion + Noise (dB)
+                                                                                                                  Total Harmonic Distortion + Noise (%)
+Total Harmonic Distortion + Noise (%)                  G = -1, 16- Load
+
+                                                       G = -1, 32- Load
+
+                                                       G = -1, 128- Load                                                                                 0.1                                                      -60
+
+                                       0.01            G = +1, 16- Load                      -80
+
+                                                       G = +1, 32- Load                                                                                                                  Inverting
+
+                                                       G = +1, 128- Load                                                                                 0.01                                                     -80
+
+                                       0.001                                                 -100                                                                     Noninverting
+
+                                                                                                                                                         0.001           16- Load                                    -100
+
+                                                                                                                                                                         32- Load                                    -120
+                                                                                                                                                                                                                 10
+                                                                                                                                                                         128- Load
+                                                                                                                                                                                                                                  C004
+                                       0.0001                                                -120                                                        0.0001
+                                                 10
+                                                       100  1000              10000                     C003                                             0.001              0.01         0.1             1
+
+                                                            Frequency (Hz)                                                                                                            Amplitude (VRMS)
+
+                                                       POUT = 10 mW, BW = 80 kHz, VS = ±5 V                                                                              f = 1 kHz, BW = 80 kHz, VS = ±5 V
+
+                                                       Figure 7-17. THD+N vs Frequency                                                                                Figure 7-18. THD+N vs Amplitude
+
+10 Submit Document Feedback                                                                                                                                                         Copyright © 2022 Texas Instruments Incorporated
+
+                                                                                             Product Folder Links: OPA1688
+www.ti.com                                                                                                                                                                                       OPA1688
+
+                                                                                                                                                  SBOS724A ­ SEPTEMBER 2015 ­ REVISED JUNE 2022
+
+7.6 Typical Characteristics (continued)
+
+at VS = ±18 V, VCM = VS / 2, RLOAD = 10 k connected to VS / 2, and CL = 100 pF (unless otherwise noted)
+
+                       2                                                                                                                 2
+
+                                                                                                                                         1.9
+
+                       1.8                                                                                                               1.8
+
+                                                   Vs = ± 18 V                                                                           1.7
+                       1.6
+           IQ (mA)                                                                                                    IQ (mA)            1.6
+                                                                                 Vs = ± 2.25 V
+                       1.4                                                                                                               1.5
+
+                                                                                                                                         1.4
+
+                                                                                                                                         1.3
+
+                       1.2                                                                                                               1.2
+
+                                                                                                                                         1.1
+
+                       1              0 25 50 75         100 125 150                                                                     1
+                        ±75 ±50 ±25     Temperature (C)                                                                                     0 4 8 12 16 20 24 28 32 36
+                                                                                          C001
+                                                                                                                                                                Supply Voltage (V)  C001
+
+                       Figure 7-19. Quiescent Current vs Temperature                                                          Figure 7-20. Quiescent Current vs Supply Voltage
+
+           140                                                                                         180                                25
+                                                                                                                                          20
+           120                                                                                                                            15
+                                                                                                                                          10
+           100                                                                                         135
+                                                                                                                                           5
+                                        Open-loop Gain                                                                                     0
+                                                                                                                                          -5
+Gain (dB)  80                                                                                               Phase (º)                    -10
+                                                                                 Phase                                        Gain (dB)  -15
+                                                                                                                                         -20
+           60                                                                                          90                                   1000
+
+           40
+
+           20                                                                                          45
+
+           0                                                                                                                                           G = +1
+                                                                                                                                                       G = -10
+           ±20                                                                                         0                                               G = -1
+                 1
+                             10  100  1k  10k 100k 1M 10M                                                                                              10k      100k            1M  10M
+
+                                      Frequency (Hz)                                                            C004                                            Frequency (Hz)                           C003
+
+                                      CLOAD = 15 pF
+
+           Figure 7-21. Open-Loop Gain and Phase vs Frequency                                                                     Figure 7-22. Closed-Loop Gain vs Frequency
+
+                       2                                                                                                      1000
+
+                       1.5
+
+                                                                                                                              100
+
+                       1                                 Vs = 4.5 V
+
+           AOL (µV/V)  0.5                                                                                            ZO ( )             10
+
+                                                                                            Vs = 36 V
+                         0
+
+                                                                                                                                         1
+
+                       -0.5
+
+                       -1                                                                                                                0
+                         ±75 ±50 ±25 0
+                                          25 50 75 100 125 150                                                                                10  100       1k  10k 100k 1M 10M 100M
+
+                                        Temperature (C)                                                   C001                                                  Frequency (Hz)      C016
+
+                                        RL = 10 k
+
+                       Figure 7-23. Open-Loop Gain vs Temperature                                                     Figure 7-24. Open-Loop Output Impedance vs Frequency
+
+Copyright © 2022 Texas Instruments Incorporated                                                                                                                 Submit Document Feedback 11
+
+                                                         Product Folder Links: OPA1688
+OPA1688                                                                                                                                                                                                                           www.ti.com
+
+SBOS724A ­ SEPTEMBER 2015 ­ REVISED JUNE 2022
+
+7.6 Typical Characteristics (continued)
+
+at VS = ±18 V, VCM = VS / 2, RLOAD = 10 k connected to VS / 2, and CL = 100 pF (unless otherwise noted)
+
+               60                                                                                                                                                                        50
+
+               50                                                                                                                                                                        40
+
+Overshoot (%)  40                                                                                                                                                         Overshoot (%)
+
+                                                                                                                                                                                         30
+
+               30
+
+                                                                                                                                                                                         20
+
+               20                                   ROUT = 0                                                                                                                             10                                  ROUT= 0
+                                                   RROOU=T 2=525
+               10                                  RROOU=T 5=050                                                                                                                          0                                  RROOU=T=2255
+                                                                                                                                                                                              0                              RROOU=T=5500
+                0
+                    0   100  200     300           400            500                                                                                                                             100  200  300              400           500
+
+                             Capacitive Load (pF)                 C013                                                                                                                                 Capacitive Load (pF)                C013
+
+                             G = ­1                                                                                                                                                                    G=1
+
+Figure 7-25. Small-Signal Overshoot vs Capacitive Load                                                                                                                    Figure 7-26. Small-Signal Overshoot vs Capacitive Load
+                        (100mV Output Step)                                                                                                                                                       (100mV Output Step)
+
+               5V/div           VOUT                                                                                                                                                                 VOUT5 V/div
+                                VIN
+                                                                                                                                                                                                                                            VIN
+                                                     Time (1 s/div)                                                                                                                                                Time (1 s/div)
+
+                                                                                                                                                                  C011                                                                                                                                                                    C009
+
+                      Figure 7-27. Positive Overload Recovery                                                                                                             Figure 7-28. Positive Overload Recovery (Zoomed In)
+
+               5 V/div                VIN                                                                                                                                                                                                 VIN5 V/div
+                                                          VOUT
+                                                                                                                                                                                                      VOUT
+                                                    Time (1 s/div)                                                                                                                                                 Time (1 s/div)
+
+                                                                                                                                                                    C010                                                                                                                                                                   C010
+
+                      Figure 7-29. Negative Overload Recovery                                                                                                             Figure 7-30. Negative Overload Recovery (Zoomed In)
+
+12 Submit Document Feedback                                                                                                                                                                            Copyright © 2022 Texas Instruments Incorporated
+
+                                                   Product Folder Links: OPA1688
+www.ti.com                                                                                                                                                                                                                OPA1688
+
+                                                                                                                                                                           SBOS724A ­ SEPTEMBER 2015 ­ REVISED JUNE 2022
+
+7.6 Typical Characteristics (continued)
+
+at VS = ±18 V, VCM = VS / 2, RLOAD = 10 k connected to VS / 2, and CL = 100 pF (unless otherwise noted)
+
+            2 mV/div                                                                                                                                            2 mV/div
+
+                                          Time (200 ns/div)                                                                                                                                   Time (200 ns/div)
+
+                                                                                                                                                          C006                                                                                                                                                C014
+
+                   10 mV, G = ­1, RL = 1 k, CL = 10 pF                                                                                                                         10 mV, G = 1, CL = 10 pF
+            Figure 7-31. Small-Signal Step Response                                                                                                             Figure 7-32. Small-Signal Step Response
+
+            20 mV/div                                                                                                                                           20 mV/div
+
+                                          Time (200 ns/div)                                                                                                                                   Time (200 ns/div)
+
+                                                                                                                                                          C006                                                                                                                                                C014
+
+                  100 mV, G = ­1, RL = 1 k, CL = 10 pF                                                                                                                        100 mV, G = 1, CL = 10 pF
+            Figure 7-33. Small-Signal Step Response                                                                                                             Figure 7-34. Small-Signal Step Response
+
+            2 V/div                                                                                                                                             2 V/div
+
+                                          Time (500 ns/div)                                                                                                                                   Time (500 ns/div)
+
+                                                                                                                                                          C005                                                                                                                                                C014
+
+                    10 V, G = ­1, RL = 1 k, CL = 10 pF                                                                                                                           10 V, G = 1, CL = 10 pF
+            Figure 7-35. Large-Signal Step Response                                                                                                             Figure 7-36. Large-Signal Step Response
+
+Copyright © 2022 Texas Instruments Incorporated                                                                                                                            Submit Document Feedback 13
+
+                                                 Product Folder Links: OPA1688
+OPA1688                                                                                                                                                                                                                                                  www.ti.com
+
+SBOS724A ­ SEPTEMBER 2015 ­ REVISED JUNE 2022
+
+7.6 Typical Characteristics (continued)
+
+at VS = ±18 V, VCM = VS / 2, RLOAD = 10 k connected to VS / 2, and CL = 100 pF (unless otherwise noted)
+
+                                    20                                                                                                                                                                        20
+
+Output Delta from Final Value (mV)  15                                                                                                                                    Output Delta from Final Value (mV)  15
+
+                                    10                                                                                                                                                                        10
+
+                                    5                                                                                                                                                                         5
+
+                                    0                                                                                                                                                                         0
+
+                                    -5                                                                                                                                                                        ±5
+
+                                    -10                                                                                                                                                                       ±10
+
+                                    -15                                                                                                                                                                       ±15
+
+                                    -20                                                                                                                                                                       ±20
+                                          0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5                                                                                                                                           0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5
+
+                                                                  Time ( s)                       C034                                                                                                                            Time ( s)                          C030
+
+                                             G = 1, CL = 10 pF, 0.1% settling = ±10 mV                                                                                                                                  G = 1, CL = 10 pF, 0.1% settling = ±10 mV
+
+Figure 7-37. Large-Signal Settling Time (10V Positive Step)                                                                                                     Figure 7-38. Large-Signal Settling Time (10V Negative Step)
+
+                                                                                                                                                                                                              100
+
+                                                                                  VOUT
+                                                                                                                                75
+
+                                                                                                                                                                                                                                                 ISC, Sink " 18 V
+
+                                    5 V/div                                                                                                                     ISC (mA)                                      50
+
+                                                                                                                                                                                                                                                 ISC, Source ± 18 V
+
+                                             VIN                                                                                                                                                              25
+
+                                                                  Time (200 s/div)                                                                                                                            0             0 25 50 75 100 125 150
+                                                                                                                                                                                                               ±75 ±50 ±25
+                                                                                                                                                          C011
+                                                                                                                                                                                                                            Temperature (C)                          C001
+
+                                             Figure 7-39. No Phase Reversal                                                                                                                                   Figure 7-40. Short-Circuit Current vs Temperature
+
+                                    30                                                                                                                                                                        160
+                                               VS = ±15 V
+                                                                  Maximum output voltage without                                                                                                              140
+                                    25                            slew-rate induced distortion.
+
+Output Voltage (VPP)                                                                                                                                                                                          120
+
+                                    20                                                                                                                                    EMIRR (dB)                          100
+
+                                    15                                                                                                                                                                        80
+
+                                                       VS = ±5 V                                                                                                                                              60
+                                    10
+
+                                             VS = ±2.25 V                                                                                                                                                     40
+
+                                    5                                                                                                                                                                         20
+
+                                    0                                                                                                                                                                         0
+                                      10k
+                                                           100k              1M         10M                                                                                                                        10M      100M             1G                      10G
+
+                                                                  Frequency (Hz)                  C033                                                                                                                      Frequency (Hz)                           C017
+
+                                                                                                                                                                                                                   PRF = ­10 dBm, VSUPPLY = ±18 V, VCM = 0 V
+
+Figure 7-41. Maximum Output Voltage vs Frequency                                                                                                                                                                        Figure 7-42. EMIRR vs Frequency
+
+14 Submit Document Feedback                                                                                                                                                                                                 Copyright © 2022 Texas Instruments Incorporated
+
+                                                                                  Product Folder Links: OPA1688
+www.ti.com                                                                                                                                OPA1688
+
+                                                                                           SBOS724A ­ SEPTEMBER 2015 ­ REVISED JUNE 2022
+
+7.6 Typical Characteristics (continued)
+
+at VS = ±18 V, VCM = VS / 2, RLOAD = 10 k connected to VS / 2, and CL = 100 pF (unless otherwise noted)
+
+                                                 0
+
+                                                 ±20
+
+            Channel Separation (dB)              ±40
+
+                                                 ±60
+
+                                                 ±80
+
+                                                 ±100
+
+                                                 ±120
+
+                                                 ±140
+
+                                                 ±160
+
+                                                       100  1k  10k  100k                  1M  10M
+
+                                                                Frequency (Hz)                 C027
+
+                                                 Figure 7-43. Channel Separation vs Frequency
+
+Copyright © 2022 Texas Instruments Incorporated                                                      Submit Document Feedback 15
+
+                                                            Product Folder Links: OPA1688
+OPA1688                                                                               www.ti.com
+
+SBOS724A ­ SEPTEMBER 2015 ­ REVISED JUNE 2022
+
+8 Detailed Description
+8.1 Overview
+
+The OPA1688 op amp provides high overall performance, making the device an excellent choice for many
+general-purpose applications. The excellent offset drift of only 1.5 µV/°C (max) provides excellent stability over
+the entire temperature range. In addition, the device offers very good overall performance with high CMRR,
+PSRR, AOL, and superior THD.
+
+Section 8.2 shows the simplified diagram of the OPA1688 design. The design topology is a highly-optimized,
+three-stage amplifier with an active-feedforward gain stage.
+
+8.2 Functional Block Diagram
+
+                                PCH
+                             FF Stage
+
+                                               Ca
+
+                                                                              Cb
+
++IN
+
+                                 PCH           2nd Stage                      Output  OUT
+                             Input Stage                                      Stage
+
+-IN
+
+                                 NCH
+                             Input Stage
+
+16 Submit Document Feedback                                                   Copyright © 2022 Texas Instruments Incorporated
+
+                                               Product Folder Links: OPA1688
+www.ti.com                                                                                                                           OPA1688
+
+                                                                                      SBOS724A ­ SEPTEMBER 2015 ­ REVISED JUNE 2022
+
+8.3 Feature Description
+
+8.3.1 EMI Rejection
+
+The OPA1688 uses integrated electromagnetic interference (EMI) filtering to reduce the effects of EMI from
+sources such as wireless communications and densely-populated boards with a mix of analog signal chain and
+digital components. EMI immunity can be improved with circuit design techniques; the OPA1688 benefits from
+these design improvements. Texas Instruments has developed the ability to accurately measure and quantify the
+immunity of an operational amplifier over a broad frequency spectrum extending from 10 MHz to 6 GHz. Figure
+8-1 shows the results of this testing on the OPA1688. Table 8-1 shows the EMIRR IN+ values for the OPA1688
+at particular frequencies commonly encountered in real-world applications. Applications listed in Table 8-1 can
+be centered on or operated near the particular frequency shown. Detailed information can also be found in the
+EMI Rejection Ratio of Operational Amplifiers application report, available for download from www.ti.com.
+
+                                                 160
+
+                                                 140
+
+                                                 120
+
+            EMIRR (dB)                           100
+
+                                                 80
+
+                                                 60
+
+                                                 40
+
+                                                 20
+
+                                                 0     100M            1G                        10G
+                                                  10M
+                                                                                                    C017
+                                                       Frequency (Hz)
+
+                                                      PRF = ­10 dBm, VSUPPLY = ±18 V, VCM = 0 V
+
+FREQUENCY                             Figure 8-1. EMIRR Testing                                           EMIRR IN+
+   400 MHz                                                                                                  47.6 dB
+               Table 8-1. OPA1688 EMIRR IN+ for Frequencies of Interest
+   900 MHz                                                                                                  58.5 dB
+                                            APPLICATION OR ALLOCATION
+   1.8 GHz                                                                                                   68 dB
+            Mobile radio, mobile satellite, space operation, weather, radar, and ultrahigh
+   2.4 GHz  frequency (UHF) applications                                                                    69.2 dB
+   3.6 GHz                                                                                                  82.9 dB
+   5.0 GHz  Global system for mobile communications (GSM) applications, radio                                114 dB
+            communication, navigation, GPS (to 1.6 GHz), GSM, aeronautical mobile, and UHF
+            applications
+
+            GSM applications, mobile personal communications, broadband, satellite, and L-
+            band (1 GHz to 2 GHz)
+
+            802.11b, 802.11g, 802.11n, Bluetooth®, mobile personal communications,
+            industrial, scientific and medical (ISM) radio band, amateur radio and satellite, and
+            S-band (2 GHz to 4 GHz)
+
+            Radiolocation, aero communication and navigation, satellite, mobile, and S-band
+
+            802.11a, 802.11n, aero communication and navigation, mobile communication,
+            space and satellite operation, and C-band (4 GHz to 8 GHz)
+
+Copyright © 2022 Texas Instruments Incorporated                                                           Submit Document Feedback 17
+
+                                                       Product Folder Links: OPA1688
+OPA1688                                                                                                                                                                     www.ti.com
+
+SBOS724A ­ SEPTEMBER 2015 ­ REVISED JUNE 2022
+
+8.3.2 Phase-Reversal Protection
+
+The OPA1688 has internal phase-reversal protection. Many op amps exhibit phase reversal when the input is
+driven beyond the linear common-mode range. This condition is most often encountered in noninverting circuits
+when the input is driven beyond the specified common-mode voltage range, causing the output to reverse into
+the opposite rail. The input of the OPA1688 prevents phase reversal with excessive common-mode voltage.
+Instead, the appropriate rail limits the output voltage. Figure 8-2 shows this performance.
+
+                                                                                                                                      VOUT
+
+                                  5 V/div
+
+                                                    VIN
+
+                                                                                                        Time (200 s/div)
+
+                                                                                                                                                                                                                                                                               C011
+
+                                                     Figure 8-2. No Phase Reversal
+
+8.3.3 Capacitive Load and Stability
+
+The dynamic characteristics of the OPA1688 are optimized for commonly-used operating conditions. The
+combination of low closed-loop gain and high capacitive loads decreases the phase margin of the amplifier
+and may lead to gain peaking or oscillations. As a result, heavier capacitive loads must be isolated from the
+output. The simplest way to achieve this isolation is to add a small resistor (for example, ROUT = 50 ) in series
+with the output. Figure 8-3 and Figure 8-4 show graphs of small-signal overshoot versus capacitive load for
+several values of ROUT; see the Feedback Plots Define Op Amp AC Performance application bulletin, available
+for download from www.ti.com, for details of analysis techniques and application circuits.
+
+60                                                                                                                            50
+
+50                                                                                                                            40
+
+40
+Overshoot (%)
+                                                                                                               Overshoot (%)  30
+
+30
+
+                                                                                                                              20
+
+20                                              ROUT = 0                                                                      10                                       ROUT= 0
+                                               RROOU=T 2=525
+10                                             RROOU=T 5=050                                                                   0                                       RROOU=T=2255
+                                                                                                                                   0                                   RROOU=T=5500
+ 0
+     0  100  200             300               400            500                                                                           100  200  300              400           500
+
+             Capacitive Load (pF)                             C013                                                                               Capacitive Load (pF)                C013
+
+             G = ­1                                                                                                                              G=1
+
+Figure 8-3. Small-Signal Overshoot vs Capacitive                    Figure 8-4. Small-Signal Overshoot vs Capacitive
+               Load (100-mV Output Step)                                           Load (100-mV Output Step)
+
+18 Submit Document Feedback                                                                                                                      Copyright © 2022 Texas Instruments Incorporated
+
+                                               Product Folder Links: OPA1688
+www.ti.com                                                                                                                        OPA1688
+
+                                                                                   SBOS724A ­ SEPTEMBER 2015 ­ REVISED JUNE 2022
+
+8.4 Device Functional Modes
+8.4.1 Common-Mode Voltage Range
+
+The input common-mode voltage range of the OPA1688 extends 100 mV below the negative rail and within 2 V
+of the top rail for normal operation.
+
+This device can operate with full rail-to-rail input 100 mV beyond the top rail, but with reduced performance
+within 2 V of the top rail. Table 8-2 summarizes the typical performance in this range.
+
+                              Table 8-2. Typical Performance Range (VS = ±18 V)
+
+                       PARAMETER                    MIN                            TYP        MAX    UNIT
+                                                                                        (V+) + 0.1     V
+Input common-mode voltage                           (V+) ­ 2                                          mV
+
+Offset voltage                                                                     5                µV/°C
+                                                                                                       dB
+Offset voltage vs temperature (TA = ­40°C to 85°C)                                 10                  dB
+                                                                                                     MHz
+Common-mode rejection                                                              70                V/µs
+
+Open-loop gain                                                                     60               nV/Hz
+
+Gain bandwidth product (GBP)                                                       4
+
+Slew rate                                                                          4
+
+Noise at f = 1 kHz                                                                 22
+
+8.4.2 Electrical Overstress
+
+Designers often ask questions about the capability of an operational amplifier to withstand electrical overstress.
+These questions tend to focus on the device inputs, but can involve the supply voltage pins or even the output
+pin. Each of these different pin functions have electrical stress limits determined by the voltage breakdown
+characteristics of the particular semiconductor fabrication process and specific circuits connected to the pin.
+Additionally, internal electrostatic discharge (ESD) protection is built into these circuits to protect them from
+accidental ESD events both before and during product assembly.
+
+A good understanding of this basic ESD circuitry and its relevance to an electrical overstress event is helpful.
+Figure 8-5 illustrates the ESD circuits contained in the OPA1688 (indicated by the dashed line area). The ESD
+protection circuitry involves several current-steering diodes connected from the input and output pins and routed
+back to the internal power-supply lines, where the diodes meet at an absorption device internal to the operational
+amplifier. This protection circuitry is intended to remain inactive during normal circuit operation.
+
+Copyright © 2022 Texas Instruments Incorporated                                         Submit Document Feedback 19
+
+                                                    Product Folder Links: OPA1688
+OPA1688                                                                                                                                www.ti.com
+
+SBOS724A ­ SEPTEMBER 2015 ­ REVISED JUNE 2022                                                                     TVS
+                                                                                                                    +VS
+                                                                               RF
+
+                                                                                                                  +
+                                                                                                                      ±
+
+           R1  IN±           2.5 NY
+                             2.5 NY
+           RS  IN+
+
+                                                                                   +
+
+ID                                                                                                                       Power-Supply
+
+        +                                                                                                                ESD Cell      RL
+
+VIN  ±
+
+                                                                                                                      +
+                                                                                                                  ±
+
+                                                                                                                                                                 ±VS
+
+                                                                                                                                                              TVS
+
+              Figure 8-5. Equivalent Internal ESD Circuitry Relative to a Typical Circuit Application
+
+An ESD event produces a short-duration, high-voltage pulse that is transformed into a short-duration, high-
+current pulse when discharging through a semiconductor device. The ESD protection circuits are designed to
+provide a current path around the operational amplifier core to prevent damage. The energy absorbed by the
+protection circuitry is then dissipated as heat.
+
+When an ESD voltage develops across two or more amplifier device pins, current flows through one or
+more steering diodes. Depending on the path that the current takes, the absorption device can activate. The
+absorption device has a trigger, or threshold voltage, that is above the normal operating voltage of the OPA1688
+but below the device breakdown voltage level. When this threshold is exceeded, the absorption device quickly
+activates and clamps the voltage across the supply rails to a safe level.
+
+When the operational amplifier connects into a circuit (Figure 8-5), the ESD protection components are intended
+to remain inactive and do not become involved in the application circuit operation. However, circumstances may
+arise where an applied voltage exceeds the operating voltage range of a given pin. If this condition occurs, there
+is a risk that some internal ESD protection circuits can turn on and conduct current. Any such current flow occurs
+through steering-diode paths and rarely involves the absorption device.
+
+Figure 8-5 shows a specific example where the input voltage (VIN) exceeds the positive supply voltage (+VS)
+by 500 mV or more. Much of what happens in the circuit depends on the supply characteristics. If +VS can
+sink the current, one of the upper input steering diodes conducts and directs current to +VS. Excessively high
+current levels can flow with increasingly higher VIN. As a result, the data sheet specifications recommend that
+applications limit the input current to 10 mA.
+
+If the supply is not capable of sinking the current, VIN can begin sourcing current to the operational amplifier and
+then take over as the source of positive supply voltage. The danger in this case is that the voltage can rise to
+levels that exceed the operational amplifier absolute maximum ratings.
+
+20 Submit Document Feedback                                                                                       Copyright © 2022 Texas Instruments Incorporated
+
+                                                                                   Product Folder Links: OPA1688
+www.ti.com                                                                                                                     OPA1688
+
+                                                                                SBOS724A ­ SEPTEMBER 2015 ­ REVISED JUNE 2022
+
+Another common question involves what happens to the amplifier if an input signal is applied to the input when
+the power supplies (+VS or ­VS) are at 0 V. Again, this question depends on the supply characteristic when at
+0 V, or at a level below the input-signal amplitude. If the supplies appear as high impedance, then the input
+source supplies the operational amplifier current through the current-steering diodes. This state is not a normal
+bias condition; most likely, the amplifier will not operate normally. If the supplies are low impedance, then the
+current through the steering diodes can become quite high. The current level depends on the ability of the input
+source to deliver current, and any resistance in the input path.
+
+If there is any uncertainty about the ability of the supply to absorb this current, add external zener diodes to the
+supply pins; see Figure 8-5. Select the zener voltage so that the diode does not turn on during normal operation.
+However, the zener voltage must be low enough so that the zener diode conducts if the supply pin begins to rise
+above the safe-operating, supply-voltage level.
+
+The OPA1688 input pins are protected from excessive differential voltage with back-to-back diodes; see Figure
+8-5. In most circuit applications, the input protection circuitry has no effect. However, in low-gain or G = 1 circuits,
+fast-ramping input signals can forward-bias these diodes because the output of the amplifier cannot respond
+rapidly enough to the input ramp. If the input signal is fast enough to create this forward-bias condition, limit the
+input signal current to 10 mA or less. If the input signal current is not inherently limited, an input series resistor
+can be used to limit the input signal current. This input series resistor degrades the low-noise performance of the
+OPA1688. Figure 8-5 illustrates an example configuration that implements a current-limiting feedback resistor.
+
+8.4.3 Overload Recovery
+
+Overload recovery is defined as the time required for the op amp output to recover from the saturated state to
+the linear state. The output devices of the op amp enter the saturation region when the output voltage exceeds
+the rated operating voltage, either resulting from the high input voltage or the high gain. After the device enters
+the saturation region, the charge carriers in the output devices need time to return back to the normal state. After
+the charge carriers return back to the equilibrium state, the device begins to slew at the normal slew rate. Thus,
+the propagation delay in case of an overload condition is the sum of the overload recovery time and the slew
+time. The overload recovery time for the OPA1688 is approximately 200 ns.
+
+Copyright © 2022 Texas Instruments Incorporated                                 Submit Document Feedback 21
+
+                                                 Product Folder Links: OPA1688
+OPA1688                                                                                                             www.ti.com
+
+SBOS724A ­ SEPTEMBER 2015 ­ REVISED JUNE 2022
+
+9 Applications and Implementation
+
+                                                                 Note
+
+Information in the following applications sections is not part of the TI component specification,
+and TI does not warrant its accuracy or completeness. TI's customers are responsible for
+determining suitability of components for their purposes, as well as validating and testing their design
+implementation to confirm system functionality.
+
+9.1 Application Information
+
+The OPA1688 is specified for operation from 4.5 V to 36 V (±2.25 V to ±18 V). Many of the specifications
+apply from ­40°C to +85°C. Parameters that can exhibit significant variance with regard to operating voltage or
+temperature are presented in the Typical Characteristics.
+
+9.2 Typical Application
+
+9.2.1 Headphone Amplifier Circuit Configuration
+This application example highlights only a few of the circuits where the OPA1688 can be used.
+
+                                                                                                               C1
+                                                                                                              47pF
+
+                                ROUT                   R1  ¢          R2  £
+                                VAC                  768            750
+
+                             +                                      ­5 V         Headphone
+                                                                    ­            Output
+                                                                    + + OPA1688
+VDC                             VAC                    R3           5V
+                                ROUT                 768
+                                                           ¡
+
+Audio DAC                                      ROUT             R4  C2
+                                                           750      47pF
+
+Figure 9-1. Headphone Amplifier Circuit Configuration for Audio DACs that Output a Differential Voltage
+                                                          (Single Channel Shown)
+
+9.2.1.1 Design Requirements
+
+The design requirements are:
+
+· Supply voltage: 10 V (±5 V)
+· Headphone loads: 16  to 600 
+· THD+N: > 100 dB (1-kHz fundamental, 1 VRMS in 32 , 22.4-kHz measurement bandwidth)
+· Output power (before clipping): 50 mW into 32 
+
+22 Submit Document Feedback                                                      Copyright © 2022 Texas Instruments Incorporated
+
+                                               Product Folder Links: OPA1688
+www.ti.com                                                                                                                     OPA1688
+
+                                                                                SBOS724A ­ SEPTEMBER 2015 ­ REVISED JUNE 2022
+
+9.2.1.2 Detailed Design Procedure
+
+The OPA1688 offers an excellent combination of specifications for headphone amplifier circuits (such as low
+noise, low distortion, capacitive load stability, and relatively high output current). Furthermore, the low-power
+supply current and small package options make the OPA1688 an excellent choice for headphone amplifiers
+in portable devices. A common headphone amplifier circuit for audio digital-to-analog converters (DACs) with
+differential voltage outputs is illustrated in Figure 9-1. This circuit converts the differential voltage output of
+the DAC to a single-ended, ground-referenced signal and provides the additional current necessary for low-
+impedance headphones. For R2 = R4 and R1 = R3, the output voltage of the circuit is given by Equation 1:
+
+VOUT        = 2 u VAC R1     R2                                                                         (1)
+                             + R OUT
+
+where
+
+· ROUT is the output impedance of the DAC
+· 2 × VAC is the unloaded differential output voltage
+
+The output voltage required for headphones depends on the headphone impedance as well as the headphone
+efficiency. Both values can be provided by the headphone manufacturer, with headphone efficiency usually given
+as a sound pressure level (SPL) produced with 1 mW of input power and denoted by the Greek letter . The SPL
+at other input power levels can be calculated from the efficiency specification using Equation 2:
+
+SPL (dB)              K  10  log©¨§  1  PIN  ·
+                                        mW   ¹¸
+                                                                                                        (2)
+
+At extremely high power levels, the accuracy of this calculation decreases as a result of secondary effects in the
+headphone drivers. Figure 9-2 allows the SPL produced by a pair of headphones of a known sensitivity to be
+estimated for a given input power.
+
+            10000                                                               90-dB SPL   95-dB SPL
+             1000                                                               100-dB SPL  105-dB SPL
+                                                                                110-dB SPL  115-dB SPL
+                                                                                120-dB SPL
+
+            100
+
+Power (mW)  10
+
+            1
+
+            0.1
+
+            0.01                        95       100  105                       110                     115
+                  90
+
+                                                 Headphone Efficiency (dB/mW)
+
+                                                                                                             C001
+
+            Figure 9-2. SPLs Produced for Various Headphone Efficiencies and Input Power Levels
+
+Copyright © 2022 Texas Instruments Incorporated                                 Submit Document Feedback 23
+
+                                                 Product Folder Links: OPA1688
+OPA1688                                                                                                                    www.ti.com
+
+SBOS724A ­ SEPTEMBER 2015 ­ REVISED JUNE 2022
+
+For example, a pair of headphones with a 95-dB/mW sensitivity given a 3-mW input signal produces a 100-dB
+SPL. If these headphones have a nominal impedance of 32 , then Equation 3 and Equation 4 describe the
+voltage and current from the headphone amplifier, respectively:
+
+V PIN uRHP 3 mW u 32 : 310 mVRMS                                                                                           (3)
+
+I PIN                                              3 mW                                                                    (4)
+     RHP                                           32 : 9.68 mARMS
+
+Headphones can present a capacitive load at high frequencies that can destabilize the headphone amplifier
+circuit. Many headphone amplifiers use a resistor in series with the output to maintain stability; however this
+solution also compromises audio quality. The OPA1688 is able to maintain stability into large capacitive loads;
+therefore, a series output resistor is not necessary in the headphone amplifier circuit. TINA-TITM simulations
+illustrate that the circuit in Figure 9-1 has a phase margin of approximately 50° with a 400-pF load connected
+directly to the amplifier output.
+
+9.2.1.3 Application Curves
+
+The headphone amplifier circuit in Figure 9-1 is tested with three common headphone impedances: 16 , 32 ,
+and 600 . The total harmonic distortion and noise (THD+N) for increasing output voltages is given in Figure
+9-3. This measurement is performed with a 1-kHz input signal and a measurement bandwidth of 22.4 kHz. The
+maximum output power and THD+N before clipping are given in Table 9-1. The maximum output power into
+low-impedance headphones is limited by the output current capabilities of the amplifier. For high-impedance
+headphones (600 ), the output voltage capabilities of the amplifier are the limiting factor. The circuit in Figure
+9-1 is tested using ±5-V supplies that are common in many portable systems. However, using higher supply
+voltages increases the output power into 600- headphones.
+
+                                        0
+
+Total Harmonic Distortion + Noise (dB)  -20
+
+                                        -40
+
+                                        -60
+
+                                        -80
+
+                                        -100
+
+                                        -120       0.01             0.1                                    1               10
+                                            0.001
+                                                                                                                                  C002
+                                                                    Amplitude (VRMS)
+
+                                                   Input signal = 1 kHz, measurement bandwidth = 22.4 kHz
+
+                                              Figure 9-3. THD+N for Increasing Output Voltages Into Three Load Impedances
+
+24 Submit Document Feedback                                                                        Copyright © 2022 Texas Instruments Incorporated
+
+                                                                    Product Folder Links: OPA1688
+www.ti.com                                                                                                                                                                                 OPA1688
+
+                                                                                                                                            SBOS724A ­ SEPTEMBER 2015 ­ REVISED JUNE 2022
+
+Table 9-1. Maximum Output Power and THD+N Before Clipping for Different Load Impedances
+
+LOAD IMPEDANCE ()                                                     MAXIMUM OUTPUT POWER BEFORE                                           THD+N AT MAXIMUM OUTPUT POWER
+                                                                                     CLIPPING (mW)                                                                   (dB)
+
+            16                                                                 32                                                                                         ­104.1
+
+            32                                                                 50                                                                                         ­109.5
+
+            600                                                                16                                                                                         ­117.8
+
+Figure 9-4, Figure 9-5, and Figure 9-6 further illustrate the exceptional performance of the OPA1688 as a
+headphone amplifier.
+
+Figure 9-4 shows the THD+N over frequency for a 500-mVRMS output signal into the same three load
+impedances previously tested.
+
+                                                                      0
+                   Total Harmonic Distortion + Noise (dB)
+                                                           ±20
+
+                                                           ±40
+
+                                                           ±60
+
+                                                           ±80
+
+                                                           ±100
+
+                                                           ±120         100                                                      1000       10000
+                                                                  10
+                                                                                                                                                             C003
+                                                                               Frequency (Hz)
+
+                                                                        90-kHz measurement bandwidth
+
+                     Figure 9-4. THD+N Measured over Frequency for a 500-mVRMS Output Level
+
+Figure 9-5 and Figure 9-6 show the output spectrum of the OPA1688 at low (1 mW) and high (50 mW) output
+power levels into a 32- load. The distortion harmonics in both cases are approximately 120 dB below the
+fundamental.
+
+0                                                                                                                                0
+
+±20                                                                                                                              ±20
+
+±40                                                                                                                              ±40
+
+Amplitude (dBc)±60                                                                                                               ±60
+                                                                                                                Amplitude (dBc)
+±80                                                                                                                              ±80
+
+±100                                                                                                                             ±100
+
+±120                                                                                                                             ±120
+
+±140                                                                                                                             ±140
+
+±160        5000   10000                                         15000  20000                                                    ±160       5000                   10000           15000  20000
+        0                                                                                                                                0
+
+                  Frequency (Hz)                                        C001                                                                                       Frequency (Hz)         C001
+
+Third harmonic is dominant at a level of ­117.6 dB relative to                                                                   Highest harmonic is the second harmonic at ­119 dB below
+
+                  the fundamental                                                                                                                 the fundamental
+
+Figure 9-5. Output Spectrum of a 1-mW, 1-kHz                                       Figure 9-6. Output Spectrum of a 50mW, 1kHz
+                 Tone into a 32- Load                                              Tone Into a 32 Load, Immediately Below the
+
+                                                                                                        Onset of Clipping
+
+Copyright © 2022 Texas Instruments Incorporated                                                                                                                    Submit Document Feedback 25
+
+                                                                      Product Folder Links: OPA1688
+OPA1688                                                                                    www.ti.com
+
+SBOS724A ­ SEPTEMBER 2015 ­ REVISED JUNE 2022
+
+10 Power Supply Recommendations
+
+The OPA1688 is specified for operation from 4.5 V to 36 V (±2.25 V to ±18 V); many specifications apply from
+­40°C to +85°C. Parameters that can exhibit significant variance with regard to operating voltage or temperature
+are presented in Section 7.6.
+
+                                                            CAUTION
+Supply voltages larger than 40 V can permanently damage the device; see also Section 7.1.
+
+Place 0.1-F bypass capacitors close to the power-supply pins to reduce errors coupling in from noisy or
+high-impedance power supplies. For more detailed information on bypass capacitor placement, see also Section
+11.
+
+26 Submit Document Feedback                                                   Copyright © 2022 Texas Instruments Incorporated
+
+                                               Product Folder Links: OPA1688
+www.ti.com                                                                                                                              OPA1688
+
+                                                                                         SBOS724A ­ SEPTEMBER 2015 ­ REVISED JUNE 2022
+
+11 Layout
+11.1 Layout Guidelines
+
+For best operational performance of the device, use good printed circuit board (PCB) layout practices, including:
+
+· Noise can propagate into analog circuitry through the power pins of the circuit as a whole and the op amp
+    itself. Bypass capacitors are used to reduce the coupled noise by providing low-impedance power sources
+    local to the analog circuitry.
+
+    ­ Connect low-ESR, 0.1-µF ceramic bypass capacitors between each supply pin and ground, placed as
+        close to the device as possible. A single bypass capacitor from V+ to ground is applicable for single-
+        supply applications.
+
+· Separate grounding for analog and digital portions of circuitry is one of the simplest and most-effective
+    methods of noise suppression. One or more layers on multilayer PCBs are usually devoted to ground planes.
+    A ground plane helps distribute heat and reduces EMI noise pickup. Make sure to physically separate digital
+    and analog grounds, paying attention to the flow of the ground current.
+
+· In order to reduce parasitic coupling, run the input traces as far away from the supply or output traces as
+    possible. If these traces cannot be kept separate, crossing the sensitive trace perpendicularly is much better
+    than in parallel with the noisy trace.
+
+· Place the external components as close to the device as possible. Figure 11-1 illustrates how keeping RF
+    and RG close to the inverting input minimizes parasitic capacitance.
+
+· Keep the length of input traces as short as possible. Always remember that the input traces are the most
+    sensitive part of the circuit.
+
+· Consider a driven, low-impedance guard ring around the critical traces. A guard ring can significantly reduce
+    leakage currents from nearby traces that are at different potentials.
+
+11.2 Layout Example
+
+                      Place components close
+
+Run the input traces  to device and to each                                                           VS+
+
+as far away from      other to reduce parasitic
+
+the supply lines           errors
+
+as possible                                      RF
+
+                                                     NC                                  NC
+
+                           RG                                                                              Use a low-ESR,
+
+                                                                                                           ceramic bypass
+
+                      GND                            ±IN                                 V+                capacitor
+
+                      VIN                            +IN                                 OUTPUT
+
+                                                     V±                                  NC      GND
+
+  VS±                      GND                            VOUT
+
+ Use low-ESR,                                                                                    Ground (GND) plane on another layer
+ceramic bypass
+
+    capacitor
+
+                      Figure 11-1. Operational Amplifier Board Layout for a Noninverting Configuration
+
+Copyright © 2022 Texas Instruments Incorporated                                                  Submit Document Feedback 27
+
+                                                          Product Folder Links: OPA1688
+OPA1688                                                                       www.ti.com
+
+SBOS724A ­ SEPTEMBER 2015 ­ REVISED JUNE 2022
+
+12 Device and Documentation Support
+12.1 Device Support
+
+12.1.1 Development Support
+12.1.1.1 PSpice® for TI
+
+PSpice® for TI is a design and simulation environment that helps evaluate performance of analog circuits. Create
+subsystem designs and prototype solutions before committing to layout and fabrication, reducing development
+cost and time to market.
+
+12.1.1.2 TINA-TITM Simulation Software (Free Download)
+
+TINA-TITM simulation software is a simple, powerful, and easy-to-use circuit simulation program based on a
+SPICE engine. TINA-TI simulation software is a free, fully-functional version of the TINATM software, preloaded
+with a library of macromodels, in addition to a range of both passive and active models. TINA-TI simulation
+software provides all the conventional dc, transient, and frequency domain analysis of SPICE, as well as
+additional design capabilities.
+
+Available as a free download from the Design tools and simulation web page, TINA-TI simulation software offers
+extensive post-processing capability that allows users to format results in a variety of ways. Virtual instruments
+offer the ability to select input waveforms and probe circuit nodes, voltages, and waveforms, creating a dynamic
+quick-start tool.
+
+                                                                 Note
+
+These files require that either the TINA software or TINA-TI software be installed. Download the free
+TINA-TI simulation software from the TINA-TITM software folder.
+
+12.2 Documentation Support
+12.2.1 Related Documentation
+
+· Texas Instruments, Feedback Plots Define Op Amp AC Performance application note
+· Texas Instruments, EMI Rejection Ratio of Operational Amplifiers application note
+· Texas Instruments, Op Amps for Everyone application note
+· Texas Instruments, Capacitive Load Drive Solution Using an Isolation Resistor reference design
+
+12.3 Receiving Notification of Documentation Updates
+
+To receive notification of documentation updates, navigate to the device product folder on ti.com. Click on
+Subscribe to updates to register and receive a weekly digest of any product information that has changed. For
+change details, review the revision history included in any revised document.
+
+12.4 Support Resources
+
+TI E2ETM support forums are an engineer's go-to source for fast, verified answers and design help -- straight
+from the experts. Search existing answers or ask your own question to get the quick design help you need.
+
+Linked content is provided "AS IS" by the respective contributors. They do not constitute TI specifications and do
+not necessarily reflect TI's views; see TI's Terms of Use.
+
+28 Submit Document Feedback                                                   Copyright © 2022 Texas Instruments Incorporated
+
+                                               Product Folder Links: OPA1688
+www.ti.com                                                                                                                     OPA1688
+
+                                                                                SBOS724A ­ SEPTEMBER 2015 ­ REVISED JUNE 2022
+
+12.5 Trademarks
+SoundPlusTM, TINA-TITM, and TI E2ETM are trademarks of Texas Instruments.
+TINATM is a trademark of DesignSoft, Inc.
+Bluetooth® is a registered trademark of Bluetooth SIG, Inc.
+PSpice® is a registered trademark of Cadence Design Systems, Inc.
+All trademarks are the property of their respective owners.
+
+12.6 Electrostatic Discharge Caution
+
+                        This integrated circuit can be damaged by ESD. Texas Instruments recommends that all integrated circuits be handled
+                        with appropriate precautions. Failure to observe proper handling and installation procedures can cause damage.
+
+                        ESD damage can range from subtle performance degradation to complete device failure. Precision integrated circuits may
+                        be more susceptible to damage because very small parametric changes could cause the device not to meet its published
+                        specifications.
+
+12.7 Glossary
+
+TI Glossary    This glossary lists and explains terms, acronyms, and definitions.
+
+13 Mechanical, Packaging, and Orderable Information
+
+The following pages include mechanical, packaging, and orderable information. This information is the most
+current data available for the designated devices. This data is subject to change without notice and revision of
+this document. For browser-based versions of this data sheet, refer to the left-hand navigation.
+
+Copyright © 2022 Texas Instruments Incorporated                                    Submit Document Feedback 29
+
+                                                 Product Folder Links: OPA1688
+www.ti.com                                                                                                                                                   PACKAGE OPTION ADDENDUM
+
+                                                                                                                                                                                                                             9-Nov-2025
+
+PACKAGING INFORMATION
+
+Orderable part number  Status Material type  Package | Pins          Package qty | Carrier  RoHS                   Lead finish/         MSL rating/          Op temp (°C)  Part marking
+                                                                                                                   Ball material        Peak reflow
+                       (1)     (2)                                                             (3)                                                              -40 to 85            (6)
+                                                                                                                             (4)                    (5)         -40 to 85
+      OPA1688ID        Active  Production     SOIC (D) | 8                 75 | TUBE         Yes                                                                -40 to 85     O1688A
+     OPA1688ID.B       Active  Production     SOIC (D) | 8                 75 | TUBE         Yes                      NIPDAU      Level-2-260C-1 YEAR           -40 to 85     O1688A
+     OPA1688IDR        Active  Production     SOIC (D) | 8           2500 | LARGE T&R        Yes                      NIPDAU      Level-2-260C-1 YEAR           -40 to 85     O1688A
+    OPA1688IDR.B       Active  Production     SOIC (D) | 8           2500 | LARGE T&R        Yes                      NIPDAU      Level-2-260C-1 YEAR           -40 to 85     O1688A
+   OPA1688IDRG4        Active  Production     SOIC (D) | 8           2500 | LARGE T&R        Yes                      NIPDAU      Level-2-260C-1 YEAR           -40 to 85     O1688A
+  OPA1688IDRG4.B       Active  Production     SOIC (D) | 8           2500 | LARGE T&R        Yes                      NIPDAU      Level-2-260C-1 YEAR           -40 to 85     O1688A
+   OPA1688IDRGR        Active  Production    SON (DRG) | 8           3000 | LARGE T&R        Yes                      NIPDAU      Level-2-260C-1 YEAR           -40 to 85     OP1688
+ OPA1688IDRGR.B        Active  Production    SON (DRG) | 8           3000 | LARGE T&R        Yes                      NIPDAU      Level-2-260C-1 YEAR           -40 to 85     OP1688
+   OPA1688IDRGT        Active  Production    SON (DRG) | 8            250 | SMALL T&R        Yes                      NIPDAU      Level-2-260C-1 YEAR           -40 to 85     OP1688
+  OPA1688IDRGT.B       Active  Production    SON (DRG) | 8            250 | SMALL T&R        Yes                      NIPDAU      Level-2-260C-1 YEAR           -40 to 85     OP1688
+ OPA1688IDRGTG4        Active  Production    SON (DRG) | 8            250 | SMALL T&R        Yes                      NIPDAU      Level-2-260C-1 YEAR                         OP1688
+OPA1688IDRGTG4.B       Active  Production    SON (DRG) | 8            250 | SMALL T&R        Yes                      NIPDAU      Level-2-260C-1 YEAR                         OP1688
+                                                                                                                      NIPDAU      Level-2-260C-1 YEAR
+
+(1) Status: For more details on status, see our product life cycle.
+
+(2) Material type: When designated, preproduction parts are prototypes/experimental devices, and are not yet approved or released for full production. Testing and final process, including without limitation quality assurance,
+reliability performance testing, and/or process qualification, may not yet be complete, and this item is subject to further changes or possible discontinuation. If available for ordering, purchases will be subject to an additional
+waiver at checkout, and are intended for early internal evaluation purposes only. These items are sold without warranties of any kind.
+
+(3) RoHS values: Yes, No, RoHS Exempt. See the TI RoHS Statement for additional information and value definition.
+
+(4) Lead finish/Ball material: Parts may have multiple material finish options. Finish options are separated by a vertical ruled line. Lead finish/Ball material values may wrap to two lines if the finish value exceeds the maximum
+column width.
+
+(5) MSL rating/Peak reflow: The moisture sensitivity level ratings and peak solder (reflow) temperatures. In the event that a part has multiple moisture sensitivity ratings, only the lowest level per JEDEC standards is shown.
+Refer to the shipping label for the actual reflow temperature that will be used to mount the part to the printed circuit board.
+
+(6) Part marking: There may be an additional marking, which relates to the logo, the lot trace code information, or the environmental category of the part.
+
+Multiple part markings will be inside parentheses. Only one part marking contained in parentheses and separated by a "~" will appear on a part. If a line is indented then it is a continuation of the previous line and the two
+combined represent the entire part marking for that device.
+
+                                                                     Addendum-Page 1
+www.ti.com                   PACKAGE OPTION ADDENDUM
+
+                                                                                             9-Nov-2025
+
+Important Information and Disclaimer:The information provided on this page represents TI's knowledge and belief as of the date that it is provided. TI bases its knowledge and belief on information provided by third parties, and
+makes no representation or warranty as to the accuracy of such information. Efforts are underway to better integrate information from third parties. TI has taken and continues to take reasonable steps to provide representative
+and accurate information but may not have conducted destructive testing or chemical analysis on incoming materials and chemicals. TI and TI suppliers consider certain information to be proprietary, and thus CAS numbers
+and other limited information may not be available for release.
+
+In no event shall TI's liability arising out of such information exceed the total purchase price of the TI part(s) at issue in this document sold by TI to Customer on an annual basis.
+
+            Addendum-Page 2
+                                                                     PACKAGE MATERIALS INFORMATION
+
+www.ti.com                                                                                                                         10-Aug-2026
+
+TAPE AND REEL INFORMATION                                               TAPE DIMENSIONS
+                                                                     K0 P1
+         REEL DIMENSIONS
+
+                                                                                                                             B0 W
+
+                                      Reel
+                                   Diameter
+
+                                                                     Cavity  A0
+
+                                                    A0 Dimension designed to accommodate the component width
+                                                    B0 Dimension designed to accommodate the component length
+                                                    K0 Dimension designed to accommodate the component thickness
+                                                    W Overall width of the carrier tape
+                                                    P1 Pitch between successive cavity centers
+
+                                          Reel Width (W1)
+                             QUADRANT ASSIGNMENTS FOR PIN 1 ORIENTATION IN TAPE
+
+                                                                                                             Sprocket Holes
+
+                                             Q1 Q2        Q1 Q2              User Direction of Feed
+                                             Q3 Q4        Q3 Q4
+
+                                                   Pocket Quadrants
+
+*All dimensions are nominal
+
+Device                       Package Package Pins   SPQ   Reel Reel A0 B0 K0 P1 W                                                  Pin1
+                               Type Drawing
+                                                    2500  Diameter Width (mm) (mm) (mm) (mm) (mm) Quadrant
+                                                    2500
+                                                    3000  (mm) W1 (mm)
+                                                    250
+    OPA1688IDR               SOIC  D         8      250   330.0 12.4 6.4 5.2 2.1 8.0 12.0                                          Q1
+  OPA1688IDRG4
+ OPA1688IDRGR                SOIC  D         8            330.0 12.4 6.4 5.2 2.1 8.0 12.0                                          Q1
+  OPA1688IDRGT
+OPA1688IDRGTG4               SON DRG 8                    330.0 12.4 3.3 3.3 1.1 8.0 12.0                                          Q2
+
+                             SON DRG 8                    180.0 12.4 3.3 3.3 1.1 8.0 12.0                                          Q2
+
+                             SON DRG 8                    180.0 12.4 3.3 3.3 1.1 8.0 12.0                                          Q2
+
+                                                    Pack Materials-Page 1
+www.ti.com                                         PACKAGE MATERIALS INFORMATION
+ TAPE AND REEL BOX DIMENSIONS
+                                                                                                                                                 10-Aug-2026
+
+                                                   Width (mm)
+
+                                                                      H
+
+W                                               L
+
+*All dimensions are nominal  Package Type  Package Drawing Pins  SPQ     Length (mm)  Width (mm)  Height (mm)
+              Device               SOIC                          2500         353.0       353.0        32.0
+                                   SOIC    D       8             2500         353.0       353.0        32.0
+         OPA1688IDR                SON                           3000         346.0       346.0        33.0
+       OPA1688IDRG4                SON     D       8             250          210.0       185.0        35.0
+       OPA1688IDRGR                SON                           250          210.0       185.0        35.0
+       OPA1688IDRGT                        DRG     8
+     OPA1688IDRGTG4
+                                           DRG     8
+
+                                           DRG     8
+
+                                                Pack Materials-Page 2
+www.ti.com                                              PACKAGE MATERIALS INFORMATION
+
+TUBE                                                                                                                                                  10-Aug-2026
+
+      T - Tube                                           L - Tube length
+        height
+
+W - Tube
+  width
+
+B - Alignment groove width
+
+*All dimensions are nominal  Package Name Package Type  Pins  SPQ  L (mm)  W (mm)  T (µm)  B (mm)
+              Device                                      8    75   506.6      8    3940     4.32
+                             D  SOIC                      8    75   506.6      8    3940     4.32
+          OPA1688ID
+         OPA1688ID.B         D  SOIC
+
+                                      Pack Materials-Page 3
+DRG 8                            GENERIC PACKAGE VIEW
+
+3 x 3, 0.5 mm pitch                    WSON - 0.8 mm max height
+
+                                                   PLASTIC SMALL OUTLINE - NO LEAD
+
+This image is a representation of the package family, actual package may vary.
+                  Refer to the product data sheet for package details.
+
+                                                                                4225794/A
+
+                     www.ti.com
+DRG0008A                                                                                                                                SCALE 5.000            PACKAGE OUTLINE
+
+                                                       A  3.1                                                                                               WSON - 0.8 mm max height
+                            PIN 1 INDEX AREA              2.9
+                                                                                                                                                                       PLASTIC SMALL OUTLINE - NO LEAD
+
+                                                                                                                                                        B
+
+                                                                                                                                                        3.1
+                                                                                                                                                        2.9
+
+        0.8                                                                                                                                                      C
+        0.7                                                                                                                                                           SEATING PLANE
+
+           0.05                                                                                                                                                     0.08 C
+           0.00
+
+              EXPOSED                                     1.2 0.1                                                                                                      (0.2) TYP
+        THERMAL PAD
+
+                    4                                                                                                                                5
+                                                                                                                                                             2 0.1
+        2X
+        1.5
+
+                           1                                                                                                                         8
+        6X 0.5
+                                                                                                                                                             8X  0.3
+                  PIN 1 ID                                                                                                                                       0.2
+                                                                   0.6
+                                                          8X       0.4                                                                                           0.1   CAB
+                                                                                                                                                                        C
+                                                                                                                                                                 0.08
+
+                                                                                                                                                                                     4218885/A 03/2020
+
+NOTES:
+
+1. All linear dimensions are in millimeters. Any dimensions in parenthesis are for reference only. Dimensioning and tolerancing
+   per ASME Y14.5M.
+
+2. This drawing is subject to change without notice.
+3. The package thermal pad must be soldered to the printed circuit board for thermal and mechanical performance.
+
+                                                          www.ti.com
+DRG0008A                                                    EXAMPLE BOARD LAYOUT
+
+                                                                    WSON - 0.8 mm max height
+
+                                                                                 PLASTIC SMALL OUTLINE - NO LEAD
+
+                  8X (0.7)                       (1.2)
+                                                SYMM
+                                1
+           8X (0.25)                                                 8
+
+                    SYMM                                                             (2)
+                                                                        (0.75)
+                 6X (0.5)                                            5
+                                4
+                                   ( 0.2) VIA
+          (R0.05) TYP                      TYP
+
+                                                        (0.35)
+
+                                                (2.7)
+
+                                   LAND PATTERN EXAMPLE
+
+                                       EXPOSED METAL SHOWN
+                                                  SCALE:20X
+
+             0.07 MAX                                                0.07 MIN
+             ALL AROUND                                              ALL AROUND
+
+EXPOSED                                                 EXPOSED
+    METAL                                                   METAL
+
+SOLDER MASK                        METAL                METAL UNDER  SOLDER MASK
+OPENING                                                 SOLDER MASK  OPENING
+
+           NON SOLDER MASK                                           SOLDER MASK
+                   DEFINED                                               DEFINED
+
+               (PREFERRED)
+
+                                   SOLDER MASK DETAILS
+
+                                                                                                                                                                    4218885/A 03/2020
+
+NOTES: (continued)
+
+4. This package is designed to be soldered to a thermal pad on the board. For more information, see Texas Instruments literature
+   number SLUA271 (www.ti.com/lit/slua271).
+
+5. Vias are optional depending on application, refer to device data sheet. If any vias are implemented, refer to their locations shown
+   on this view. It is recommended that vias under paste be filled, plugged or tented.
+
+                                                www.ti.com
+DRG0008A                       EXAMPLE STENCIL DESIGN
+
+                                        WSON - 0.8 mm max height
+
+                                                      PLASTIC SMALL OUTLINE - NO LEAD
+
+         8X (0.7)        SYMM  METAL
+   8X (0.25) 1                 TYP
+
+            SYMM                                      8
+
+       6X (0.5)                                                                                          (1.79)
+                      4
+                                                                                                      5
+(R0.05) TYP
+                                                   (1.13)
+
+                                                    (2.7)
+
+                               SOLDER PASTE EXAMPLE
+
+                              BASED ON 0.125 mm THICK STENCIL
+                                              EXPOSED PAD
+
+                         84% PRINTED SOLDER COVERAGE BY AREA
+                                                 SCALE:25X
+
+                                                                                                                                                                    4218885/A 03/2020
+NOTES: (continued)
+6. Laser cutting apertures with trapezoidal walls and rounded corners may offer better paste release. IPC-7525 may have alternate
+
+   design recommendations.
+
+                                                                                  www.ti.com
+D0008A                                                            PACKAGE OUTLINE
+
+             A                                                     SOIC - 1.75 mm max height
+                        1
+                                            SCALE 2.800
+       .189-.197
+       [4.81-5.00]                                                                 SMALL OUTLINE INTEGRATED CIRCUIT
+
+        NOTE 3                 .228-.244 TYP                                                                                          C
+                        4      [5.80-6.19]                                                                  SEATING PLANE
+                            B
+                                           PIN 1 ID AREA                                                             .004 [0.1] C
+                                                                                      6X .050
+                                                                                            [1.27]
+
+                                                                          8
+
+                               .150-.157                2X                                                  .069 MAX
+                               [3.81-3.98]            .150                                                  [1.75]
+                                                      [3.81]
+                                NOTE 4
+                                                                                 4X (0 -15 )
+
+                                            5
+                                                      8X .012-.020
+                                                          [0.31-0.51]
+                                                     .010 [0.25] C A B
+
+                         4X (0 -15 )             .005-.010 TYP
+SEE DETAIL A                                     [0.13-0.25]
+
+                                            .010
+                                            [0.25]
+
+                                            0 -8                                                                             .004-.010
+                                                                                                                             [0.11-0.25]
+                                                  .016-.050
+                                                  [0.41-1.27]                                               DETAIL A
+
+                                                                                                    (.041)   TYPICAL
+                                                                                                    [1.04]
+
+                                                                                                                                                                  4214825/C 02/2019
+
+NOTES:
+
+1. Linear dimensions are in inches [millimeters]. Dimensions in parenthesis are for reference only. Controlling dimensions are in inches.
+   Dimensioning and tolerancing per ASME Y14.5M.
+
+2. This drawing is subject to change without notice.
+3. This dimension does not include mold flash, protrusions, or gate burrs. Mold flash, protrusions, or gate burrs shall not
+
+   exceed .006 [0.15] per side.
+4. This dimension does not include interlead flash.
+5. Reference JEDEC registration MS-012, variation AA.
+
+                                            www.ti.com
+D0008A                                                        EXAMPLE BOARD LAYOUT
+
+                                                                      SOIC - 1.75 mm max height
+
+                                                                               SMALL OUTLINE INTEGRATED CIRCUIT
+
+                  8X (.061 )                      SYMM                     SEE
+                        [1.55]                                             DETAILS
+                                  1                                     8
+
+               8X (.024)                                                     SYMM
+                    [0.6]
+
+                                                                           (R.002 ) TYP
+
+                                                                        5  [0.05]
+
+           6X (.050 )   4
+                [1.27]
+                                                        (.213)
+                                                         [5.4]
+
+                                     LAND PATTERN EXAMPLE
+
+                                         EXPOSED METAL SHOWN
+                                                     SCALE:8X
+
+        METAL                        SOLDER MASK        SOLDER MASK                                 METAL UNDER
+                                     OPENING                   OPENING                              SOLDER MASK
+
+EXPOSED                                                    EXPOSED
+    METAL                                                      METAL
+
+                     .0028 MAX       SOLDER MASK DETAILS                        .0028 MIN
+                     [0.07]                                                     [0.07]
+                     ALL AROUND                                                 ALL AROUND
+
+           NON SOLDER MASK                                                 SOLDER MASK
+                   DEFINED                                                     DEFINED
+
+                                                                                                    4214825/C 02/2019
+
+NOTES: (continued)
+
+6. Publication IPC-7351 may have alternate designs.
+7. Solder mask tolerances between and around signal pads can vary based on board fabrication site.
+
+                                                  www.ti.com
+D0008A                                 EXAMPLE STENCIL DESIGN
+
+                                                SOIC - 1.75 mm max height
+
+                                                          SMALL OUTLINE INTEGRATED CIRCUIT
+
+           8X (.061 )          SYMM
+                 [1.55]
+                            1          8
+                                            SYMM
+        8X (.024)
+             [0.6]
+
+                                                                  (R.002 ) TYP
+
+                                       5                          [0.05]
+
+        6X (.050 )   4
+             [1.27]
+
+                               (.213)
+                                [5.4]
+
+                              SOLDER PASTE EXAMPLE
+
+                     BASED ON .005 INCH [0.125 MM] THICK STENCIL
+                                                SCALE:8X
+
+                                                                                                                                                                  4214825/C 02/2019
+NOTES: (continued)
+8. Laser cutting apertures with trapezoidal walls and rounded corners may offer better paste release. IPC-7525 may have alternate
+
+   design recommendations.
+9. Board assembly site may have different recommendations for stencil design.
+
+                                                                                 www.ti.com
+                                 IMPORTANT NOTICE AND DISCLAIMER
+
+TI PROVIDES TECHNICAL AND RELIABILITY DATA (INCLUDING DATASHEETS), DESIGN RESOURCES (INCLUDING REFERENCE
+DESIGNS), APPLICATION OR OTHER DESIGN ADVICE, WEB TOOLS, SAFETY INFORMATION, AND OTHER RESOURCES "AS IS"
+AND WITH ALL FAULTS, AND DISCLAIMS ALL WARRANTIES, EXPRESS AND IMPLIED, INCLUDING WITHOUT LIMITATION ANY
+IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE OR NON-INFRINGEMENT OF THIRD
+PARTY INTELLECTUAL PROPERTY RIGHTS.
+
+These resources are intended for skilled developers designing with TI products. You are solely responsible for (1) selecting the appropriate
+TI products for your application, (2) designing, validating and testing your application, and (3) ensuring your application meets applicable
+standards, and any other safety, security, regulatory or other requirements.
+
+These resources are subject to change without notice. TI grants you permission to use these resources only for development of an
+application that uses the TI products described in the resource. Other reproduction and display of these resources is prohibited. No license
+is granted to any other TI intellectual property right or to any third party intellectual property right. TI disclaims responsibility for, and you fully
+indemnify TI and its representatives against any claims, damages, costs, losses, and liabilities arising out of your use of these resources.
+
+TI's products are provided subject to TI's Terms of Sale, TI's General Quality Guidelines, or other applicable terms available either on
+ti.com or provided in conjunction with such TI products. TI's provision of these resources does not expand or otherwise alter TI's applicable
+warranties or warranty disclaimers for TI products. Unless TI explicitly designates a product as custom or customer-specified, TI products
+are standard, catalog, general purpose devices.
+
+TI objects to and rejects any additional or different terms you may propose.
+
+IMPORTANT NOTICE
+
+                                                           Copyright © 2026, Texas Instruments Incorporated
+
+                                                                               Last updated 10/2025
+

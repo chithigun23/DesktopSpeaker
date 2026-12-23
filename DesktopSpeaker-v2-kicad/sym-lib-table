@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "DS2") (type "KiCad") (uri "${KIPRJMOD}/lib/DS2.kicad_symdir") (options "") (descr "Desktop Speaker v2 parts"))
+)

@@ -9,7 +9,8 @@ Updated: 2026-11-03 (current status section below refreshed after the CAD comple
 - USB-C audio/power, Bluetooth and 3.5 mm auxiliary input; switched 3.5 mm headphone output.
 - Battery operation and operation directly from external power. User now requests actual operation across common 5–20 V USB PD contracts, alongside traditional 5 V / 2 A adapter support. User decided (2026-10-05): support standard 5/9/15/20 V PD only; EPR 28/36/48 V is out of scope. Actual allowed current depends on source/cable capability; fallback to 5 V does not grant 2 A.
 - Prioritize battery life, low standby/storage current and battery longevity when usually plugged in.
-- Target a protected 1S pack around 10 Ah (2026-11-03: owner decision **1S4P, 4 x Samsung INR21700-50S, 20 Ah, about 72 Wh**; HANDOVER "Pack decision 1S4P (2026-11-03)"). Enclosure dimensions and acoustic volume drive selection; weight is not a concern and a heavier enclosure is welcome if acoustics benefit.
+- **2026-12-24: owner decision, v2 uses a 4S1P pack (the same four 21700 cells in series, 14.4 V, 5 Ah, about 72 Wh). This replaces the 1S choice below.** v2 schematic: `DesktopSpeaker-v2-kicad/`; reasons: `ai-files/reports/v2-design-basis-2026-12-24.md`.
+- (v1) Target a protected 1S pack around 10 Ah (2026-11-03: owner decision **1S4P, 4 x Samsung INR21700-50S, 20 Ah, about 72 Wh**; HANDOVER "Pack decision 1S4P (2026-11-03)"). Enclosure dimensions and acoustic volume drive selection; weight is not a concern and a heavier enclosure is welcome if acoustics benefit.
 - Use automatic USB-A source detection with a conservative fallback; a 2 A label alone does not grant USB host current.
 - Custom PCB for internal electronics. Placement and routing (R6m) exist and are adopted; see "PCB status" below. (2026-11-03: superseded by the routing restart; current board RT-15H, see "Current status (2026-11-03)".)
 

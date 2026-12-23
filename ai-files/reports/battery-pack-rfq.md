@@ -1,5 +1,7 @@
 # Battery pack RFQ (draft for the user to send; 1S4P version 2026-11-03, first draft 1S2P 2026-10-12)
 
+**Do not send this version (2026-12-24).** v2 uses a 4S1P pack, which needs a 4S protection board with balancing, different currents, a thermistor on its own two wires (not joined to P- inside the pack) and a new shape. A new request is written once the enclosure size is known.
+
 Send to: Keeppower (keeppower.com.cn sales), CM Batteries (cmbatteries.com), or any pack assembler; see `sourcing-2026-10-12.md` section 4 for the candidates found (they were found for 1S2P; ask them for the 1S4P version below).
 
 2026-11-03: the owner chose **1S4P** (4 x Samsung INR21700-50S, 20 Ah, about 72 Wh). Basis: `battery-4p-feasibility-2026-11-03.md` (sections 1.5, 2.4, 2.7, 2.8, 3.2), CAD v15 (`ai-files/cad/v15/`), `charge-policy-2026-11-02.md` section 12. Compared with the 1S2P draft, these items changed: cell count (1), protection with over-current trip window and per-cell fusing (2), NTC position (3), lead length (4), outline and PCM position (5), cell matching and welding (6), documents including UN38.3 (7). The 1S2P draft is kept at the end as history.

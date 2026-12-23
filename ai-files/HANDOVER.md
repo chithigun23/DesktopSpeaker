@@ -1,8 +1,16 @@
 # Desktop Speaker handover
 
-Updated 2026-11-03. The current KiCad schematics are the source of truth. Update this file in place; keep future AI exports, reports and helpers under `ai-files/` instead of creating additional notes around the project.
+Updated 2026-12-24. The current KiCad schematics are the source of truth. Update this file in place; keep future AI exports, reports and helpers under `ai-files/` instead of creating additional notes around the project.
 
-## Current state (2026-11-03)
+## v2 started (2026-12-24)
+
+- **Owner decision 2026-12-24: v2 with a 4S1P pack.** The v1 work below (RT-16 board, 1S4P pack, CAD v16) is superseded, but kept.
+- **Schematic:** `DesktopSpeaker-v2-kicad/`, 10 sheets, drawn by `generator/build.py` and checked by `generator/check.py`. Its README says how to change it. Preview: `ai-files/DesktopSpeaker-v2-preview.pdf`.
+- **Reasons, power budget, clocks, protection, parts to watch and what is not verified:** `ai-files/reports/v2-design-basis-2026-12-24.md`.
+- **Checks (2026-12-24):** 0 ERC messages, all 185 nets match the intended connections, reviewed independently against the data sheets. Not simulated or built.
+- **Next:** the owner agrees the schematic, then the pack quote for 4S (balancing board, new shape), a new enclosure and the PCB layout. No layout before the owner asks for it.
+
+## v1 state (2026-11-03)
 
 - **Schematic:** complete, 11 child sheets; patches P1/P4/P5 applied; ERC 240 = inherited set, 0 new. Power stack TPS25730D + BQ25792 + MAX17048, MCU STM32G071RBT6, BM83, TAS5825M x2, PCM1862, PCM2902C.
 - **PCB:** RT-15H (`ai-files/pcb/gui-finish/`): DRC 0 violations, 9 unconnected (273 of 282 routed). Next: the owner routes the 9 in the GUI, then `regen_final.sh`, adoption into `DesktopSpeaker-kicad/` (still R6q there), fab output and order. Sections "RT-15 and GUI finish package" and earlier RT entries.
@@ -11,7 +19,7 @@ Updated 2026-11-03. The current KiCad schematics are the source of truth. Update
 - **BOM:** JLC BOM 90 lines / 318 placements; hardware buy list `bom/hardware-buy-list.csv`/`.md` updated with the fastener schedule and the review parts; owner order list in `reports/review-fixes-2026-11-03.md`. All subtotals are partial, not a product cost. U1/U2/U19 at 0 stock at LCSC/JLC (buy elsewhere).
 - **Firmware:** none written (spec only); deferred by the owner. Nothing sounds or charges without it.
 
-## Current continuation summary (refreshed 2026-10-10; history, superseded by "Current state (2026-11-03)" above)
+## Current continuation summary (refreshed 2026-10-10; history, superseded by "v1 state (2026-11-03)" above)
 
 Schematic and board are both complete. The PCB (placement plus routing) exists, is adopted into `DesktopSpeaker-kicad/`, and is NOT fab-ready until the GUI steps below. Older dated sections below are history; where they mention STUSB4500, BQ25895, STL9P3LLH6, TPS26600 or "no PCB", they are superseded: the active power stack is TPS25730D (USB_PD) + BQ25792 (Battery_Charger, 5-20 V), MAX17048 gauge, STM32G071RBT6 MCU. Evidence: `reports/project-review-fable.md` (whole-project review: circuit and routing release-candidate quality, not fab-ready), `reports/adopt-r6m.md`, `reports/pcb-routing-r6a..r6m.md` with Fable reviews r6j/r6k/r6l, `reports/bom-sourcing-pass.md`, `reports/sync-y200-c275.md`, `reports/erc-cleanup.md`.
 

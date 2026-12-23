@@ -1,0 +1,2028 @@
+(kicad_sch
+	(version 20250114)
+	(generator "desktop_speaker_v2")
+	(generator_version "1")
+	(uuid "e7449b5e-3183-59cb-ba19-262389baa2c0")
+	(paper "A4")
+	(title_block (title "4S battery input, rocker switch and reverse protection") (date "2026-12-24") (rev "2.0") (company "Desktop Speaker v2"))
+	(lib_symbols
+		(symbol "DS2:505578-0671"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "505578-0671"
+				(at 1.27 -10.16 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "DS2:Molex_Micro-Lock_Plus_505578-0671_1x06-1MP_P2.00mm_Horizontal"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://www.molex.com/en-us/products/part-detail/5055780671"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Molex Micro-Lock Plus 2.0 mm pitch header, 6 circuits, single row, right angle (side entry), SMT, latching, tin, black, mates with 505570-0601"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Manufacturer" "Molex"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "MPN" "505578-0671"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Mating_Housing" "505570-0601"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Mating_Crimp" "505572-1000"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "connector Molex Micro-Lock Plus microlock 2mm latching"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Molex*Micro-Lock*Plus*1x06-1MP*P2.00mm*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "505578-0671_1_1"
+				(rectangle
+					(start -1.27 6.35)
+					(end 1.27 -8.89)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(rectangle
+					(start -1.27 5.207)
+					(end 0 4.953)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 2.667)
+					(end 0 2.413)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 0.127)
+					(end 0 -0.127)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -2.413)
+					(end 0 -2.667)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -4.953)
+					(end 0 -5.207)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -7.493)
+					(end 0 -7.747)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.016 -9.652)
+						(xy 1.016 -9.652)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(text "Mounting"
+					(at 0 -9.271 0)
+					(effects
+						(font
+							(size 0.381 0.381)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 5.08 0)
+					(length 3.81)
+					(name "Pin_1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 2.54 0)
+					(length 3.81)
+					(name "Pin_2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "Pin_3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -2.54 0)
+					(length 3.81)
+					(name "Pin_4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -5.08 0)
+					(length 3.81)
+					(name "Pin_5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -7.62 0)
+					(length 3.81)
+					(name "Pin_6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -12.7 90)
+					(length 3.048)
+					(name "MountPin"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "MP"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Device:C"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.254)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "C"
+				(at 0.635 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "C"
+				(at 0.635 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" ""
+				(at 0.9652 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Unpolarized capacitor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "cap capacitor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "C_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "C_0_1"
+				(polyline
+					(pts
+						(xy -2.032 0.762)
+						(xy 2.032 0.762)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.032 -0.762)
+						(xy 2.032 -0.762)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "C_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 2.794)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 2.794)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Device:C_Polarized"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.254)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "C"
+				(at 0.635 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "C_Polarized"
+				(at 0.635 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" ""
+				(at 0.9652 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Polarized capacitor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "cap capacitor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "CP_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "C_Polarized_0_1"
+				(rectangle
+					(start -2.286 0.508)
+					(end 2.286 1.016)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.778 2.286)
+						(xy -0.762 2.286)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 2.794)
+						(xy -1.27 1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 2.286 -0.508)
+					(end -2.286 -1.016)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+			)
+			(symbol "C_Polarized_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 2.794)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 2.794)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Device:D_TVS"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "D"
+				(at 0 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "D_TVS"
+				(at 0 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Bidirectional transient-voltage-suppression diode"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "diode TVS thyrector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "TO-???* *_Diode_* *SingleDiode* D_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "D_TVS_0_1"
+				(polyline
+					(pts
+						(xy -2.54 1.27)
+						(xy -2.54 -1.27)
+						(xy 2.54 1.27)
+						(xy 2.54 -1.27)
+						(xy -2.54 1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.508 1.27)
+						(xy 0 1.27)
+						(xy 0 -1.27)
+						(xy -0.508 -1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 0)
+						(xy -1.27 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "D_TVS_1_1"
+				(pin passive line
+					(at -3.81 0 0)
+					(length 2.54)
+					(name "A1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 3.81 0 180)
+					(length 2.54)
+					(name "A2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Device:Fuse"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "F"
+				(at 2.032 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Fuse"
+				(at -1.905 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at -1.778 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Fuse"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "fuse"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "*Fuse*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Fuse_0_1"
+				(rectangle
+					(start -0.762 -2.54)
+					(end 0.762 2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 2.54)
+						(xy 0 -2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "Fuse_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Device:R"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "R"
+				(at 2.032 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "R"
+				(at 0 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at -1.778 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "R res resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "R_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "R_0_1"
+				(rectangle
+					(start -1.016 -2.54)
+					(end 1.016 2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "R_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Transistor_FET:Si7617DN"
+			(pin_names
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "Q"
+				(at 5.08 1.905 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "Si7617DN"
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "Package_SO:Vishay_PowerPAK_1212-8_Single"
+				(at 5.08 -1.905 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(italic yes)
+					)
+					(justify left)
+				)
+			)
+			(property "Datasheet" "https://www.vishay.com/docs/65164/si7617dn.pdf"
+				(at 5.08 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Description" "-35A Id, -30V Vds, 0.0123 Ohm Ron, PowerPAK-8"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "P-Channel MOSFET"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Vishay*PowerPAK*1212*Single*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Si7617DN_0_1"
+				(polyline
+					(pts
+						(xy 0.254 1.905)
+						(xy 0.254 -1.905)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.254 0)
+						(xy -2.54 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 2.286)
+						(xy 0.762 1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 1.778)
+						(xy 3.302 1.778)
+						(xy 3.302 -1.778)
+						(xy 0.762 -1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 0.508)
+						(xy 0.762 -0.508)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.762 -1.27)
+						(xy 0.762 -2.286)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 1.651 0)
+					(radius 2.794)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.286 0)
+						(xy 1.27 0.381)
+						(xy 1.27 -0.381)
+						(xy 2.286 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 2.54)
+						(xy 2.54 1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 2.54 1.778)
+					(radius 0.254)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(circle
+					(center 2.54 -1.778)
+					(radius 0.254)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 -2.54)
+						(xy 2.54 0)
+						(xy 0.762 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.794 -0.508)
+						(xy 2.921 -0.381)
+						(xy 3.683 -0.381)
+						(xy 3.81 -0.254)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 3.302 -0.381)
+						(xy 2.921 0.254)
+						(xy 3.683 0.254)
+						(xy 3.302 -0.381)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "Si7617DN_1_1"
+				(pin passive line
+					(at 2.54 -5.08 90)
+					(length 2.54)
+					(name "S"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 -5.08 90)
+					(length 2.54)
+					(hide yes)
+					(name "S"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 -5.08 90)
+					(length 2.54)
+					(hide yes)
+					(name "S"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "G"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 5.08 270)
+					(length 2.54)
+					(name "D"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "power:GND"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#PWR"
+				(at 0 -6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "GND"
+				(at 0 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "global power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "GND_0_1"
+				(polyline
+					(pts
+						(xy 0 0)
+						(xy 0 -1.27)
+						(xy 1.27 -1.27)
+						(xy 0 -2.54)
+						(xy -1.27 -1.27)
+						(xy 0 -1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "GND_1_1"
+				(pin power_in line
+					(at 0 0 270)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "power:PWR_FLAG"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#FLG"
+				(at 0 1.905 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "PWR_FLAG"
+				(at 0 3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Special symbol for telling ERC where power comes from"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "flag power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "PWR_FLAG_0_0"
+				(pin power_out line
+					(at 0 0 90)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "PWR_FLAG_0_1"
+				(polyline
+					(pts
+						(xy 0 0)
+						(xy 0 1.27)
+						(xy -1.016 1.905)
+						(xy 0 2.54)
+						(xy 1.016 1.905)
+						(xy 0 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+	)
+	(text "4S battery input, rocker switch and reverse protection" (exclude_from_sim no) (at 12.7 15.24 0) (effects (font (size 2 2) (thickness 0.3) (bold yes)) (justify left top)) (uuid "01cc0bdf-0c06-508f-bc45-01321196545f"))
+	(text "4S1P lithium-ion pack, 12 to 16.8 V, with its own protection and balancing board. The pack must carry the balancer: the charger does not balance.\nCurrent flows both ways here (charge and discharge), so an eFuse cannot be used. Its jobs are split up: the fuse for a short circuit, the transistor for a reversed pack, the pack's own board for over-current." (exclude_from_sim no) (at 12.7 20.32 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "26c4fd21-d0ea-5668-adc9-4b694abe86a7"))
+	(text "Clamps at 27.6 V (21.7 A)" (exclude_from_sim no) (at 96.52 100.076 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "741cd23b-1734-519a-9a52-c8a078a511ce"))
+	(text "Slow start: closing the rocker charges about 500 uF. The first transistor ramps it over about 15 ms at 0.6 A, instead of tens of amps through the charger chip.\nAfter switching off, wait a second before switching on again: the transistor needs that long to turn off fully.\n\nSecond pole of the rocker (ON_N): with the rocker off it also opens the thermistor, so the charger sees 'too cold' and does not try to charge\nthe empty capacitors when USB is plugged in. The pack's thermistor must have its own two wires, not connected to P- inside the pack.\n\nThe charger chip stands 20 V at most on BAT, and 6 A RMS from the battery. Firmware must hold the amplifiers under 6 A RMS: the fuse does not protect that range.\nPack plugged in with the rocker already on: BAT peaks at 17 to 19 V (calculated for 0.3 to 1 uH of lead; measure it on the first board).\n\nLIMIT: the second transistor blocks a reversed pack only while BAT is discharged. With USB plugged in, or just after, BAT holds it on and only the fuse acts.\nSo connect a new pack with USB unplugged and the rocker off. The plug is keyed, so this needs a pack that was wired wrongly." (exclude_from_sim no) (at 12.7 111.76 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "88c21456-e0d2-5c9c-9590-a17ac1d718ed"))
+	(junction (at 48.26 53.34) (diameter 0) (color 0 0 0 0) (uuid "37877c3f-be69-5829-a6f9-5304f2af0fd3"))
+	(junction (at 48.26 66.04) (diameter 0) (color 0 0 0 0) (uuid "4223b6fd-9a6c-5588-b33e-a43f3e24da4b"))
+	(junction (at 48.26 71.12) (diameter 0) (color 0 0 0 0) (uuid "e1d3ef7c-8d29-5015-a26d-d8dc52004ff4"))
+	(junction (at 91.44 53.34) (diameter 0) (color 0 0 0 0) (uuid "13990326-63a9-5169-a46c-fbd2e5872844"))
+	(junction (at 91.44 60.96) (diameter 0) (color 0 0 0 0) (uuid "15c81169-8795-5215-8431-cdfdf12096a2"))
+	(junction (at 106.68 86.36) (diameter 0) (color 0 0 0 0) (uuid "da120792-ee77-551b-8fa3-fe481d92e737"))
+	(junction (at 121.92 86.36) (diameter 0) (color 0 0 0 0) (uuid "f43a6e4d-fc40-5755-9b2b-53a3b20a47d1"))
+	(junction (at 134.62 78.74) (diameter 0) (color 0 0 0 0) (uuid "9b70b9f6-e44c-58c4-9acc-6823a05b8231"))
+	(junction (at 134.62 86.36) (diameter 0) (color 0 0 0 0) (uuid "e02bc6eb-f476-57e1-92ae-8c4ccf12815b"))
+	(junction (at 152.4 78.74) (diameter 0) (color 0 0 0 0) (uuid "a248c5fa-c842-5fa1-9e23-1508e7a6cbd1"))
+	(junction (at 167.64 86.36) (diameter 0) (color 0 0 0 0) (uuid "a98224cf-38fe-5193-883f-0ebd933e33c6"))
+	(junction (at 223.52 86.36) (diameter 0) (color 0 0 0 0) (uuid "06b1d065-24f5-51e3-a5bf-3eb6eaa17d33"))
+	(wire (pts (xy 20.32 46.99) (xy 20.32 73.66)) (stroke (width 0) (type default)) (uuid "425bb96c-d674-57ee-ad02-0732da24c21c"))
+	(wire (pts (xy 20.32 46.99) (xy 35.56 46.99)) (stroke (width 0) (type default)) (uuid "1c2bf7d0-357a-50f6-86ca-09a9cf83d0d8"))
+	(wire (pts (xy 35.56 46.99) (xy 35.56 48.26)) (stroke (width 0) (type default)) (uuid "8a2d987e-3b43-5860-8c66-c7581b670ab0"))
+	(wire (pts (xy 40.64 53.34) (xy 48.26 53.34)) (stroke (width 0) (type default)) (uuid "a6115514-1417-5c31-8b11-c8f7af5e0e91"))
+	(wire (pts (xy 40.64 55.88) (xy 48.26 55.88)) (stroke (width 0) (type default)) (uuid "ea5efe54-0549-5b59-a28a-547d4121c65f"))
+	(wire (pts (xy 40.64 58.42) (xy 60.96 58.42)) (stroke (width 0) (type default)) (uuid "5a30bb24-20f8-5c2f-b9ff-84a7657e6566"))
+	(wire (pts (xy 40.64 60.96) (xy 53.34 60.96)) (stroke (width 0) (type default)) (uuid "e48c5d39-1473-501f-bf86-0a2391ab5587"))
+	(wire (pts (xy 40.64 63.5) (xy 48.26 63.5)) (stroke (width 0) (type default)) (uuid "e7fcaace-72de-532a-9399-3916f05ea830"))
+	(wire (pts (xy 40.64 66.04) (xy 48.26 66.04)) (stroke (width 0) (type default)) (uuid "c666d1de-7665-515d-869f-5f7b11f78505"))
+	(wire (pts (xy 48.26 53.34) (xy 48.26 55.88)) (stroke (width 0) (type default)) (uuid "dd8a9143-0959-5dbd-98a8-a199450c514e"))
+	(wire (pts (xy 48.26 53.34) (xy 62.23 53.34)) (stroke (width 0) (type default)) (uuid "c5c496e4-8fd4-59cd-accb-fb9be0e47a7d"))
+	(wire (pts (xy 48.26 63.5) (xy 48.26 66.04)) (stroke (width 0) (type default)) (uuid "714a71af-60d8-52bc-a4ed-55d0706d82d5"))
+	(wire (pts (xy 48.26 66.04) (xy 48.26 71.12)) (stroke (width 0) (type default)) (uuid "8546fed2-edac-5a34-bc11-bbcb392728d8"))
+	(wire (pts (xy 48.26 71.12) (xy 48.26 73.66)) (stroke (width 0) (type default)) (uuid "d47b650b-44a3-51e7-a88b-b0a4b0ccd8e1"))
+	(wire (pts (xy 48.26 71.12) (xy 58.42 71.12)) (stroke (width 0) (type default)) (uuid "65e7eb52-31dc-5ef4-8d31-8fd2613faa94"))
+	(wire (pts (xy 69.85 53.34) (xy 91.44 53.34)) (stroke (width 0) (type default)) (uuid "ae476ab2-b741-5c28-8cf7-d3201c55516d"))
+	(wire (pts (xy 86.36 50.8) (xy 99.06 50.8)) (stroke (width 0) (type default)) (uuid "b327410c-bc7b-54a5-b61b-bf15ae995f54"))
+	(wire (pts (xy 91.44 53.34) (xy 91.44 55.88)) (stroke (width 0) (type default)) (uuid "0c45ec66-0a13-57cd-95ca-723b4e59f9e7"))
+	(wire (pts (xy 91.44 53.34) (xy 99.06 53.34)) (stroke (width 0) (type default)) (uuid "1ccf184b-ba91-558e-a1ae-32180932edea"))
+	(wire (pts (xy 91.44 55.88) (xy 99.06 55.88)) (stroke (width 0) (type default)) (uuid "dd49c74b-8396-5214-a8fd-259acb98518c"))
+	(wire (pts (xy 91.44 58.42) (xy 91.44 60.96)) (stroke (width 0) (type default)) (uuid "ecbae55d-f4aa-5916-a654-952bc97a670b"))
+	(wire (pts (xy 91.44 58.42) (xy 99.06 58.42)) (stroke (width 0) (type default)) (uuid "63203884-3d6a-5e31-ae35-25d5d88f97be"))
+	(wire (pts (xy 91.44 60.96) (xy 91.44 86.36)) (stroke (width 0) (type default)) (uuid "d8fccdd0-1442-52d8-accd-b492cd7e7c87"))
+	(wire (pts (xy 91.44 60.96) (xy 99.06 60.96)) (stroke (width 0) (type default)) (uuid "17cab28c-e03a-50ec-9ecf-585f65e44fd4"))
+	(wire (pts (xy 91.44 86.36) (xy 106.68 86.36)) (stroke (width 0) (type default)) (uuid "89f528a0-4ee1-58d1-971b-dd7305d89f41"))
+	(wire (pts (xy 106.68 86.36) (xy 121.92 86.36)) (stroke (width 0) (type default)) (uuid "29b861df-4d1d-5570-bc6c-c2af546ed2d7"))
+	(wire (pts (xy 121.92 78.74) (xy 134.62 78.74)) (stroke (width 0) (type default)) (uuid "7eed561f-9409-5ef3-b45f-52d609cdde02"))
+	(wire (pts (xy 121.92 86.36) (xy 134.62 86.36)) (stroke (width 0) (type default)) (uuid "3c2cc657-0ad7-567a-9dd1-49a114444c2a"))
+	(wire (pts (xy 134.62 78.74) (xy 152.4 78.74)) (stroke (width 0) (type default)) (uuid "7a7a81ab-72e9-57fd-b31f-af940a7657a0"))
+	(wire (pts (xy 134.62 86.36) (xy 147.32 86.36)) (stroke (width 0) (type default)) (uuid "96359a3c-8dce-5c88-ae02-ec9f6315d1ef"))
+	(wire (pts (xy 139.7 71.12) (xy 152.4 71.12)) (stroke (width 0) (type default)) (uuid "634795fd-b64d-5939-9ebc-7fcdd6500951"))
+	(wire (pts (xy 152.4 78.74) (xy 167.64 78.74)) (stroke (width 0) (type default)) (uuid "082bd8a4-de31-5a3b-b0d2-557d2a29a537"))
+	(wire (pts (xy 157.48 86.36) (xy 167.64 86.36)) (stroke (width 0) (type default)) (uuid "3996109a-f4cd-52cd-a52f-8132548729be"))
+	(wire (pts (xy 167.64 86.36) (xy 182.88 86.36)) (stroke (width 0) (type default)) (uuid "5e8e4a59-7ac3-58c4-adf7-305f718e73b0"))
+	(wire (pts (xy 187.96 93.98) (xy 187.96 96.52)) (stroke (width 0) (type default)) (uuid "b7ba7e29-b9ca-5fca-8a19-88165df60275"))
+	(wire (pts (xy 193.04 86.36) (xy 223.52 86.36)) (stroke (width 0) (type default)) (uuid "661a564d-dfbc-5aa7-8b7c-76e9792b54c2"))
+	(wire (pts (xy 223.52 86.36) (xy 254 86.36)) (stroke (width 0) (type default)) (uuid "3f48a53c-3def-5b4b-bb67-11c924aacb1a"))
+	(hierarchical_label "NTC" (shape passive) (at 60.96 58.42 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8fd9b3cc-eb84-550d-b5c2-dd4407e1ce5f"))
+	(hierarchical_label "BAT" (shape bidirectional) (at 254 86.36 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "5f6c1fad-6b50-5b7b-af8f-3103fe0d9aa6"))
+	(label "ON_N" (at 53.34 60.96 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "abb52ca4-71d0-51ee-bea2-a8bc92322921"))
+	(label "ON_N" (at 86.36 50.8 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "f1390034-7187-5cc3-8134-0dc9d6a3712a"))
+	(label "ON_N" (at 139.7 71.12 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "bf55bcfc-5268-55b3-9922-8f54636ff1c0"))
+	(symbol (lib_id "DS2:505578-0671") (at 35.56 60.96 180) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "cfdbaa2c-4f6a-5921-ba71-b04673172ec9")
+		(property "Reference" "J1" (at 27.94 43.434 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "BATTERY 4S" (at 27.94 45.466 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "DS2:Molex_Micro-Lock_Plus_505578-0671_1x06-1MP_P2.00mm_Horizontal" (at 35.56 60.96 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "MPN" "505578-0671" (at 35.56 60.96 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Note" "Housing 505570-0601, crimps 505572-1000. Two contacts each for P+ and P-. Use 22 AWG. The thermistor has its own two wires" (at 35.56 60.96 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "cb9eb8b0-aa64-515a-8b40-e2bbf53a7fde"))
+		(pin "2" (uuid "a9873e23-28d5-53ff-8ce0-b56e346ee7e7"))
+		(pin "3" (uuid "c6a0ba80-72e5-55d1-96ed-813df82fba01"))
+		(pin "4" (uuid "760d7289-ec31-57f6-b0dc-3fa3d99f273c"))
+		(pin "5" (uuid "3bb78a2d-596a-59df-9552-36ec72203978"))
+		(pin "6" (uuid "58194be3-4217-5b24-b3c3-3096efe03fa0"))
+		(pin "MP" (uuid "e4f766e6-c7f6-51e2-bf95-1785f802191f"))
+		(instances (project "DesktopSpeaker-v2" (path "/f3419588-6eb8-506d-8acb-b64a50a2aaca/8e2b6493-5728-571a-9994-878f13b219aa" (reference "J301") (unit 1))))
+	)
+	(symbol (lib_id "power:GND") (at 48.26 73.66 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "4ea34066-45a4-5fcd-8253-01a61d94430c")
+		(property "Reference" "#PWR01" (at 48.26 78.74 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Value" "GND" (at 48.26 77.724 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 48.26 73.66 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "2b46d899-0383-5f10-992a-884b3fe9e4b4"))
+		(instances (project "DesktopSpeaker-v2" (path "/f3419588-6eb8-506d-8acb-b64a50a2aaca/8e2b6493-5728-571a-9994-878f13b219aa" (reference "#PWR301") (unit 1))))
+	)
+	(symbol (lib_id "power:PWR_FLAG") (at 58.42 71.12 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "28e8b42c-faa7-53f7-8ac4-c270515c47c1")
+		(property "Reference" "#FLG02" (at 58.42 68.58 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Value" "PWR_FLAG" (at 58.42 67.31 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 58.42 71.12 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "5fc2aa6d-978b-50f1-8f82-8b1888267055"))
+		(instances (project "DesktopSpeaker-v2" (path "/f3419588-6eb8-506d-8acb-b64a50a2aaca/8e2b6493-5728-571a-9994-878f13b219aa" (reference "#FLG302") (unit 1))))
+	)
+	(symbol (lib_id "power:GND") (at 20.32 73.66 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "90a09d7f-e4f7-51d8-9f04-4e328a04d4c1")
+		(property "Reference" "#PWR03" (at 20.32 78.74 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Value" "GND" (at 20.32 77.724 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 20.32 73.66 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "331171da-7b7f-5240-b5e4-97115c6eb2ae"))
+		(instances (project "DesktopSpeaker-v2" (path "/f3419588-6eb8-506d-8acb-b64a50a2aaca/8e2b6493-5728-571a-9994-878f13b219aa" (reference "#PWR303") (unit 1))))
+	)
+	(symbol (lib_id "Device:Fuse") (at 66.04 53.34 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "c76534c2-a329-5d2b-940e-f1314168dbf5")
+		(property "Reference" "F1" (at 66.04 48.768 90) (effects (font (size 1.27 1.27))))
+		(property "Value" "7A" (at 66.04 50.546 90) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Fuse:Fuse_Littelfuse-NANO2-451_453" (at 66.04 53.34 90) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "MPN" "0451007.MRL" (at 66.04 53.34 90) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Note" "Very fast. Breaks 300 A DC (element14 listing): check against the chosen pack's short-circuit current" (at 66.04 53.34 90) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "c59d4748-4a85-542f-ba51-057c1e3d6b3f"))
+		(pin "2" (uuid "f90762d6-8331-541a-8ca4-f479879d70e4"))
+		(instances (project "DesktopSpeaker-v2" (path "/f3419588-6eb8-506d-8acb-b64a50a2aaca/8e2b6493-5728-571a-9994-878f13b219aa" (reference "F301") (unit 1))))
+	)
+	(symbol (lib_id "DS2:505578-0671") (at 104.14 53.34 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "8ea5c2b4-8caf-5357-aea0-e66c8d5900c0")
+		(property "Reference" "J2" (at 110.49 51.816 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "ROCKER, 2 POLES" (at 110.49 53.848 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "DS2:Molex_Micro-Lock_Plus_505578-0671_1x06-1MP_P2.00mm_Horizontal" (at 104.14 53.34 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "MPN" "505578-0671" (at 104.14 53.34 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Note" "To a two-pole (DPST) panel rocker. Pole 1: pins 3+4 to 5+6, battery current. Pole 2: pin 1 to 2, a few uA. Housing 505570-0601" (at 104.14 53.34 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "78853d1c-475f-59dd-b95e-1a9d5540fd28"))
+		(pin "2" (uuid "8bfc99b8-535b-53c9-8d1f-f2408cb41196"))
+		(pin "3" (uuid "97767dc2-350e-5b5c-a385-f5798347a490"))
+		(pin "4" (uuid "0e6552ad-4a90-5781-aba5-215846661f7d"))
+		(pin "5" (uuid "7f19690c-8a80-5b43-ab8f-3432cf58d200"))
+		(pin "6" (uuid "a92bc813-cda6-5aec-9796-e4b461a8a928"))
+		(pin "MP" (uuid "8fbb4141-f479-58bf-95d4-abfca8886c4a"))
+		(instances (project "DesktopSpeaker-v2" (path "/f3419588-6eb8-506d-8acb-b64a50a2aaca/8e2b6493-5728-571a-9994-878f13b219aa" (reference "J302") (unit 1))))
+	)
+	(symbol (lib_id "power:GND") (at 99.06 48.26 270) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "eccf21f4-ad58-54d6-94c7-b83d5224d5b3")
+		(property "Reference" "#PWR04" (at 93.98 48.26 90) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Value" "GND" (at 95.758 48.26 90) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "Footprint" "" (at 99.06 48.26 90) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "9f889c6c-a612-524e-bbb3-7535c2482272"))
+		(instances (project "DesktopSpeaker-v2" (path "/f3419588-6eb8-506d-8acb-b64a50a2aaca/8e2b6493-5728-571a-9994-878f13b219aa" (reference "#PWR304") (unit 1))))
+	)
+	(symbol (lib_id "power:GND") (at 104.14 66.04 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "38259e13-f577-5d8a-95f2-07f2cb7af5cd")
+		(property "Reference" "#PWR05" (at 104.14 71.12 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Value" "GND" (at 104.14 70.104 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 104.14 66.04 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "4b7e0f29-f18f-54fa-8696-854e3a45fda0"))
+		(instances (project "DesktopSpeaker-v2" (path "/f3419588-6eb8-506d-8acb-b64a50a2aaca/8e2b6493-5728-571a-9994-878f13b219aa" (reference "#PWR305") (unit 1))))
+	)
+	(symbol (lib_id "Transistor_FET:Si7617DN") (at 152.4 83.82 270) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "a605523a-5e2e-5e55-b504-d7bcfe08f92c")
+		(property "Reference" "Q1" (at 155.956 69.088 90) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "SI7101DN-T1-GE3" (at 155.956 71.12 90) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Package_SO:Vishay_PowerPAK_1212-8_Single" (at 152.4 83.82 90) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "MPN" "SI7101DN-T1-GE3" (at 152.4 83.82 90) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Note" "Slow start. Source to the rocker. Off while the rocker is off" (at 152.4 83.82 90) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "d4e6ba75-daaf-5e3a-9680-b35f5e6f4cb8"))
+		(pin "2" (uuid "a82ab480-9c34-58c0-a2ec-76e28384d374"))
+		(pin "3" (uuid "50b7d865-3086-5378-baf5-d1a26c3a45d4"))
+		(pin "4" (uuid "6c0833ad-9e77-5054-abb0-5da997136a1c"))
+		(pin "5" (uuid "f019a129-9a80-5ea1-999e-49477d8f6e0e"))
+		(instances (project "DesktopSpeaker-v2" (path "/f3419588-6eb8-506d-8acb-b64a50a2aaca/8e2b6493-5728-571a-9994-878f13b219aa" (reference "Q301") (unit 1))))
+	)
+	(symbol (lib_id "Device:R") (at 121.92 82.55 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "cf6bf564-f699-59bf-95f5-74591e5ccd22")
+		(property "Reference" "R1" (at 123.825 81.534 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "4.7M" (at 123.825 83.566 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 121.92 82.55 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Note" "Turns the transistor off when the rocker opens" (at 121.92 82.55 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "2cb12880-a054-5b15-a5b8-0111c91464a6"))
+		(pin "2" (uuid "e7def741-c580-5e58-b2d7-efbe9cd8a933"))
+		(instances (project "DesktopSpeaker-v2" (path "/f3419588-6eb8-506d-8acb-b64a50a2aaca/8e2b6493-5728-571a-9994-878f13b219aa" (reference "R301") (unit 1))))
+	)
+	(symbol (lib_id "Device:C") (at 134.62 82.55 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "d5201eca-0c9b-544c-a26d-9260563272ea")
+		(property "Reference" "C1" (at 137.414 81.534 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "100nF 50V" (at 137.414 83.566 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 134.62 82.55 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Note" "X7R. Holds the transistor off at the moment of contact" (at 134.62 82.55 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "2ee0338d-c034-5e8d-8d1f-c807e1cb6eae"))
+		(pin "2" (uuid "ed743ce7-26fc-5794-90fd-49a73299aaff"))
+		(instances (project "DesktopSpeaker-v2" (path "/f3419588-6eb8-506d-8acb-b64a50a2aaca/8e2b6493-5728-571a-9994-878f13b219aa" (reference "C301") (unit 1))))
+	)
+	(symbol (lib_id "Device:C") (at 167.64 82.55 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "2cd208ad-7aad-5519-a5cd-a27227dffc6c")
+		(property "Reference" "C2" (at 170.434 81.534 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "4.7nF 50V" (at 170.434 83.566 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 167.64 82.55 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Note" "C0G. Sets the ramp, about 1.1 V/ms" (at 167.64 82.55 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "e4494d35-60bd-5249-8193-d6418823fa53"))
+		(pin "2" (uuid "00e9247e-e469-55bc-86d4-88b8e6739a9e"))
+		(instances (project "DesktopSpeaker-v2" (path "/f3419588-6eb8-506d-8acb-b64a50a2aaca/8e2b6493-5728-571a-9994-878f13b219aa" (reference "C302") (unit 1))))
+	)
+	(symbol (lib_id "Device:R") (at 152.4 74.93 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "df3216df-3ab1-5844-bec6-744f9bc225d0")
+		(property "Reference" "R2" (at 154.305 73.914 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "2.2M" (at 154.305 75.946 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 152.4 74.93 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "c8a05d1c-5476-5374-9e01-d66595ea11ce"))
+		(pin "2" (uuid "e07502e5-086d-5ce1-aa9f-82ab407ccb12"))
+		(instances (project "DesktopSpeaker-v2" (path "/f3419588-6eb8-506d-8acb-b64a50a2aaca/8e2b6493-5728-571a-9994-878f13b219aa" (reference "R302") (unit 1))))
+	)
+	(symbol (lib_id "Transistor_FET:Si7617DN") (at 187.96 88.9 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "c13f6a15-de92-5a6b-b024-2bec2b982f0e")
+		(property "Reference" "Q2" (at 192.024 92.456 90) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "Value" "SI7101DN-T1-GE3" (at 192.024 94.488 90) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "Footprint" "Package_SO:Vishay_PowerPAK_1212-8_Single" (at 187.96 88.9 90) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "MPN" "SI7101DN-T1-GE3" (at 187.96 88.9 90) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Note" "P-channel, 30 V, 25 V gate, 7.2 mOhm. Drain to the battery: the body diode starts it, and a reversed pack leaves it off" (at 187.96 88.9 90) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "8a8b7c18-0a68-5a1c-b292-465be4a846dc"))
+		(pin "2" (uuid "576b4f9c-e796-5dd3-9e77-27ca2a292650"))
+		(pin "3" (uuid "8423f2a9-37bc-554e-8340-f443d91da296"))
+		(pin "4" (uuid "b1b9f68d-b4f1-538c-b1d8-4e97c01dfb70"))
+		(pin "5" (uuid "29bf246f-0c07-585f-8f1f-7d99036403d4"))
+		(instances (project "DesktopSpeaker-v2" (path "/f3419588-6eb8-506d-8acb-b64a50a2aaca/8e2b6493-5728-571a-9994-878f13b219aa" (reference "Q302") (unit 1))))
+	)
+	(symbol (lib_id "Device:R") (at 187.96 100.33 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "37752e9e-95f5-583d-a1c9-d443d278438a")
+		(property "Reference" "R3" (at 189.865 99.314 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "2.2M" (at 189.865 101.346 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 187.96 100.33 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "4e95a3c4-8498-5c01-b065-99f7c3c06e91"))
+		(pin "2" (uuid "410fc70f-1fac-534f-afc8-f5bae09cebe0"))
+		(instances (project "DesktopSpeaker-v2" (path "/f3419588-6eb8-506d-8acb-b64a50a2aaca/8e2b6493-5728-571a-9994-878f13b219aa" (reference "R303") (unit 1))))
+	)
+	(symbol (lib_id "power:GND") (at 187.96 104.14 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "a5ae76a0-1061-57ff-8820-3536d35e3d08")
+		(property "Reference" "#PWR06" (at 187.96 109.22 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Value" "GND" (at 187.96 108.204 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 187.96 104.14 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "2ebc7c98-aa42-5205-afb9-8636a90dde4b"))
+		(instances (project "DesktopSpeaker-v2" (path "/f3419588-6eb8-506d-8acb-b64a50a2aaca/8e2b6493-5728-571a-9994-878f13b219aa" (reference "#PWR306") (unit 1))))
+	)
+	(symbol (lib_id "Device:D_TVS") (at 106.68 90.17 270) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "a2dd0a0a-2e93-55b8-b0f3-5d540fd8a9c7")
+		(property "Reference" "D1" (at 109.22 89.154 90) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "SMBJ17CA" (at 109.22 91.186 90) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Diode_SMD:D_SMB" (at 106.68 90.17 90) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "MPN" "SMBJ17CA" (at 106.68 90.17 90) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Note" "Both directions, so a reversed pack does not short through it. Off at 16.8 V. Protects the 30 V transistors" (at 106.68 90.17 90) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "66560055-f781-515c-b032-070d93c25d4d"))
+		(pin "2" (uuid "a6c74697-ec63-5668-a487-18c42e9a55ac"))
+		(instances (project "DesktopSpeaker-v2" (path "/f3419588-6eb8-506d-8acb-b64a50a2aaca/8e2b6493-5728-571a-9994-878f13b219aa" (reference "D301") (unit 1))))
+	)
+	(symbol (lib_id "power:GND") (at 106.68 93.98 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "b009eda1-0939-52f3-8b59-576e2b0781c6")
+		(property "Reference" "#PWR07" (at 106.68 99.06 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Value" "GND" (at 106.68 98.044 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 106.68 93.98 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "88d63d30-0b28-53cf-8e60-861e2cae36af"))
+		(instances (project "DesktopSpeaker-v2" (path "/f3419588-6eb8-506d-8acb-b64a50a2aaca/8e2b6493-5728-571a-9994-878f13b219aa" (reference "#PWR307") (unit 1))))
+	)
+	(symbol (lib_id "Device:C_Polarized") (at 223.52 90.17 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "bd3a754d-cc49-5ff4-9ac4-d9492f206b49")
+		(property "Reference" "C3" (at 226.568 89.154 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "100uF 35V" (at 226.568 91.186 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Capacitor_SMD:CP_Elec_6.3x5.8" (at 223.52 90.17 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "MPN" "EEE-FT1V101AP" (at 223.52 90.17 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Note" "Electrolytic on purpose: its resistance damps the ring when a pack is plugged in with the rocker already on" (at 223.52 90.17 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "cd41e58e-03fd-5632-8bdc-2aa509e1c9ed"))
+		(pin "2" (uuid "9754a046-c962-52a0-a244-fdbe15c11e94"))
+		(instances (project "DesktopSpeaker-v2" (path "/f3419588-6eb8-506d-8acb-b64a50a2aaca/8e2b6493-5728-571a-9994-878f13b219aa" (reference "C303") (unit 1))))
+	)
+	(symbol (lib_id "power:GND") (at 223.52 93.98 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "de72de31-49de-5fab-8d89-9485008183be")
+		(property "Reference" "#PWR08" (at 223.52 99.06 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Value" "GND" (at 223.52 98.044 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 223.52 93.98 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "364ab965-f24a-56d7-a81e-4697ae6f8d5a"))
+		(instances (project "DesktopSpeaker-v2" (path "/f3419588-6eb8-506d-8acb-b64a50a2aaca/8e2b6493-5728-571a-9994-878f13b219aa" (reference "#PWR308") (unit 1))))
+	)
+	(sheet_instances (path "/" (page "1")))
+	(embedded_fonts no)
+)

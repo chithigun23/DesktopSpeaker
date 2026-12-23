@@ -1,0 +1,359 @@
+(footprint "Molex_Micro-Lock_Plus_505578-0271_1x02-1MP_P2.00mm_Horizontal"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Molex Micro-Lock Plus 2.0 mm pitch header, 2 circuits, single row, right angle (side entry), SMT, latching, mates with 505570-0201; land pattern from drawing 5055780001-PSD rev C and 5055780002-SD rev A, https://www.molex.com/en-us/products/part-detail/5055780271")
+	(tags "connector Molex Micro-Lock Plus horizontal")
+	(property "Reference" "REF**"
+		(at 0 -3.6 0)
+		(layer "F.SilkS")
+		(uuid "ffc9191c-2cf1-5e04-8d42-50cadc3f43f1")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Molex_Micro-Lock_Plus_505578-0271_1x02-1MP_P2.00mm_Horizontal"
+		(at 0 9 0)
+		(layer "F.Fab")
+		(uuid "c3a39bc6-87dd-5767-a8d4-73deeceac0c3")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" "https://www.molex.com/en-us/products/part-detail/5055780271"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "ece1cc59-2639-5d7d-88e9-e2f71ae8416b")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "Molex Micro-Lock Plus 2.0 mm pitch header, 2 circuits, single row, right angle (side entry), SMT, latching, mates with 505570-0201"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "5a0e421d-b58e-5494-9967-4467d65e7956")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -4.11 -1.21)
+		(end -1.76 -1.21)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "48955597-28f1-5f3e-9fc8-008aa8e8b328")
+	)
+	(fp_line
+		(start -4.11 0.6)
+		(end -4.11 -1.21)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "d0eb6652-4038-5382-bf7b-3dbdac09e5e2")
+	)
+	(fp_line
+		(start -4.11 5.2)
+		(end -4.11 6)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "042005b2-2b46-5e9b-b810-5f096563c331")
+	)
+	(fp_line
+		(start -4.11 6)
+		(end -3.51 7.46)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "2f09c525-425f-52f7-b7ab-fe1698c04fb5")
+	)
+	(fp_line
+		(start -3.51 7.46)
+		(end 3.51 7.46)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "95e269b9-b5b1-507c-b443-42f4c30ae3d2")
+	)
+	(fp_line
+		(start -1.76 -1.21)
+		(end -1.76 -2.4)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "929fc8eb-cbea-5c74-9c21-b30d660abba7")
+	)
+	(fp_line
+		(start 3.51 7.46)
+		(end 4.11 6)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "a47f8a55-4bb1-5b69-b30c-b7035e682f42")
+	)
+	(fp_line
+		(start 4.11 -1.21)
+		(end 1.76 -1.21)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "a101c285-3ab5-5cbf-b20e-3bc9467fe2e6")
+	)
+	(fp_line
+		(start 4.11 0.6)
+		(end 4.11 -1.21)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "32680d0b-4edd-5935-9ff8-0548d58c533b")
+	)
+	(fp_line
+		(start 4.11 6)
+		(end 4.11 5.2)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "db474939-28a6-529b-9c7b-71f2c5b127dc")
+	)
+	(fp_line
+		(start -4.55 -2.75)
+		(end 4.55 -2.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "9db4f3e8-2cb1-5c9b-8756-daf0b5c33326")
+	)
+	(fp_line
+		(start -4.55 7.6)
+		(end -4.55 -2.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "e284481c-a573-5782-a976-21a3bf8442aa")
+	)
+	(fp_line
+		(start 4.55 -2.75)
+		(end 4.55 7.6)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "b4647097-b9dd-5890-875f-9507d0ffe45c")
+	)
+	(fp_line
+		(start 4.55 7.6)
+		(end -4.55 7.6)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "0cc13c7d-03f4-59e6-b832-62ed171f2b10")
+	)
+	(fp_line
+		(start -4 -1.1)
+		(end 4 -1.1)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "60938460-1def-57ce-8dad-8435a7590731")
+	)
+	(fp_line
+		(start -4 6)
+		(end -4 -1.1)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "5ba4cce3-20b2-52d7-a1b7-6af03906dcaa")
+	)
+	(fp_line
+		(start -3.4 7.35)
+		(end -4 6)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "3ea6d781-a1bd-5e38-939c-07c57a1a24cf")
+	)
+	(fp_line
+		(start -1.5 -1.1)
+		(end -1 -0.35)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "79aeb7e6-0749-5457-98a3-30dab71cceaa")
+	)
+	(fp_line
+		(start -1 -0.35)
+		(end -0.5 -1.1)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "6c5b2a77-cc94-578a-aa24-db8741cca720")
+	)
+	(fp_line
+		(start 3.4 7.35)
+		(end -3.4 7.35)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "0155cbe8-812f-52bb-9adb-1f648f8329a2")
+	)
+	(fp_line
+		(start 4 -1.1)
+		(end 4 6)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "5bcf70f7-2f78-526d-a66a-6927840ba597")
+	)
+	(fp_line
+		(start 4 6)
+		(end 3.4 7.35)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "3d941485-54b0-5f49-9b6f-1b78a5c35f00")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 3 0)
+		(layer "F.Fab")
+		(uuid "78d72489-c1c8-5712-ae5c-dc9802e94c30")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" smd roundrect
+		(at -1 -1.25)
+		(size 1 2.5)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "06ec232b-0360-5736-bc4d-1a808b1cc56f")
+	)
+	(pad "2" smd roundrect
+		(at 1 -1.25)
+		(size 1 2.5)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.25)
+		(uuid "3e58cdca-9dc1-5026-b297-7c8a02b7aa50")
+	)
+	(pad "MP" smd roundrect
+		(at -3.4 2.9)
+		(size 1.8 3.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.15)
+		(uuid "21f4ae09-43ec-500c-a003-6500761e5d51")
+	)
+	(pad "MP" smd roundrect
+		(at 3.4 2.9)
+		(size 1.8 3.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.15)
+		(uuid "4823b175-b579-5815-9d41-ff6861dbaf1d")
+	)
+	(zone
+		(layer "F.Cu")
+		(uuid "7ba71ba0-536b-52a8-8a24-8ff9897d8da7")
+		(name "No copper under the plug (Molex drawing)")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks not_allowed)
+			(vias not_allowed)
+			(pads allowed)
+			(copperpour not_allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 4.3 0.05) (xy 4.3 0.95) (xy 2.45 0.95) (xy 2.45 4.85) (xy 4.3 4.85) (xy 4.3 8.1) (xy -4.3 8.1)
+				(xy -4.3 4.85) (xy -2.45 4.85) (xy -2.45 0.95) (xy -4.3 0.95) (xy -4.3 0.05)
+			)
+		)
+	)
+	(embedded_fonts no)
+	(model "${MY_KICAD_LIB}/3dmodels/Molex.3dshapes/Molex_Micro-Lock_Plus_505578-0271_1x02-1MP_P2.00mm_Horizontal.stpZ"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)
