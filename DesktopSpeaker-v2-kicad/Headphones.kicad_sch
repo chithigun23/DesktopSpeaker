@@ -4,7 +4,7 @@
 	(generator_version "1")
 	(uuid "6399aef4-7f49-5615-a11a-cf66cd5f5d2b")
 	(paper "A3")
-	(title_block (title "Headphone output: DAC, buffers and sockets") (date "2026-12-24") (rev "2.0") (company "Desktop Speaker v2"))
+	(title_block (title "Headphone output: DAC, buffers and sockets") (date "2026-12-24") (rev "1.0") (company "Desktop Speaker v2"))
 	(lib_symbols
 		(symbol "Audio:PCM5102A"
 			(exclude_from_sim no)

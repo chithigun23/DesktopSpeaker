@@ -4,7 +4,7 @@
 	(generator_version "1")
 	(uuid "e7449b5e-3183-59cb-ba19-262389baa2c0")
 	(paper "A4")
-	(title_block (title "4S battery input, rocker switch and reverse protection") (date "2026-12-24") (rev "2.0") (company "Desktop Speaker v2"))
+	(title_block (title "4S battery input, rocker switch and reverse protection") (date "2026-12-24") (rev "1.0") (company "Desktop Speaker v2"))
 	(lib_symbols
 		(symbol "Connector_Generic:Conn_01x06"
 			(pin_names

@@ -95,7 +95,7 @@ def make(name="DesktopSpeaker-v2"):
     ds.m_TrackMinWidth = mm(.15); ds.m_MinClearance = mm(.13); ds.m_ViasMinSize = mm(.4); ds.m_MinThroughDrill = mm(.2); ds.m_ViasMinAnnularWidth = mm(.075)
     ds.m_CopperEdgeClearance = mm(.3); ds.m_HoleClearance = mm(.2); ds.m_HoleToHoleMin = mm(.25); ds.m_SolderMaskMinWidth = 0; ds.SetBoardThickness(mm(1.6)); ds.m_MinResolvedSpokes = 1
     nc = ds.m_NetSettings.GetDefaultNetclass(); nc.SetClearance(mm(.13)); nc.SetTrackWidth(mm(.2)); nc.SetViaDiameter(mm(.45)); nc.SetViaDrill(mm(.3))
-    tb = b.GetTitleBlock(); tb.SetTitle("Desktop Speaker v2"); tb.SetRevision("2.0"); tb.SetDate("2026-12-24"); b.SetTitleBlock(tb)
+    tb = b.GetTitleBlock(); tb.SetTitle("Desktop Speaker v2"); tb.SetRevision("1.0"); tb.SetDate("2026-12-24"); b.SetTitleBlock(tb)
     ni = {}
     for n in sorted(set(nets.values())):
         ni[n] = P.NETINFO_ITEM(b, n); b.Add(ni[n])

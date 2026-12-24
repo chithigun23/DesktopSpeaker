@@ -53,7 +53,7 @@ def ruler():
     T(PW / 2, y + 5, "Check line: measure it. It must be 100.0 mm long. If not, print again at 100 % (not 'fit to page').", 8)
 
 
-T(PW / 2, 14, "Desktop speaker v2 board: hole pattern at full size, seen from the top", 13)
+T(PW / 2, 14, "Desktop speaker board v1.0: hole pattern at full size, seen from the top", 13)
 for i, s in enumerate(("1. Print at 100 % on A4 and measure the check line at the bottom.", "2. Stick the page on foam or thick card and push the real plugs' pins and pegs through the marked holes.",
                        "3. Every pin must sit in the middle of its hole. The dashed boxes are the room kept free for each part.", "4. The mating plug, with its wires, must still go in and out by hand between its neighbours.")):
     T(X0 - 30, 24 + 5 * i, s, 8.5, mid=False)

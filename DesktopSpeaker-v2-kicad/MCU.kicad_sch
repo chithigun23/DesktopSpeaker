@@ -4,7 +4,7 @@
 	(generator_version "1")
 	(uuid "bbfdcde5-b3b2-5833-8050-e299ceca4c86")
 	(paper "A3")
-	(title_block (title "Main controller: USB audio, crossover and EQ, all audio clocks") (date "2026-12-24") (rev "2.0") (company "Desktop Speaker v2"))
+	(title_block (title "Main controller: USB audio, crossover and EQ, all audio clocks") (date "2026-12-24") (rev "1.0") (company "Desktop Speaker v2"))
 	(lib_symbols
 		(symbol "Connector:Conn_ARM_SWD_TagConnect_TC2030"
 			(exclude_from_sim no)

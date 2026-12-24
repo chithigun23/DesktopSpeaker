@@ -4,7 +4,7 @@
 	(generator_version "1")
 	(uuid "4dac921c-531f-538e-90be-11f030db0b11")
 	(paper "A4")
-	(title_block (title "Aux input: 3.5 mm socket and audio converter") (date "2026-12-24") (rev "2.0") (company "Desktop Speaker v2"))
+	(title_block (title "Aux input: 3.5 mm socket and audio converter") (date "2026-12-24") (rev "1.0") (company "Desktop Speaker v2"))
 	(lib_symbols
 		(symbol "DS2:PCM1808"
 			(pin_names

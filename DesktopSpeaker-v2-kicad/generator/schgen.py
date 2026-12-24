@@ -283,7 +283,7 @@ class Sheet:
         ipath = path_prefix or "/" + U
         o = ["(kicad_sch", "\t(version 20250114)", '\t(generator "desktop_speaker_v2")', '\t(generator_version "1")',
              f'\t(uuid "{U}")', f'\t(paper "{self.paper}")',
-             f"\t(title_block (title {q(self.title)}) (date {q(self.date)}) (rev \"2.0\") (company \"Desktop Speaker v2\"))", "\t(lib_symbols"]
+             f"\t(title_block (title {q(self.title)}) (date {q(self.date)}) (rev \"1.0\") (company \"Desktop Speaker v2\"))", "\t(lib_symbols"]
         o += ["\t\t" + dump(self.used[k].sx, 2) for k in sorted(self.used)] + ["\t)"]
         for x, y, t, size, bold, red in self.texts:
             fx = self.eff(size, "left top", bold)

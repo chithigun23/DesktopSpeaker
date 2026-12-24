@@ -1,6 +1,6 @@
 # v2 PCB layout (2026-12-24)
 
-Board: `DesktopSpeaker-v2-kicad/DesktopSpeaker-v2.kicad_pcb`, revision 2.0 (second version of this board). Pictures and the assembly drawing with every part number: `ai-files/pcb/v2/`. Nothing is built or measured.
+Board: `DesktopSpeaker-v2-kicad/DesktopSpeaker-v2.kicad_pcb`, revision 1.0. The board itself is **v1.0**: it is the first one to be made, and the number only goes up for a change needed after testing a made board. "v2" in folder names means the second design. Pictures and the assembly drawing with every part number: `ai-files/pcb/v2/`. Nothing is built or measured.
 
 100 x 90 mm, 4 layers, 1.6 mm, parts on one side only (299, all fitted). v1 was 127.6 x 137.7 mm: the area is 49 % smaller.
 
@@ -20,7 +20,7 @@ Board: `DesktopSpeaker-v2-kicad/DesktopSpeaker-v2.kicad_pcb`, revision 2.0 (seco
 | Size | Set by the plugs along all four edges and by one-sided assembly. It also stays inside 100 x 100 mm, the cheapest size step at JLC (five boards are about A$41 in green, A$53 in black) |
 | Mounting holes | M3. Three are 4 mm in from the corners. The fourth is at (16.5, 86), so that it is 15 mm from the antenna. Checked against the v2 enclosure model (`v2-enclosure-2026-12-24.md`) |
 | Ground | The inner ground layer is one piece, 1001 vias in all. 9 slivers on top, 0.6 mm2 or less, have no via of their own but join the ground copper. One I2S line crosses the SYS area, for 0.4 mm |
-| Finish | Logo and v2.0 at the right edge. Every chip, plug, coil and transistor has its number on the board. About 130 small resistors and capacitors have no room for one: use the assembly drawing |
+| Finish | Logo and v1.0 at the right edge. Every chip, plug, coil and transistor has its number on the board. About 130 small resistors and capacitors have no room for one: use the assembly drawing |
 
 ## Current
 Solved with `generator/pcb/current.py` on the filled board, worst-case current.

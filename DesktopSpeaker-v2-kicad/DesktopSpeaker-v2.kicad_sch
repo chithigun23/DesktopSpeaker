@@ -4,7 +4,7 @@
 	(generator_version "1")
 	(uuid "f3419588-6eb8-506d-8acb-b64a50a2aaca")
 	(paper "A3")
-	(title_block (title "Desktop Speaker v2") (date "2026-12-24") (rev "2.0") (company "Desktop Speaker v2"))
+	(title_block (title "Desktop Speaker v2") (date "2026-12-24") (rev "1.0") (company "Desktop Speaker v2"))
 	(lib_symbols
 	)
 	(text "Desktop Speaker v2: 4S battery, all-digital audio, HD 660S2 headphone output" (exclude_from_sim no) (at 20.32 15.24 0) (effects (font (size 2.5 2.5) (thickness 0.3) (bold yes)) (justify left top)) (uuid "bfe19a1e-c72c-5cef-a9ce-f1e510a488be"))

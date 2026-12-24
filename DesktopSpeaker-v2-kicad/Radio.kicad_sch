@@ -4,7 +4,7 @@
 	(generator_version "1")
 	(uuid "788af1e1-2978-5b88-bcab-5aaea18d0e6e")
 	(paper "A4")
-	(title_block (title "Bluetooth and Wi-Fi radio (ESP32)") (date "2026-12-24") (rev "2.0") (company "Desktop Speaker v2"))
+	(title_block (title "Bluetooth and Wi-Fi radio (ESP32)") (date "2026-12-24") (rev "1.0") (company "Desktop Speaker v2"))
 	(lib_symbols
 		(symbol "Device:C"
 			(pin_numbers

@@ -4,7 +4,7 @@
 	(generator_version "1")
 	(uuid "97a09023-8be4-5cc4-8d74-bf9df884e648")
 	(paper "A4")
-	(title_block (title "Supplies: 3.3 V always on, 5 V and 3.3 V analogue switched") (date "2026-12-24") (rev "2.0") (company "Desktop Speaker v2"))
+	(title_block (title "Supplies: 3.3 V always on, 5 V and 3.3 V analogue switched") (date "2026-12-24") (rev "1.0") (company "Desktop Speaker v2"))
 	(lib_symbols
 		(symbol "Device:C"
 			(pin_numbers

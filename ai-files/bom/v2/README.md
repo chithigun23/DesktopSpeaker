@@ -1,5 +1,7 @@
 # v2 parts list
 
+The board itself is **v1.0**: it is the first one to be made, and the number only goes up for a change needed after testing a made board. "v2" in folder names means the second design.
+
 Prices in AUD, 24 December 2026, probably without GST. LCSC and Parts Express prices are converted at USD 1 = AUD 1.5393 (23 December). **Nothing has been ordered.** One board's worth, with spares where the shop's smallest amount gives them.
 
 `parts-list.csv` has every line for the board: shop, order number, price, stock, how many, where used. `lcsc.csv`, `mouser.csv` and `digikey.csv` are the same lines per shop. Remake them with `python DesktopSpeaker-v2-kicad/generator/bom.py`.

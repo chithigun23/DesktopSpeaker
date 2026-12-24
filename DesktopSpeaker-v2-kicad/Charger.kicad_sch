@@ -4,7 +4,7 @@
 	(generator_version "1")
 	(uuid "a325f690-f53c-5cc6-9840-d0f9a06b2d0b")
 	(paper "A4")
-	(title_block (title "4S battery charger and power path") (date "2026-12-24") (rev "2.0") (company "Desktop Speaker v2"))
+	(title_block (title "4S battery charger and power path") (date "2026-12-24") (rev "1.0") (company "Desktop Speaker v2"))
 	(lib_symbols
 		(symbol "Battery_Management:BQ25798"
 			(exclude_from_sim no)

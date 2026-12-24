@@ -1,5 +1,7 @@
 # Desktop Speaker v2 (schematic and PCB)
 
+The board itself is **v1.0**: it is the first one to be made, and the number only goes up for a change needed after testing a made board. "v2" in folder names means the second design.
+
 Started 2026-12-24 after the project review (`../ai-files/reports/project-review-v2-2026-12-24.md`). The old design in `../DesktopSpeaker-kicad/` is untouched. The PCB is laid out (100 x 90 mm, 4 layers), not ordered or built: `../ai-files/reports/v2-pcb-layout-2026-12-24.md`.
 
 Open `DesktopSpeaker-v2.kicad_pro` in KiCad 10, or read `../ai-files/DesktopSpeaker-v2-preview.pdf`. Why each part and value was chosen: `../ai-files/reports/v2-design-basis-2026-12-24.md`.

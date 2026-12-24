@@ -4,7 +4,7 @@
 	(generator_version "1")
 	(uuid "57c94388-9835-5ee7-ad98-58c32fb6d523")
 	(paper "A4")
-	(title_block (title "Volume knob, power button and status light") (date "2026-12-24") (rev "2.0") (company "Desktop Speaker v2"))
+	(title_block (title "Volume knob, power button and status light") (date "2026-12-24") (rev "1.0") (company "Desktop Speaker v2"))
 	(lib_symbols
 		(symbol "DS2:EC11E_Encoder"
 			(pin_names
