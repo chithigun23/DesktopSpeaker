@@ -17,7 +17,7 @@ Board: `DesktopSpeaker-v2-kicad/DesktopSpeaker-v2.kicad_pcb`, revision 1.0. The 
 | Design rules | 0 violations, 0 unconnected, 0 differences from the schematic. See "Rule exceptions" |
 | 3D models | All 298 parts to model have one that loads (J501 is bare pads). The four Micro-Fit plugs and the 4.4 mm socket are built from their makers' drawings |
 | Copper against current | Solved on the real copper, table below. Away from chip pins the areas meet IPC-2221 at 10 C rise, or are close and only millimetres long. Next to the pins the copper is narrower than the rule, because the pins are 0.2 mm wide |
-| Size | Set by the plugs along all four edges and by one-sided assembly. It also stays inside 100 x 100 mm, the cheapest size step at JLC (five boards are about A$41 in green, A$53 in black) |
+| Size | Set by the plugs along all four edges and by one-sided assembly. It also stays inside 100 x 100 mm, the cheapest size step at JLC (five boards are about A$41 in green, the chosen colour) |
 | Mounting holes | M3. Three are 4 mm in from the corners. The fourth is at (16.5, 86), so that it is 15 mm from the antenna. Checked against the v2 enclosure model (`v2-enclosure-2026-12-24.md`) |
 | Ground | The inner ground layer is one piece, 1001 vias in all. 9 slivers on top, 0.6 mm2 or less, have no via of their own but join the ground copper. One I2S line crosses the SYS area, for 0.4 mm |
 | Finish | Logo and v1.0 at the right edge. Every chip, plug, coil and transistor has its number on the board. About 130 small resistors and capacitors have no room for one: use the assembly drawing |
