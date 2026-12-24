@@ -1,0 +1,142 @@
+{
+  "Jack_6.35mm_Neutrik_NRJ6HF-1-AU_Horizontal": {
+    "file": "Neutrik_NRJ6HF-1.step",
+    "offset": [
+      0,
+      0,
+      0
+    ],
+    "rotate": [
+      0,
+      0,
+      0
+    ],
+    "source": "Neutrik's public STEP for NRJ6HF-1 (3-d-nrj6hf-1.stp, neutrik.com product page NRJ6HF-1-AU), turned onto the footprint's axes and coloured; shape unchanged"
+  },
+  "Fuse_Littelfuse-NANO2-451_453": {
+    "file": "Littelfuse_NANO2_451.step",
+    "offset": [
+      0,
+      0,
+      0
+    ],
+    "rotate": [
+      0,
+      0,
+      0
+    ],
+    "source": "Built from the Littelfuse 451/453 data sheet values 6.10 x 2.69 x 2.69 mm, cap 1.45 mm, read from search extracts (data sheet itself refused download); cap length assigned by elimination"
+  },
+  "Texas_RQM0029A_VQFN-29_4x4mm_P0.4mm": {
+    "file": "RQM0029A.stp",
+    "offset": [
+      0,
+      0,
+      0
+    ],
+    "rotate": [
+      0,
+      0,
+      0
+    ],
+    "source": "TI's model, copied from DesktopSpeaker-kicad/kicad-library/3d"
+  },
+  "WSON-12-1EP_3x2mm_P0.5mm_EP1x2.65_ThermalVias": {
+    "file": "TI_DSS0012B_WSON-12.step",
+    "offset": [
+      0,
+      0,
+      0
+    ],
+    "rotate": [
+      0,
+      0,
+      0
+    ],
+    "source": "Built from TI drawing DSS0012B, 4218908/A 01/2017 (LM27762 data sheet); height is the 0.8 mm maximum"
+  },
+  "Vishay_PowerPAK_1212-8_Single": {
+    "file": "Vishay_PowerPAK_1212-8_Single.step",
+    "offset": [
+      0,
+      0,
+      0
+    ],
+    "rotate": [
+      0,
+      0,
+      0
+    ],
+    "source": "Built from Vishay document 71656, 09-Jan-17 (SI7101DN data sheet), nominal sizes"
+  },
+  "Texas_REF0038A_WQFN-38-2EP_6x4mm_P0.4_Drill0.3": {
+    "file": "REF0038A.stp",
+    "offset": [
+      0,
+      0,
+      0
+    ],
+    "rotate": [
+      0,
+      0,
+      0
+    ],
+    "source": "TI's model, copied from DesktopSpeaker-kicad/kicad-library/3d"
+  },
+  "USB_C_Receptacle_GCT_USB4080-03-A": {
+    "file": "GCT_USB4080-03-A.step",
+    "offset": [
+      0,
+      0,
+      0
+    ],
+    "rotate": [
+      0,
+      0,
+      0
+    ],
+    "source": "Built from GCT drawing USB4080 rev A4, 14/10/24; small undimensioned details scaled from the drawing"
+  },
+  "Molex_Micro-Fit_3.0_43045-0800_2x04_P3.00mm_Horizontal": {
+    "file": "Molex_Micro-Fit_43045-0800.step",
+    "offset": [
+      0,
+      0,
+      0
+    ],
+    "rotate": [
+      0,
+      0,
+      0
+    ],
+    "source": "Built: outline from the KiCad footprint, profile from the LXW H3000S14 drawing (Micro-Fit compatible, filed as Molex_43650-0300_C503478.pdf). Molex drawing not reachable. Dual-row height 7.37 mm (8.57 with latch), upper row at 5.4 mm, tails 3.2 mm and peg length are assumed from the single-row part"
+  },
+  "Molex_Micro-Fit_3.0_43045-0600_2x03_P3.00mm_Horizontal": {
+    "file": "Molex_Micro-Fit_43045-0600.step",
+    "offset": [
+      0,
+      0,
+      0
+    ],
+    "rotate": [
+      0,
+      0,
+      0
+    ],
+    "source": "Built: outline from the KiCad footprint, profile from the LXW H3000S14 drawing (Micro-Fit compatible, filed as Molex_43650-0300_C503478.pdf). Molex drawing not reachable. Dual-row height 7.37 mm (8.57 with latch), upper row at 5.4 mm, tails 3.2 mm and peg length are assumed from the single-row part"
+  },
+  "Molex_Micro-Fit_3.0_43650-0200_1x02_P3.00mm_Horizontal": {
+    "file": "Molex_Micro-Fit_43650-0200.step",
+    "offset": [
+      0,
+      0,
+      0
+    ],
+    "rotate": [
+      0,
+      0,
+      0
+    ],
+    "source": "Built: outline from the KiCad footprint, profile from the LXW H3000S14 drawing (Micro-Fit compatible, filed as Molex_43650-0300_C503478.pdf). Molex drawing not reachable"
+  }
+}

@@ -3791,7 +3791,7 @@
 	(symbol (lib_id "DS2:TPS25730D_Sink") (at 167.64 73.66 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "bae253c3-5b54-5d1e-8fe4-a0b2706da048")
 		(property "Reference" "U1" (at 171.196 104.648 0) (effects (font (size 1.27 1.27)) (justify left)))
 		(property "Value" "TPS25730DREFR" (at 171.196 106.68 0) (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Footprint" "Package_DFN_QFN:Texas_REF0038A_WQFN-38-2EP_6x4mm_P0.4" (at 167.64 73.66 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "DS2:Texas_REF0038A_WQFN-38-2EP_6x4mm_P0.4_Drill0.3" (at 167.64 73.66 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "MPN" "TPS25730DREFR" (at 167.64 73.66 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(pin "1" (uuid "e35c2551-09cb-5dc0-aed4-f15e5399e02e"))
 		(pin "2" (uuid "a2e81344-8b70-53de-85b6-38e45126d3c1"))

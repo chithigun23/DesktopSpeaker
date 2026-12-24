@@ -84,8 +84,8 @@
 		(uuid "2e6b4aea-e4e2-447d-a71d-018bc8da5354")
 	)
 	(fp_rect
-		(start -5.32 -1.5)
-		(end 5.32 7.05)
+		(start -5.07 -1.35)
+		(end 5.07 7.5)
 		(stroke
 			(width 0.05)
 			(type solid)
@@ -95,8 +95,8 @@
 		(uuid "d389a020-d3b3-4847-8ef7-62e8e850ef1e")
 	)
 	(fp_rect
-		(start -4.47 -0.45)
-		(end 4.47 6.8)
+		(start -4.47 -0.65)
+		(end 4.47 7.25)
 		(stroke
 			(width 0.1)
 			(type solid)

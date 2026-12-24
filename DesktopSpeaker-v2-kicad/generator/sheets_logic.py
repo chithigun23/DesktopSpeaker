@@ -11,7 +11,7 @@ MCU = {
     # right side
     14: ("LED_R_N", "output"), 15: ("LED_G_N", "output"), 16: ("PLUG_EVENT", "input"), 17: ("AUX_DET", "input"), 20: ("DAC_UNMUTE", "output"),
     21: ("HP_EN", "output"), 22: ("ENC_A", "input"), 23: ("ENC_B", "input"), 41: ("EN_5V", "output"), 42: ("ESP_RX", "output"), 43: ("ESP_TX", "input"), 44: ("USB_DM", "bidirectional"), 45: ("USB_DP", "bidirectional"),
-    46: ("SWDIO", "tag"), 49: ("SWCLK", "tag"), 50: ("BAL_DET", "input"), 26: ("BTN_ENC_N", "input"), 27: ("HP635_DET", "input"), 28: ("HP35_DET", "input"),
+    46: ("SWDIO", "tag"), 49: ("SWCLK", "tag"), 50: ("BAL_DET", "input"), 26: ("BTN_ENC_N", "input"), 27: ("HP35_DET", "input"), 28: ("HP635_DET", "input"),
     55: ("SWO", "tag"), 57: ("PD_SCL", "output"), 58: ("I2C_SCL", "output"), 59: ("I2C_SDA", "bidirectional"), 61: ("HP_RELAY", "output"),
     29: ("LED_B_N", "output"), 33: ("I2S2_WS_R", "tag"), 34: ("I2S2_CK_R", "tag"), 35: ("I2S2_SDI", "input"), 36: ("I2S2_SDO_R", "tag"),
 }
@@ -21,7 +21,7 @@ SERIES = ["I2S1_CK", "I2S1_WS", "I2S1_SDO", "I2S2_CK", "I2S2_WS", "I2S2_SDO", "I
 @sheet("MCU", "Main controller: USB audio, crossover and EQ, all audio clocks")
 def _(s):
     s.text(5, 6, "The MCU is the I2S clock master for everything. Its audio PLL is trimmed by firmware to follow USB or the radio, so no sample-rate converter is needed.\n"
-                 "I2S1: to the front amplifier, and from the radio. I2S2: to the woofer amplifier, and from the aux input. I2S3: to the headphone DAC.")
+                 "I2S1: to the woofer amplifier, and from the radio. I2S2: to the left and right amplifier, and from the aux input. I2S3: to the headphone DAC.")
     u = s.sym("MCU_ST_STM32H5:STM32H503RBTx", "U", "STM32H503RBT6", 78, 52, fp="Package_QFP:LQFP-64_10x10mm_P0.5mm", mpn="STM32H503RBT6", rp=(79.6, 70.6, "left"), vp=(79.6, 71.4, "left"))
     pins(s, u, P3V3=(1, 13, 19, 32, 48, 64), GND=(12, 18, 31, 47, 63), NRST=7, BOOT0=60, HSE_IN=5, HSE_OUT=6, VCAP1=30, VCAP2=62)
     for p, (net, kind) in MCU.items():
@@ -88,7 +88,7 @@ def _(s):
 def _(s):
     s.text(5, 6, "The radio receives Bluetooth audio (A2DP) and sends it to the MCU over I2S. It is an I2S slave, so the MCU sets the clock and the radio reports its buffer level by serial.\n"
                  "ESP_EN low switches it off completely. Keep copper and metal away from the antenna end of the module.")
-    u = s.sym("RF_Module:ESP32-WROOM-32E", "U", "ESP32-WROOM-32E-N4", 56, 38, mpn="ESP32-WROOM-32E-N4", rp=(57.4, 53, "left"), vp=(57.4, 53.8, "left"))
+    u = s.sym("RF_Module:ESP32-WROOM-32E", "U", "ESP32-WROOM-32E-N4", 56, 38, fp="DS2:ESP32-WROOM-32E_Drill0.3", mpn="ESP32-WROOM-32E-N4", rp=(57.4, 53, "left"), vp=(57.4, 53.8, "left"))
     pins(s, u, P3V3=2, GND="[1,15,38,39]", ESP_EN=3, ESP_IO0=25, ESP_TX=35, ESP_RX=34, I2S1_WS=10, I2S1_CK=11, I2S1_SDI=36)
     s.nc(u, 4, 5, 6, 7, 8, 9, 12, 13, 14, 16, 23, 24, 26, 27, 28, 29, 30, 31, 33, 37)
     s.gnd(56, 52)

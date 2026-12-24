@@ -21,7 +21,7 @@ def _(s):
     s.w((20, 25), (23, 25), (23, 26), (20, 26)); s.w((23, 26), (26, 26)); s.port("USB_DP", 26, 26, "r", "bidirectional")
     s.gnd(14, 33); s.v("R", "0R", 11, 33, "SH", "GND", gnd=True, note="Shield to ground")
 
-    u = s.sym("DS2:TPS25730D_Sink", "U", "TPS25730DREFR", 66, 27, mpn="TPS25730DREFR", rp=(67.4, 39.2, "left"), vp=(67.4, 40, "left"))
+    u = s.sym("DS2:TPS25730D_Sink", "U", "TPS25730DREFR", 66, 27, fp="DS2:Texas_REF0038A_WQFN-38-2EP_6x4mm_P0.4_Drill0.3", mpn="TPS25730DREFR", rp=(67.4, 39.2, "left"), vp=(67.4, 40, "left"))
     pins(s, u, VBUS=(23, 32), CC1=28, CC2=29, DR=(15, 30, 40), V33IN=38, PD_3V3=(1, 18), MIN_V=2, MAX_V=3, NEED_A=5, MAX_A=7, PD_OUT=20, LDO_1V5=4,
          PLUG_EVENT=37, PD_SCL=9, PD_SDA=8, RS1=26, RS2=27, RS3=36, GND=(11, 12, 14, 16, 17, 31, 34, 39))
     s.nc(u, 6, 10, 13, 19); s.gnd(66, 38)
@@ -116,34 +116,35 @@ def _(s):
 def _(s):
     s.text(5, 6, "4S1P lithium-ion pack, 12 to 16.8 V, with its own protection and balancing board. The pack must carry the balancer: the charger does not balance.\n"
                  "Current flows both ways here (charge and discharge), so an eFuse cannot be used. Its jobs are split up: the fuse for a short circuit, the transistor for a reversed pack, the pack's own board for over-current.")
-    j = s.sym("DS2:505578-0671", "J", "BATTERY 4S", 14, 22, mpn="505578-0671", rot=180, note="Housing 505570-0601, crimps 505572-1000. Two contacts each for P+ and P-. Use 22 AWG. The thermistor has its own two wires", rp=(11, 15.1, "left"), vp=(11, 15.9, "left"))
-    # rotated: pin 1 is the lowest one on the right-hand side
-    pins(s, j, PACK=(5, 6), NTC=4, ON_N=3, GND=(1, 2, "MP"))
-    y = {k: j.p(k)[1] for k in range(1, 7)}
-    s.w((16, y[6]), (19, y[6]), (19, y[5]), (16, y[5])); s.w((19, y[6]), (24.5, y[6]))
-    s.w((16, y[4]), (24, y[4])); s.port("NTC", 24, y[4], "r", "passive"); s.tag("ON_N", 21, y[3], 16)
-    s.w((16, y[2]), (19, y[2]), (19, y[1]), (16, y[1])); s.w((19, y[1]), (19, 27)); s.gnd(19, 27); s.flag(23, 26, "GND"); s.w((19, 26), (23, 26))
-    mx, my = j.p("MP")
-    s.w((mx, my), (mx, my - 0.5), (8, my - 0.5), (8, 27)); s.gnd(8, 27)
-    across(s, "F", "7A", 26, y[6], "PACK", "FUSED", fp="Fuse:Fuse_Littelfuse-NANO2-451_453", mpn="0451007.MRL", note="Very fast. Breaks 300 A DC (element14 listing): check against the chosen pack's short-circuit current")
-    k = s.sym("DS2:505578-0671", "J", "ROCKER, 2 POLES", 41, y[6], mpn="505578-0671", note="To a two-pole (DPST) panel rocker. Pole 1: pins 3+4 to 5+6, battery current. Pole 2: pin 1 to 2, a few uA. Housing 505570-0601")
-    k.y += y[6] - k.p(3)[1]
-    k.rp, k.vp = (43.5, y[6] - 0.6, "left"), (43.5, y[6] + 0.2, "left")
-    pins(s, k, GND=(1, "MP"), ON_N=2, FUSED=(3, 4), SWITCHED=(5, 6))
-    ky = {i: k.p(i)[1] for i in range(1, 7)}
-    s.gnd_side(39, ky[1]); s.tag("ON_N", 34, ky[2], 39)
-    s.w((27.5, y[6]), (39, y[6])); s.w((36, ky[3]), (36, ky[4]), (39, ky[4]))
-    s.w((39, ky[5]), (36, ky[5]), (36, ky[6]), (39, ky[6])); s.w((36, ky[6]), (36, 32)); s.gnd(*k.p("MP"))
+    MF = "Connector_Molex:Molex_Micro-Fit_3.0_43045-0%d00_2x0%d_P3.00mm_Horizontal"
+    j = s.sym("Connector_Generic:Conn_01x08", "J", "BATTERY 4S", 14, 20, mpn="43045-0800", fp=MF % (8, 4), rot=180, rp=(11, 12.6, "left"), vp=(11, 13.4, "left"),
+              note="Micro-Fit 3.0, not Micro-Lock: up to 6 A here, and Micro-Lock allows 3 A per contact. Housing 43025-0800, crimps 43030-0007. Three contacts each for P+ and P-, 20 or 22 AWG. The thermistor has its own two wires")
+    pins(s, j, PACK=(1, 2, 5), NTC=6, NTC_RET=7, GND=(3, 4, 8))
+    y = {k: j.p(k)[1] for k in range(1, 9)}; jx = j.p(1)[0]
+    for k in (1, 2, 5):
+        s.tag("PACK", jx + 5, y[k], jx)
+    for k in (3, 4, 8):
+        s.gnd_side(jx, y[k], right=True)
+    s.tag("NTC_RET", jx + 5, y[7], jx); s.w((jx, y[6]), (24, y[6])); s.port("NTC", 24, y[6], "r", "passive")
+    yf = 12
+    s.tag("PACK", 26, yf, 30.5); s.flag(28, 10, "GND"); s.w((28, 10), (30, 10)); s.gnd(30, 10)
+    across(s, "F", "7A", 32, yf, "PACK", "FUSED", fp="Fuse:Fuse_Littelfuse-NANO2-451_453", mpn="0451007.MRL", note="Very fast. Breaks 300 A DC (element14 listing): check against the chosen pack's short-circuit current")
+    k = s.sym("Connector_Generic:Conn_01x06", "J", "ROCKER, 2 POLES", 45, 16, mpn="43045-0600", fp=MF % (6, 3), rp=(46.6, 15.6, "left"), vp=(46.6, 16.4, "left"),
+              note="To a two-pole panel rocker. Pole 1: pins 3+6 to 2+5, battery current. Pole 2: pin 4 to 1, signal. Housing 43025-0600, so it cannot be mixed up with the battery")
+    pins(s, k, FUSED=(3, 4, 6), SWITCHED=(2, 5), ON=1)
+    kx = k.p(1)[0]; ky = {n: k.p(n)[1] for n in range(1, 7)}
+    s.tag("FUSED", 38, yf, 33.5); s.tag("FUSED", kx - 5, ky[3], kx)
+    s.tag("FUSED", kx - 5, ky[4], kx); s.tag("FUSED", kx - 5, ky[6], kx); s.tag("SWITCHED", kx - 5, ky[2], kx); s.tag("SWITCHED", kx - 5, ky[5], kx); s.tag("ON", kx - 5, ky[1], kx)
     fet = dict(mpn="SI7101DN-T1-GE3", fp="Package_SO:Vishay_PowerPAK_1212-8_Single")
     # slow start: source to the rocker
     a = s.sym("Transistor_FET:Si7617DN", "Q", "SI7101DN-T1-GE3", 60, 31, rot=270, note="Slow start. Source to the rocker. Off while the rocker is off", rp=(61.4, 25.2, "left"), vp=(61.4, 26, "left"), **fet)
     pins(s, a, SWITCHED=(1, 2, 3), MID=5, SGATE=4)
     gx, gy = a.p(4); bus = 29
-    s.w((36, 32), a.p(1)); s.w((gx, gy), (gx, bus), (48, bus)); s.w((gx, bus), (66, bus))
+    s.tag("SWITCHED", 36, 32, 42); s.w((42, 32), a.p(1)); s.w((gx, gy), (gx, bus), (48, bus)); s.w((gx, bus), (66, bus))
     s.v("R", "4.7M", 48, bus, "SGATE", "SWITCHED", note="Turns the transistor off when the rocker opens")
     s.v("C", "100nF 50V", 53, bus, "SGATE", "SWITCHED", note="X7R. Holds the transistor off at the moment of contact")
     s.v("C", "4.7nF 50V", 66, bus, "SGATE", "MID", note="C0G. Sets the ramp, about 1.1 V/ms")
-    s.v("R", "2.2M", gx, bus - 3, "ON_N", "SGATE"); s.tag("ON_N", gx - 5, bus - 3, gx)
+    s.v("R", "2.2M", gx, bus - 3, "SLOW_ON", "SGATE"); s.tag("SLOW_ON", gx - 5, bus - 3, gx)
     # reverse polarity: drain to the battery
     b = s.sym("Transistor_FET:Si7617DN", "Q", "SI7101DN-T1-GE3", 74, 33, rot=90, rp=(75.6, 34.4, "right"), vp=(75.6, 35.2, "right"),
               note="P-channel, 30 V, 25 V gate, 7.2 mOhm. Drain to the battery: the body diode starts it, and a reversed pack leaves it off", **fet)
@@ -154,10 +155,18 @@ def _(s):
     d = s.diode("Device:D_TVS", "SMBJ17CA", 42, 32, "SWITCHED", fp="Diode_SMD:D_SMB", mpn="SMBJ17CA", note="Both directions, so a reversed pack does not short through it. Off at 16.8 V. Protects the 30 V transistors", rp=(43, 33.1, "left"), vp=(43, 33.9, "left"))
     clamp(s, d, 38, 37.4)
     polar(s, "100uF 35V", 88, 32, "BAT", "Capacitor_SMD:CP_Elec_6.3x5.8", "EEE-FT1V101AP", "Electrolytic on purpose: its resistance damps the ring when a pack is plugged in with the rocker already on")
+    # second pole: switches the slow-start gate and the thermistor through two small transistors
+    s.tag("ON", 68, 16, 74); across(s, "R", "4.7k", 75.5, 16, "ON", "ON_G", note="Lets a few mA flow at the moment of contact, which keeps the switch contact clean")
+    s.v("R", "4.7M", 80, 16, "ON_G", "GND", gnd=True, note="Turns both transistors off when the rocker opens")
+    s.v("C", "10nF 50V", 85, 16, "ON_G", "GND", gnd=True, note="X7R")
+    n1 = s.sym("Transistor_FET:2N7002", "Q", "2N7002", 93, 16, mpn="2N7002", rp=(94.8, 15.6, "left"), vp=(94.8, 16.4, "left"), note="LCSC C8545. Joins the thermistor to ground"); n2 = s.sym("Transistor_FET:2N7002", "Q", "2N7002", 106, 16, mpn="2N7002", rp=(107.8, 15.6, "left"), vp=(107.8, 16.4, "left"), note="LCSC C8545. Turns the slow start on")
+    for q, dr in ((n1, "NTC_RET"), (n2, "SLOW_ON")):
+        pins(s, q, ON_G=1, GND=2, **{dr: 3}); dx, dy = q.p(3); s.gnd(*q.p(2)); s.w((dx, dy), (dx, dy - 1)); s.tag(dr, dx - 6, dy - 1, dx)
+    s.w((77, 16), (86, 16)); s.tag("ON_G", 86, 16, n1.p(1)[0]); s.tag("ON_G", 98, 16, n2.p(1)[0])
     s.text(5, 42, "Slow start: closing the rocker charges about 500 uF. The first transistor ramps it over about 15 ms at 0.6 A, instead of tens of amps through the charger chip.\n"
                   "After switching off, wait a second before switching on again: the transistor needs that long to turn off fully.\n\n"
-                  "Second pole of the rocker (ON_N): with the rocker off it also opens the thermistor, so the charger sees 'too cold' and does not try to charge\n"
-                  "the empty capacitors when USB is plugged in. The pack's thermistor must have its own two wires, not connected to P- inside the pack.\n\n"
+                  "Second pole of the rocker (ON): with the rocker off, the slow start resets and the thermistor is cut off, so the charger sees 'too cold' and does not try to\n"
+                  "charge the empty capacitors when USB is plugged in. The pack's thermistor must have its own two wires, not connected to P- inside the pack.\n\n"
                   "The charger chip stands 20 V at most on BAT, and 6 A RMS from the battery. Firmware must hold the amplifiers under 6 A RMS: the fuse does not protect that range.\n"
                   "Pack plugged in with the rocker already on: BAT peaks at 17 to 19 V (calculated for 0.3 to 1 uH of lead; measure it on the first board).\n\n"
                   "LIMIT: the second transistor blocks a reversed pack only while BAT is discharged. With USB plugged in, or just after, BAT holds it on and only the fuse acts.\n"

@@ -43,12 +43,12 @@ Not in the total: leakage of the five 100 uF electrolytics, which is not known. 
 The rocker switch disconnects the pack completely for storage. In Standby every MCU pin floats, so each enable line has its own pull-down: amplifiers, 5 V, radio, headphone supply, relay and DAC all stay off. The knob's pull-ups are on the switched supply, because a knob can rest with its contacts closed.
 
 ## Audio clocks
-The MCU is the I2S master for everything, from one 24 MHz crystal. Firmware trims the audio PLL to follow USB or the radio's buffer level, so there is no sample-rate converter. **To confirm in the STM32H503 reference manual before firmware starts:** that the PLL's fractional divider can be changed while it runs.
+The MCU is the I2S master for everything, from one 24 MHz crystal. Firmware trims the audio PLL to follow USB or the radio's buffer level, so there is no sample-rate converter. The fractional divider of PLL2 can be changed while it runs (RM0492 section 10.4.5): clear FRACEN, write the value, set FRACEN.
 
 | Bus | Out | In |
 |---|---|---|
-| I2S1 | left and right amplifier | radio |
-| I2S2 | woofer amplifier | aux converter |
+| I2S1 | woofer amplifier | radio |
+| I2S2 | left and right amplifier | aux converter |
 | I2S3 | headphone DAC | none |
 
 All MCU pin functions were checked against table 10 of the STM32H503 data sheet. The full list is `MCU` in `generator/sheets_logic.py`.
@@ -57,6 +57,9 @@ All MCU pin functions were checked against table 10 of the STM32H503 data sheet.
 
 ## Headphones (HD 660S2)
 PCM5102A, 470 ohm and 2.2 nF filter, OPA1688 inverting buffer (gain -1.02), 4.7 ohm, relay, then a 6.35 mm socket (NRJ6HF-1-AU) and the 3.5 mm socket in parallel. 2.1 V RMS into 300 ohm. The buffer inverts so that its inputs stay at 0 V: they only work up to 2 V below the positive supply, and a normal follower would pass that near full volume. Firmware inverts the data to match. With 32 ohm headphones the buffer runs out of current about 4 dB below full scale (about 50 mW), so firmware needs a low-impedance limit. The balanced 4.4 mm output is drawn but marked "not fitted": it doubles the voltage and needs a second buffer, relay and a panel socket.
+
+## Plugs
+Battery (8-way), rocker (6-way) and speakers (2-way) are Molex Micro-Fit 3.0, not the default Micro-Lock Plus: that one's crimps are rated 3.0 A at most, and these paths carry up to 6 A over two or three contacts. Board parts 43045-0800, 43045-0600 and 43650-0200; housings 43025-0800, 43025-0600 and 43645-0200; crimps 43030-0007. The balanced headphone plug stays Micro-Lock Plus.
 
 ## Debug connectors
 MCU: TC2030-IDC (legged), because it holds itself on and the cable on the parts list is legged. The radio has no connector of its own: the MCU holds it in download mode and passes USB data through.
@@ -71,8 +74,7 @@ MCU: TC2030-IDC (legged), because it holds itself on and the cable on the parts 
 | 1977066-1 button | 0 at Mouser. 1,679 at LCSC (C2972219, A$1.22) |
 | SRP6060FA-100M (6 amplifier coils) | A$2.57 each. SRP5030TA-100M is A$1.51, due 2027-01-12 |
 | G6K-2F-Y-DC5 mute relay | A$7.13, the dearest small part. Kept, because it stops switch-on thumps reaching the headphones |
-
-| Rocker switch | Now needs two poles (DPST). Example: Apem MR210C2NBB, A$3.60, 5,262 at Mouser, 10 A at 125 V AC. Its rating at 17 V DC and its panel hole are not checked |
+| Rocker switch | Two poles (DPST). Apem MR210C2NBB has no DC rating, so not suitable. NKK JWMW21RA1A: 10 A at 30 V DC, hole 15.4 x 25.0 mm, A$22.01, 443 at Mouser. The contacts need a few mA to stay clean; R304 gives that |
 
 ## Independent review (2026-12-24)
 Two separate reviewers checked the circuit against the data sheets, one for power and one for audio and logic. They found no wrong pins, straps or dividers. Changed because of them: inverting headphone buffer, slow start, two-pole rocker, the USB-PD data line moved off PB4 (its pull-up after reset would feed the unpowered PD chip), aux filter 1 nF to 330 pF (was -1.3 dB at 20 kHz), two more MCU decoupling capacitors, a relay transistor specified for 3.3 V drive (AO3400A), and protection on the balanced option. These changes were checked by the generator's own checks, but not by a second review.
@@ -87,6 +89,6 @@ Two separate reviewers checked the circuit against the data sheets, one for powe
 ## Not verified
 - Nothing is built or simulated. The converters, plug-in ring and headphone stability need bench tests.
 - The fuse's 300 A DC breaking rating is from a distributor listing. Check it against the short-circuit current of the pack that is ordered.
-- 3D models are missing for 7 footprints (KiCad names files it does not ship). They are needed before the PCB can be called finished.
-- Contact current of the 6-way battery and rocker connectors with 22 AWG wire: two contacts share up to 6 A. Check Molex's table before the layout.
-- Confirm in the reference manual whether pull-ups stay active in Standby.
+- MCU pull-ups are lost in Standby unless the IORETEN bits are set, so set them in firmware where needed (reference manual).
+
+PCB layout: `v2-pcb-layout-2026-12-24.md`.

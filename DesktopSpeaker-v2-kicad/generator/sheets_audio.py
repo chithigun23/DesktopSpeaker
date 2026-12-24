@@ -45,9 +45,13 @@ def amp(s, x, y, tag, i2s, mono):
         s.w((x + 13, y0), (x + 20, y0), (x + 20, yl), (x + 23.5, yl)); s.coil("10uH", x + 25, yl, net, out, **COIL)
         s.w((x + 26.5, yl), (x + 38, yl)); s.v("C", "680nF 50V", x + 31, yl, out, "GND", gnd=True, fp=C0805, note="X7R")
 
-    def plug(name, a, b, ya, yb, yc):
-        j = s.sym("DS2:505578-0271", "J", name, x + 43, yc, mpn="505578-0271", note="Housing 505570-0201, crimps 505572-1000", rp=(x + 44.5, yc - 0.3, "left"), vp=(x + 44.5, yc + 0.5, "left"))
-        pins(s, j, **{a: 1, b: 2}); s.pin("GND", j, "MP"); s.gnd(*j.p("MP"))
+    def plug(name, a, b, ya, yb, yc, flip=False):
+        """a: speaker plus (upper row), b: minus. flip: plus on pin 2, so the copper does not cross on the board"""
+        j = s.sym("Connector_Generic:Conn_01x02", "J", name, x + 43, yc, mpn="43650-0200", fp="Connector_Molex:Molex_Micro-Fit_3.0_43650-0200_1x02_P3.00mm_Horizontal", note="Micro-Fit 3.0, not Micro-Lock: a 4 ohm speaker can take more than the 3 A its contacts allow. Housing 43645-0200, crimps 43030-0007", rp=(x + 44.5, yc - 0.3, "left"), vp=(x + 44.5, yc + 0.5, "left"))
+        pins(s, j, **({b: 1, a: 2} if flip else {a: 1, b: 2}))
+        if flip:
+            s.tag(a, x + 42, ya, x + 38); s.tag(b, x + 42, yb, x + 38); s.tag(b, x + 34, yc, x + 41); s.tag(a, x + 34, yc + 1, x + 41)
+            return
         s.w((x + 38, ya), (x + 38, yc), (x + 41, yc)); s.w((x + 38, yb), (x + 38, yc + 1), (x + 41, yc + 1))
 
     if mono:
@@ -56,7 +60,7 @@ def amp(s, x, y, tag, i2s, mono):
         plug("WOOFER", "SPK_W_P", "SPK_W_N", y - 6, y + 4, y - 2)
     else:
         leg(ap, "SPK_L_P", y - 8, y - 13); leg(am, "SPK_L_N", y - 6, y - 6); plug("LEFT", "SPK_L_P", "SPK_L_N", y - 13, y - 6, y - 11)
-        leg(bp, "SPK_R_P", y + 2, y + 2); leg(bm, "SPK_R_N", y + 4, y + 9); plug("RIGHT", "SPK_R_P", "SPK_R_N", y + 2, y + 9, y + 4)
+        leg(bp, "SPK_R_P", y + 2, y + 2); leg(bm, "SPK_R_N", y + 4, y + 9); plug("RIGHT", "SPK_R_P", "SPK_R_N", y + 2, y + 9, y + 6, True)
 
 
 @sheet("Amplifiers", "Speaker amplifiers: left and right, and woofer")
@@ -64,10 +68,11 @@ def _(s):
     s.text(5, 6, "Both chips run straight from SYS, 12 to about 17 V. TAS5825M works up to 26.4 V.\n"
                  "The crossover and EQ run in the MCU, and each chip checks its own clocks, temperature and current.")
     s.text(60, 10.6, "Left and right: stereo, one bridge per speaker", 1.6, True)
-    amp(s, 62, 36, "F", "I2S1", False)
+    amp(s, 62, 36, "F", "I2S2", False)
+    s.text(110, 60.6, "Speaker plugs: plus is pin 1 on LEFT and WOOFER, and pin 2 on RIGHT.\nThe board is marked + and - at each plug. This way the speaker copper does not cross.")
     s.text(8, 98, "WARNING for the firmware: the woofer chip starts in stereo mode, which would short its two halves together.\nSet PBTL (register 0x02, bit 2) and read it back before it leaves deep sleep, and again after every\nPDN or supply reset.")
     s.text(60, 60.6, "Woofer: both halves in parallel (PBTL)", 1.6, True)
-    amp(s, 62, 87, "W", "I2S2", True)
+    amp(s, 62, 87, "W", "I2S1", True)
     s.text(8, 30, "Shared control lines", 1.6, True)
     for i, (n, k) in enumerate((("I2C_SCL", "input"), ("I2C_SDA", "bidirectional"), ("AMP_PDN_N", "input"), ("AMP_FAULT_N", "output"))):
         s.port(n, 18, 34 + 2 * i, "l", k); s.tag(n, 26, 34 + 2 * i, 18)
