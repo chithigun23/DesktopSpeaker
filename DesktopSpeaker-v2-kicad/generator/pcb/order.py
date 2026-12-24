@@ -45,7 +45,7 @@ for k in ("PTH", "NPTH"):
             n[tool[cur]] += 1
     print(k, "round", dict(n), "slots", dict(slots))
 B = ROOT.parent / "ai-files/bom/v2"
-for s in ("lcsc", "mouser"):
+for s in ("lcsc", "mouser", "digikey"):
     rows = list(csv.DictReader(open(B / f"{s}.csv", encoding="utf-8-sig"))); keep = ["Order number", "Part number", "Quantity", "Needed", "Used at", "AUD each", "AUD total", "Stock"]
     with open(OUT / f"{s}.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, keep, extrasaction="ignore"); w.writeheader(); w.writerows(rows)

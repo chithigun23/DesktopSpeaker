@@ -179,6 +179,23 @@ Its frame, holes, depth and gasket come from photos, a shop table and Parts Expr
 
 Also check the size of the holes in the frame: M5 wood screws are what the Parts Express kit uses. These follow from the woofer: the base's opening, guard and 4 holes, the chamber's width and height, the roof height, and so the board and body height.
 
+## Second-choice woofer
+
+The W3-2052SC is a clearance item at Parts Express. If it runs out, use the **Tang Band W3-2345S** (Parts Express 264-821, USD 60.10, 32 in stock on 24 December 2026). Its maker publishes a drawing (`../datasheets/TangBand_W3-2345S_drawing.jpg`), so its sizes are known.
+
+| | W3-2052SC (used now) | W3-2345S | Fits the current base? |
+|---|---|---|---|
+| Frame | 82.55 square | 83 +/-0.5 square | Yes, about 0.5 mm left to the wall at worst |
+| Hole square | 68.0 | 67.9 | Yes |
+| Holes in the frame | M5 wood screws | 4.2 mm through, 7.8 recess | No, M4 screws with nuts |
+| Magnet, above the frame front | 44.45 | 45.2 | Yes, 4.5 mm left to the roof with the same gasket |
+| Cone in front of the frame | behind the frame front | stands 5.0 out, moves 7.7 more | **No.** The guard is in the way, and the feet must be taller |
+| Opening | 73 | cone edge about 73 to 76 | No, needs about 77 |
+
+So it needs a new opening, guard, feet and screws in the base. The rest of the enclosure can stay. By the shop's figures it is about 5 dB quieter for the same power (73 against 78.3 dB), but moves about 45% more air at full travel. In 0.41 L its resonance comes out near 71 Hz against 92 Hz. The sound target and the amplifier's limits were not recalculated for it.
+
+The W3-1876S does not fit: it is 93 mm round with six holes.
+
 ## Assumed
 
 - Pack length 80 mm, and that its 8-way plug passes through the 16 x 12 mm opening.

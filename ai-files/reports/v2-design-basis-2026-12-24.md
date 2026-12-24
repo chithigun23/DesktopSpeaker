@@ -1,6 +1,6 @@
 # v2 design basis (2026-12-24)
 
-Why the v2 schematic (`DesktopSpeaker-v2-kicad/`) is the way it is. Prices are Mouser, one piece, AUD, 2026-12-24, unless stated. LCSC prices are converted at USD 1 = AUD 1.5393 (2026-12-23). Digi-Key could not be checked (the keys on this PC only return example data).
+Why the v2 schematic (`DesktopSpeaker-v2-kicad/`) is the way it is. Prices are Mouser, one piece, AUD, 2026-12-24, unless stated. LCSC prices are converted at USD 1 = AUD 1.5393 (2026-12-23). Digi-Key was read by hand for four parts only (see "Parts swapped for stock").
 
 ## Decision
 Chithi chose the **4S pack on 2026-12-24**. It replaces the 1S4P decision of 2026-11-03. Same four 21700 cells, in series: 4S1P, 14.4 V nominal, 12 to 16.8 V, 5 Ah, about 72 Wh. The pack needs a 4S protection board **with cell balancing**, because the charger does not balance.
@@ -91,13 +91,12 @@ Two separate reviewers checked the circuit against the data sheets, one for powe
 7. Set the I2S pins to low or medium speed.
 
 ## Parts swapped for stock (2026-12-24)
-Digi-Key could not be checked: its website asked for a robot check, and the saved keys only give example data.
+Only swapped where LCSC, Mouser and Digi-Key all have too few. TI's TVS2200DRVR was swapped for a while, but Digi-Key has 699 (296-52187-1-ND, A$2.11), so it is back. The ElecSuper ESTVS2200DRVR (LCSC C42400188) has the same pins and package and stays as the spare choice.
 
 | Was | Now | Why |
 |---|---|---|
-| TI TVS2200DRVR | ElecSuper ESTVS2200DRVR (LCSC C42400188) | LCSC 0, Mouser 0 until January. Same pins and package, clamps at 28.0 V at 40 A |
-| Samsung CL31B106KBHNNNE, 10 uF 50 V | Taiyo Yuden UMK316BBJ106ML-T | LCSC 0, Mouser 0. X5R instead of X7R, same size and voltage |
-| Nexperia BAT54W,115 | onsemi BAT54WT1G (LCSC C153738) | Mouser 0, LCSC 1 |
+| Samsung CL31B106KBHNNNE, 10 uF 50 V | Taiyo Yuden UMK316BBJ106ML-T | LCSC 0, Mouser 0, Digi-Key 0. X5R instead of X7R, same size and voltage |
+| Nexperia BAT54W,115 | onsemi BAT54WT1G (LCSC C153738) | Mouser 0, LCSC 1, Digi-Key 0 |
 
 ## Not verified
 - Nothing is built or simulated. The converters, plug-in ring and headphone stability need bench tests.

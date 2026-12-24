@@ -1,5 +1,5 @@
-"""Parts list with prices. bom.py [folder] reads the drawn sheets and shops.json, looks up every order number with the library's parts.py, and writes parts-list.csv, lcsc.csv, mouser.csv.
-Prices read by hand (shops.json, "web") are used when the Mouser API gives nothing.
+"""Parts list with prices. bom.py [folder] reads the drawn sheets and shops.json, looks up every order number with the library's parts.py, and writes parts-list.csv and one list per shop.
+Prices read by hand (shops.json, "web") are used when the Mouser API gives nothing, and always when they name another shop.
 A lookup that worked is kept in prices.json in that folder; delete that file to ask the shops again. Prices are AUD for one piece at the bought quantity, for one board."""
 import csv, json, re, subprocess, sys
 from collections import defaultdict
@@ -44,8 +44,8 @@ def look(codes, qty):
 def web(c, q):
     """a price read by hand from the shop's website"""
     w = T["web"].get(c)
-    if w and (c not in P or P[c]["site"] == "Mouser" and P[c].get("web")):
-        P[c] = dict(site="Mouser", order_no=w[0], mpn=c, maker=w[1], stock=w[2], aud=[v for k, v in w[3].items() if int(k) <= max(q, 1)][-1], min_order=1, asked=q, web=1)
+    if w and (c not in P or w[5:] or P[c]["site"] == "Mouser" and P[c].get("web")):
+        P[c] = dict(site=(w[5:] or ["Mouser"])[0], order_no=w[0], mpn=c, maker=w[1], stock=w[2], aud=[v for k, v in w[3].items() if int(k) <= max(q, 1)][-1], min_order=1, asked=q, web=1)
 
 
 def buy(c):
@@ -67,7 +67,7 @@ for c in need:
     rows.append([p["site"], p["order_no"], p["mpn"], p["maker"], n, q, used, p["aud"], round(p["aud"] * q, 2), p["stock"], "SHORT" if (p["stock"] or 0) < q else ""]); tot[p["site"]] += p["aud"] * q
 HEAD = ["Shop", "Order number", "Part number", "Maker", "Needed", "Quantity", "Used at", "AUD each", "AUD total", "Stock", "Problem"]
 rows.sort(key=lambda r: (r[0], r[6]))
-for name, sel in (("parts-list", rows), ("lcsc", [r for r in rows if r[0] == "LCSC"]), ("mouser", [r for r in rows if r[0] == "Mouser"])):
+for name, sel in (("parts-list", rows), ("lcsc", [r for r in rows if r[0] == "LCSC"]), ("mouser", [r for r in rows if r[0] == "Mouser"]), ("digikey", [r for r in rows if r[0] == "Digi-Key"])):
     with open(OUT / f"{name}.csv", "w", newline="", encoding="utf-8") as f: csv.writer(f).writerows([HEAD, *sel])
 print(len(rows), "lines,", sum(len(v[0]) for v in B.values()), "parts on the board, not fitted:", ",".join(sorted(off, key=key)))
 print({k: round(v, 2) for k, v in tot.items()}); print("problems:", [(r[1], r[0], r[9], r[10]) for r in rows if r[0] == "NOT PRICED" or r[10]])

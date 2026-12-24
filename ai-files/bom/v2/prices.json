@@ -1289,21 +1289,6 @@
   "specs": {},
   "asked": 1
  },
- "C42400188": {
-  "site": "LCSC",
-  "mpn": "ESTVS2200DRVR",
-  "maker": "ElecSuper",
-  "description": "Single-channel 28.6V 2kW@8/20us DFN-6-EP(2x2) Surge Protection Devices (SPDs) RoHS",
-  "stock": 6510,
-  "aud": 0.344,
-  "order_no": "C42400188",
-  "min_order": 1,
-  "url": "https://www.lcsc.com/product-detail/C42400188.html",
-  "datasheet": "https://datasheet.lcsc.com/datasheet/pdf/67d17f513677eb5b8ac1f0871ecbdb05.pdf?productCode=C42400188",
-  "notes": "USD 0.2235 at 1.5393 (2026-12-23)",
-  "specs": {},
-  "asked": 3
- },
  "SRP6060FA-100M": {
   "site": "Mouser",
   "order_no": "652-SRP6060FA-100M",
@@ -1443,6 +1428,17 @@
   "maker": "NKK Switches",
   "stock": 443,
   "aud": 22.01,
+  "min_order": 1,
+  "asked": 1,
+  "web": 1
+ },
+ "TVS2200DRVR": {
+  "site": "Digi-Key",
+  "order_no": "296-52187-1-ND",
+  "mpn": "TVS2200DRVR",
+  "maker": "Texas Instruments",
+  "stock": 699,
+  "aud": 2.11,
   "min_order": 1,
   "asked": 1,
   "web": 1
