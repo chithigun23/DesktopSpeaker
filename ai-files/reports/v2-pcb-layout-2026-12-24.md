@@ -105,7 +105,7 @@ The crystal and Micro-Fit footprints have now been compared with the makers' own
 
 ## Before ordering
 1. Try the real plugs on the full-size print: `ai-files/pcb/v2/plug-fit-print-A4.pdf`.
-2. Look at the order files in `Desktop/JLC order/desktopSpeaker` and approve them. Nothing is ordered.
+2. Done: the owner approved the order files in `Desktop/JLC order/desktopSpeaker` on 2026-12-24 (v1.0, green). The owner places the order.
 
 ## How it is made
 `generator/pcb/`: `spec.py` (outline and fixed parts), `placement.json` (all positions), `copper.py` (power areas), `route.py` (router), `all.sh OUTFOLDER` (stitch, build, design rules). `audit.py` and `current.py` check what KiCad does not. A change made by hand in KiCad is lost at the next build.

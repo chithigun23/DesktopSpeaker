@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.20)
+project(speaker_tests C)
+set(CMAKE_C_STANDARD 11)
+add_executable(speaker_tests test.c ../src/app.c ../src/amp.c ../src/charger.c ../src/pd.c ../src/dsp.c)
+target_compile_options(speaker_tests PRIVATE -O2 -g -Wall -Wextra -Wno-missing-field-initializers -D__USE_MINGW_ANSI_STDIO=1)
+target_link_libraries(speaker_tests PRIVATE m)

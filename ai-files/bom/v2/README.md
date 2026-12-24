@@ -23,7 +23,7 @@ All 100 lines are in stock for this quantity. Low ones: SMBJ17CA 110, LM27762DSS
 | 4S battery pack | 1 | Made to order, see `../../reports/battery-pack-rfq.md` | no quote yet | |
 | Tag-Connect TC2030-IDC cable, **with legs** | 1 | tag-connect.com, USD 43 | 66 | Digi-Key 0 on 24 December (69.54, 8 weeks) |
 | Raspberry Pi Pico 2, as the debugger | 1 | Already in the motor controller's Mouser order: share it | 0 | |
-| Crimp tool for Micro-Fit crimps (43030-0007) | 1 | IWISS SN-2549 is a candidate, not checked or priced | open | |
+| Ready-crimped Micro-Fit wires, 20 AWG, 300 mm (instead of a crimp tool) | 8 + 8 | Mouser, Molex 214761-2114 red and 214761-1114 black | 28 | 1,381 and 1,862 |
 | Wire, 20 AWG and 24 AWG | about 2 m each | Any | open | |
 | Screws, inserts, foam, knob, light pipe, feet | | Quantities in `../../reports/v2-enclosure-2026-12-24.md` | open | |
 

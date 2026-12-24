@@ -47,7 +47,17 @@ Notes for Chithi
 - **Why the separate thermistor wires:** the rocker switch opens one of them, which stops the charger while the battery is switched off.
 - **Balancing only works near full charge.** If firmware stops charging early to save the cells, for example at 4.1 V, a board that starts balancing at 4.2 V never balances. Firmware then needs a full charge now and then.
 - **Shipping:** 72 Wh is under the 100 Wh limit, but UN38.3 papers are still needed.
-- No price yet.
+- **Price:** none of the makers publishes one for this pack. Public prices for plainer 4S1P 21700 packs, 2026-12-24 at USD 1 = AUD 1.5393: EVVA USD 45 each for 100, sample about USD 70 (AUD 108); Re:Build (USA, ready-made, does not ship to Australia) USD 223 (AUD 343). My guess for two of ours, with dangerous-goods freight: AUD 300 to 600.
+
+## Who to ask (looked up 2026-12-24, nobody has been contacted)
+
+| Order | Maker | Why | What to check |
+|---|---|---|---|
+| 1 | LithoTop, lithotop.com/21700-battery-pack | The only page that names all of it: balancing, thermistor and Molex plugs as options, and no minimum for prototypes | UN38.3 wording is vague: ask for the test summary |
+| 2 | CM Batteries, cmbatteries.com | Samples without a minimum, sells 21700 packs with protection boards, US contact | No 4S1P page found, thermistor not mentioned |
+| 3 | Keeppower, keeppower.com.cn (product 793) | Already makes a 4S1P 21700 pack (6 Ah, XT30 plug), lists UN38.3 | No balancing or thermistor on the page, no minimum given |
+
+Left out: EVVA (100 pieces minimum), Large Battery and PackForge (nothing about price, minimum or plug on the page), Re:Build (no UN38.3, USA only). None of the three states that it ships to Australia: that is the first question. No Australian builder of single packs turned up in one search.
 
 ---
 
