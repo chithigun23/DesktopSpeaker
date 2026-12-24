@@ -4,6 +4,7 @@ Updated 2026-12-24. The current KiCad schematics are the source of truth. Update
 
 ## v2 started (2026-12-24)
 
+- **ON HOLD since 2026-12-24, the owner's choice, to save money. Don't order.** The v1.0 board stays approved and unchanged, and no work is running. To restart, read the top of `ORDER.md` in the order folder: stock must be checked again, and the woofer is a buyout item that may be gone.
 - **Owner decision 2026-12-24: v2 with a 4S1P pack.** The v1 work below (RT-16 board, 1S4P pack, CAD v16) is superseded, but kept.
 - **Schematic:** `DesktopSpeaker-v2-kicad/`, 10 sheets, drawn by `generator/build.py` and checked by `generator/check.py`. Its README says how to change it. Preview: `ai-files/DesktopSpeaker-v2-preview.pdf`.
 - **Reasons, power budget, clocks, protection, parts to watch and what is not verified:** `ai-files/reports/v2-design-basis-2026-12-24.md`.
