@@ -1,0 +1,425 @@
+{
+ "overlaps": {
+  "solids": 462,
+  "pairs": 37113,
+  "tested": 682,
+  "unintended": [],
+  "intended": [
+   [
+    "Base",
+    "Screw_roof_2",
+    12.32,
+    "nylon screw cuts its thread in the plastic"
+   ],
+   [
+    "Roof",
+    "Screw_board_4",
+    7.74,
+    "nylon screw cuts its thread in the plastic"
+   ],
+   [
+    "Woofer_W3-2052SC",
+    "Screw_woofer_M5_1",
+    119.28,
+    "M5 wood screw cuts its thread in the woofer frame"
+   ],
+   [
+    "Woofer_W3-2052SC",
+    "Screw_woofer_M5_2",
+    119.28,
+    "M5 wood screw cuts its thread in the woofer frame"
+   ],
+   [
+    "Woofer_W3-2052SC",
+    "Screw_woofer_M5_3",
+    119.28,
+    "M5 wood screw cuts its thread in the woofer frame"
+   ],
+   [
+    "Woofer_W3-2052SC",
+    "Screw_woofer_M5_4",
+    119.28,
+    "M5 wood screw cuts its thread in the woofer frame"
+   ]
+  ],
+  "wire_room": []
+ },
+ "board_key_overlaps": "5903a5785921",
+ "board_solids": 373,
+ "clearances": {
+  "Board and its parts to the shell": {
+   "mm": 0.51,
+   "a": "BP_Open_CASCADE_STEP__x87_y15",
+   "b": "Shell"
+  },
+  "Board and its parts to the roof (pins below)": {
+   "mm": 0.89,
+   "a": "BP_Open_CASCADE_STEP__x87_y15",
+   "b": "Roof"
+  },
+  "Board and its parts to the side plate": {
+   "mm": 0.3,
+   "a": "BP_housing_x92_y49",
+   "b": "Plate_side"
+  },
+  "Board and its parts to the rear plate": {
+   "mm": 0.39,
+   "a": "BP_shell_x31_y87",
+   "b": "Plate_rear"
+  },
+  "Power button to its pusher": {
+   "mm": 0.2,
+   "a": "BP_Open_CASCADE_STEP__x51_y88",
+   "b": "Button_pusher"
+  },
+  "Light pipe to the light": {
+   "mm": 0.75,
+   "a": "BP_LED_RGB_Wuerth-PLC_x79_y3",
+   "b": "Light_pipe"
+  },
+  "Cable plug J903_woofer to shell": {
+   "mm": 9.8,
+   "a": "Plug_J903_woofer",
+   "b": "Shell"
+  },
+  "Cable plug J903_woofer to front drivers": {
+   "mm": 22.81,
+   "a": "Plug_J903_woofer",
+   "b": "Driver_ND65_R"
+  },
+  "Cable plug J901_speaker to shell": {
+   "mm": 9.8,
+   "a": "Plug_J901_speaker",
+   "b": "Shell"
+  },
+  "Cable plug J901_speaker to front drivers": {
+   "mm": 7.64,
+   "a": "Plug_J901_speaker",
+   "b": "Driver_ND65_L"
+  },
+  "Cable plug J902_speaker to shell": {
+   "mm": 3.79,
+   "a": "Plug_J902_speaker",
+   "b": "Shell"
+  },
+  "Cable plug J902_speaker to front drivers": {
+   "mm": 3.55,
+   "a": "Plug_J902_speaker",
+   "b": "Driver_ND65_L"
+  },
+  "Cable plug J301_battery to shell": {
+   "mm": 6.6,
+   "a": "Plug_J301_battery",
+   "b": "Shell"
+  },
+  "Cable plug J301_battery to front drivers": {
+   "mm": 14.9,
+   "a": "Plug_J301_battery",
+   "b": "Driver_ND65_R"
+  },
+  "Cable plug J302_rocker to shell": {
+   "mm": 6.6,
+   "a": "Plug_J302_rocker",
+   "b": "Shell"
+  },
+  "Cable plug J302_rocker to front drivers": {
+   "mm": 31.75,
+   "a": "Plug_J302_rocker",
+   "b": "Driver_ND65_R"
+  },
+  "Wire bend room to anything but its plug": {
+   "mm": 3.85,
+   "a": "Bend_J902_speaker",
+   "b": "Driver_ND65_L"
+  },
+  "Front drivers to the woofer box": {
+   "mm": 0.9,
+   "a": "Driver_ND65_L",
+   "b": "Base"
+  },
+  "Front drivers to the roof screw at the nose": {
+   "mm": 17.94,
+   "a": "Driver_ND65_L",
+   "b": "Screw_roof_1"
+  },
+  "Rocker to the front driver": {
+   "mm": 5.05,
+   "a": "Rocker_JWMW21RA1A",
+   "b": "Driver_ND65_R"
+  },
+  "Rocker to cable plugs": {
+   "mm": 26.19,
+   "a": "Rocker_JWMW21RA1A",
+   "b": "Plug_J301_battery"
+  },
+  "Woofer magnet to the roof": {
+   "mm": 5.25,
+   "a": "Woofer_W3-2052SC",
+   "b": "Roof"
+  },
+  "Woofer frame to the box walls": {
+   "mm": 1.03,
+   "a": "Woofer",
+   "b": "Base"
+  },
+  "Pack to its bay": {
+   "mm": 0.4,
+   "a": "Pack_4S1P",
+   "b": "Base"
+  },
+  "Largest pack to its bay": {
+   "mm": 0.37,
+   "a": "Pack 45.5",
+   "b": "Base"
+  },
+  "Largest pack to the hatch": {
+   "mm": 1.0,
+   "a": "Pack 45.5",
+   "b": "Hatch"
+  },
+  "Pack to the hatch": {
+   "mm": 1.0,
+   "a": "Pack_4S1P",
+   "b": "Hatch"
+  },
+  "Knob to the shell": {
+   "mm": 0.6,
+   "a": "Knob",
+   "b": "Shell"
+  },
+  "Shell to the base box (sides)": {
+   "mm": 0.6,
+   "a": "Shell",
+   "b": "Base"
+  },
+  "Screw heads under the base to the desk": {
+   "mm": 7.0,
+   "a": "M5 heads",
+   "b": "desk"
+  }
+ },
+ "board_key_clear": "5903a5785921",
+ "antenna": {
+  "pack": {
+   "mm": 15.76,
+   "a": "ANT",
+   "b": "Pack_4S1P"
+  },
+  "woofer": {
+   "mm": 31.94,
+   "a": "ANT",
+   "b": "Woofer_W3-2052SC"
+  },
+  "front drivers": {
+   "mm": 64.39,
+   "a": "ANT",
+   "b": "Driver_ND65_R"
+  },
+  "rocker": {
+   "mm": 71.96,
+   "a": "ANT",
+   "b": "Rocker_JWMW21RA1A"
+  },
+  "screws and inserts": {
+   "mm": 20.05,
+   "a": "ANT",
+   "b": "Insert_rear_plate_2"
+  },
+  "cable plugs and wires": {
+   "mm": 19.72,
+   "a": "ANT",
+   "b": "Plug_J302_rocker"
+  }
+ },
+ "volumes": {
+  "woofer_gross_L": 0.5217884683395776,
+  "woofer_net_L": 0.41006188209192823,
+  "woofer_other_pieces_L": [
+   0.0152,
+   0.0001,
+   0.0001
+  ],
+  "woofer_net_if_10pct_fill_gain_L": 0.4510680703011211,
+  "front_inside_L": 1.709568398901934,
+  "front_subtract_L": {
+   "box": 0.8073,
+   "roof": 0.0372,
+   "driver_pockets_open_to_front": 0.0549,
+   "shell_inside_cavity": 0.0353,
+   "drivers": 0.0654,
+   "air_in_front_of_the_cones_behind_the_seat": 0.016,
+   "board": 0.0281,
+   "plugs_rocker_plates": 0.013
+  },
+  "front_net_L": 0.6524141764565125,
+  "bay_L": 0.2091090310175805,
+  "bay_free_L": 0.06459628978886207,
+  "vent_open_mm2": 1320.2592896,
+  "woofer_guard_open_pct": 75.9514921291984,
+  "woofer_side_exit_mm2": 6792.0
+ },
+ "pack_vent": {
+  "front end gap": 3.6,
+  "rear end gap to the wall": 9.7,
+  "free section round the normal pack, mm2": 481,
+  "normal pack end, front: air in front of the cells, cm3": 6.5,
+  "normal pack end, rear: air in front of the cells, cm3": 16.2,
+  "free section round the largest pack, mm2": 303,
+  "largest pack end, front: air in front of the cells, cm3": 7.1,
+  "largest pack end, rear: air in front of the cells, cm3": 17.8,
+  "front, left lower cell: nearest wall": 3.6,
+  "rear, left lower cell: nearest wall": 3.57,
+  "front, left upper cell: nearest wall": 3.6,
+  "rear, left upper cell: nearest wall": 9.7,
+  "front, right lower cell: nearest wall": 3.6,
+  "rear, right lower cell: nearest wall": 4.34,
+  "front, right upper cell: nearest wall": 3.6,
+  "rear, right upper cell: nearest wall": 4.34,
+  "open slots, mm2": 1320
+ },
+ "printed": {
+  "Shell": {
+   "solids": 1,
+   "valid": true,
+   "size": [
+    163.0,
+    156.0,
+    78.0
+   ],
+   "cm3": 245.6,
+   "fits_bed": true
+  },
+  "Base": {
+   "solids": 1,
+   "valid": true,
+   "size": [
+    163.0,
+    156.0,
+    56.0
+   ],
+   "cm3": 160.5,
+   "fits_bed": true
+  },
+  "Roof": {
+   "solids": 1,
+   "valid": true,
+   "size": [
+    109.9,
+    125.8,
+    6.0
+   ],
+   "cm3": 35.4,
+   "fits_bed": true
+  },
+  "Hatch": {
+   "solids": 1,
+   "valid": true,
+   "size": [
+    49.2,
+    98.4,
+    3.6
+   ],
+   "cm3": 10.2,
+   "fits_bed": true
+  },
+  "Plate_side": {
+   "solids": 1,
+   "valid": true,
+   "size": [
+    13.2,
+    62.4,
+    23.2
+   ],
+   "cm3": 5.9,
+   "fits_bed": true
+  },
+  "Plate_rear": {
+   "solids": 1,
+   "valid": true,
+   "size": [
+    92.0,
+    8.0,
+    20.6
+   ],
+   "cm3": 8.0,
+   "fits_bed": true
+  },
+  "Button_pusher": {
+   "solids": 1,
+   "valid": true,
+   "size": [
+    6.8,
+    9.6,
+    6.8
+   ],
+   "cm3": 0.1,
+   "fits_bed": true
+  },
+  "Grille": {
+   "solids": 1,
+   "valid": true,
+   "size": [
+    149.8,
+    8.4,
+    68.3
+   ],
+   "cm3": 14.1,
+   "fits_bed": true
+  },
+  "Pack_gland_TPU": {
+   "solids": 1,
+   "valid": true,
+   "size": [
+    20.0,
+    16.0,
+    3.9
+   ],
+   "cm3": 0.8,
+   "fits_bed": true
+  },
+  "Foot_1_TPU": {
+   "solids": 1,
+   "valid": true,
+   "size": [
+    18.0,
+    12.6,
+    12.0
+   ],
+   "cm3": 2.3,
+   "fits_bed": true
+  },
+  "Knob": {
+   "solids": 1,
+   "valid": true,
+   "size": [
+    22.0,
+    22.0,
+    13.0
+   ],
+   "cm3": 4.6,
+   "fits_bed": true
+  }
+ },
+ "woofer_worst": {
+  "frame wider by 1.5 (each side 0.75), wall gap left": 0.28,
+  "deeper by 1.5 and gasket 1.0 less squeezed, magnet to roof": 2.75,
+  "screw hole edge to the opening": 8.88,
+  "frame land outside the opening, on the flats": 4.77,
+  "M5x30 tip above the frame back": 10.4
+ },
+ "screws": {
+  "total": 29,
+  "kinds": {
+   "M3x16 button": 3,
+   "M3x6 nylon": 1,
+   "M3x10 button": 1,
+   "M3x10 nylon": 1,
+   "M3x12 button": 5,
+   "M3x8 button": 10,
+   "M5x30 m5": 4,
+   "M3x8 csk": 4
+  },
+  "inserts": 23
+ },
+ "board_key_rest": "5903a5785921"
+}

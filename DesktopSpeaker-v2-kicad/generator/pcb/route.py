@@ -20,7 +20,7 @@ L = [f"B {spec.W} {spec.H}"]
 
 def wide(p):
     """extra room round a pad, on top of the normal spacing: debug contacts 0.5 mm (Tag-Connect), crystal and converter inputs"""
-    return .37 if p["ref"] == "J501" else .3 if re.search(r"HSE_", p["net"]) and p["ref"] != "U501" else .35 if re.search(r"U801-VIN|ADC_[LR]$", p["net"]) and p["ref"] != "U801" else .15 if p["ref"] == "U801" and p["n"] in ("13", "14") else 0
+    return .37 if p["ref"] == "J501" else .3 if re.search(r"HSE_", p["net"]) and p["ref"] != "U501" else .35 if re.search(r"U801-VIN|ADC_[LR]$", p["net"]) and p["ref"] != "U801" else .15 if p["ref"] == "U801" and p["n"] in ("13", "14") else .2 if "ILIM" in p["net"] and p["ref"] != "U201" else 0
 
 
 for p in P:
@@ -50,6 +50,9 @@ for z in cu["zones"]:
         L.append(f"Z {lay(z['l'])} {nid[z['net']]} {25 if 'SW' in z['net'] and 'SWITCHED' not in z['net'] or 'OUT' in z['net'] else 14 if z['l'] == 'F' else 8} {poly(z['poly'])}")
     if z["l"] == "I2" and z["net"] == "SYS":
         L.append(f"N 0 {poly(list(Polygon(z['poly']).buffer(.3).exterior.coords)[:-1])}")
+for z in cu["zones"]:
+    if z["l"] == "I2" and z["net"] not in ("GND", "SYS"):
+        L.append(f"S {poly(z['poly'])}")      # hand-drawn links on the inner layer: no vias in them
 for x0, y0, x1, y1 in ((20, 13, 76, 33), (20, 52, 30, 62), (44, 65, 52, 71), (44, 76.5, 50, 84.5)):
     L.append(f"N 1 {poly([(x0, y0), (x1, y0), (x1, y1), (x0, y1)])}")
 

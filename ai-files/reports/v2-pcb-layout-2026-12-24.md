@@ -2,7 +2,7 @@
 
 Board: `DesktopSpeaker-v2-kicad/DesktopSpeaker-v2.kicad_pcb`, revision 2.0 (second version of this board). Pictures and the assembly drawing with every part number: `ai-files/pcb/v2/`. Nothing is built or measured.
 
-100 x 90 mm, 4 layers, 1.6 mm, parts on one side only (299, of which the balanced 4.4 mm output is marked not fitted). v1 was 127.6 x 137.7 mm: the area is 49 % smaller.
+100 x 90 mm, 4 layers, 1.6 mm, parts on one side only (299, all fitted). v1 was 127.6 x 137.7 mm: the area is 49 % smaller.
 
 | Layer | Use |
 |---|---|
@@ -15,11 +15,11 @@ Board: `DesktopSpeaker-v2-kicad/DesktopSpeaker-v2.kicad_pcb`, revision 2.0 (seco
 | Point | Result |
 |---|---|
 | Design rules | 0 violations, 0 unconnected, 0 differences from the schematic. See "Rule exceptions" |
-| 3D models | All 298 parts to model have one that loads (J501 is bare pads). The four Micro-Fit plug models are built from KiCad outlines and an older profile, not from Molex data |
+| 3D models | All 298 parts to model have one that loads (J501 is bare pads). The four Micro-Fit plugs and the 4.4 mm socket are built from their makers' drawings |
 | Copper against current | Solved on the real copper, table below. Away from chip pins the areas meet IPC-2221 at 10 C rise, or are close and only millimetres long. Next to the pins the copper is narrower than the rule, because the pins are 0.2 mm wide |
-| Size | Set by the plugs along all four edges and by one-sided assembly. It also stays inside 100 x 100 mm, the cheapest size step at JLC (prices not checked today) |
-| Mounting holes | M3. Three are 4 mm in from the corners. The fourth is at (16.5, 86), so that it is 15 mm from the antenna. **Not checked against an enclosure: there is no v2 enclosure model yet** |
-| Ground | The inner ground layer is one piece. 12 slivers on top, 1.5 mm2 or less, have no via of their own and hang on a track. The rest have at least one. One I2S line crosses the SYS area, for 0.4 mm |
+| Size | Set by the plugs along all four edges and by one-sided assembly. It also stays inside 100 x 100 mm, the cheapest size step at JLC (five boards are about A$41 in green, A$53 in black) |
+| Mounting holes | M3. Three are 4 mm in from the corners. The fourth is at (16.5, 86), so that it is 15 mm from the antenna. Checked against the v2 enclosure model (`v2-enclosure-2026-12-24.md`) |
+| Ground | The inner ground layer is one piece, 1001 vias in all. 9 slivers on top, 0.6 mm2 or less, have no via of their own but join the ground copper. One I2S line crosses the SYS area, for 0.4 mm |
 | Finish | Logo and v2.0 at the right edge. Every chip, plug, coil and transistor has its number on the board. About 130 small resistors and capacitors have no room for one: use the assembly drawing |
 
 ## Current
@@ -36,7 +36,7 @@ Solved with `generator/pcb/current.py` on the filled board, worst-case current.
 | Charger to both amplifiers together | 6 | 48 mV | 0.29 W |
 | USB socket to PD chip, PD chip to charger | 3 | 14 and 22 mV | 0.11 W |
 | Amplifiers to coils to speakers | 3 to 4 | under 9 mV each | under 0.03 W each |
-| 3.3 V to the radio | 0.5 | 53 mV | 0.03 W |
+| 3.3 V to the radio | 0.5 | 42 mV | 0.02 W |
 
 The busiest vias carry 0.98 A (SYS, both amplifiers at 3 A), 0.80 A (USB) and 0.67 A (charger ground pin). An earlier version of this report gave 0.80 A as the highest, which was wrong: it left out the ground pins. The radio's 3.3 V passes through single vias at 0.5 A.
 
@@ -48,14 +48,14 @@ Outlines of plugs that reach past the board edge are ignored. Pads of the side b
 
 ## Known compromises
 - **Audio data lines** run closer than the 0.6 mm rule in places, 3 to 15 mm per pair. They are slow (about 3 MHz bit clock) and have ground under them. The lines the MCU drives have a series resistor; the two data lines back to it (`I2S1_SDI`, `I2S2_SDI`) have none. The longest, the radio and woofer lines, are about 90 mm with 8 to 12 vias. Look at them with a scope on the first board, and set the MCU pins to low or medium speed.
-- **Aux converter:** the word clock `I2S2_WS` passes 0.3 mm from its two analogue input pins. Listen for a tone on a silent aux input.
-- **Charger setting pins** (PROG, ILIM, battery sense) pass 0.2 to 0.9 mm from switching copper, against the 1 mm rule. The pins are neighbours on the chip.
+- **Aux converter:** the word clock `I2S2_WS` passes near the converter, with a strip of ground between it and the two analogue input pins. Still listen for a tone on a silent aux input.
+- **Charger setting pins** (PROG, ILIM, battery sense) pass 0.15 to 1.0 mm from switching copper, nearest at the pins themselves, against the 1 mm rule. The pins are neighbours on the chip.
 - **Headphone clamp** sits after the relay contact, about 6 mm from the socket. The clamp for the USB CC lines (D102) is on short branches.
 - **C201** (100 nF at the charger input) is not the nearest capacitor to its pin.
 - **Power button** ends level with the board edge, so the enclosure needs a pusher.
 
 ## Independent review (2026-12-24)
-Three reviewers checked the layout against the data sheets: power, audio/logic/radio, and footprints/manufacturing. They found no wrong pins, reversed parts or shorts. Each finding was measured on the board before it was changed, and measured again after. The changes themselves have not had a second review.
+Three reviewers checked the layout against the data sheets: power, audio/logic/radio, and footprints/manufacturing. They found no wrong pins, reversed parts or shorts. Each finding was measured on the board before it was changed, and measured again after. A fourth reviewer then checked the changes, see "Second check".
 
 | Found | Now |
 |---|---|
@@ -67,34 +67,45 @@ Three reviewers checked the layout against the data sheets: power, audio/logic/r
 | Headphone supply (U1002) capacitors connected through vias | 1.2 mm, on the top layer |
 | Solder paste over open via holes under the amplifiers | Paste cut out round 13 vias each |
 | Reset track between the debug pads (0.14 mm) | No track or via between them; other nets at least 0.5 mm away |
-| Crystal line with two vias, fast lines beside it | No vias, only ground beside and below it |
-| One USB D- contact joined after the clamp | Joined at the socket |
+| Crystal line with two vias, fast lines beside it | No vias, ground below it. The reset line passes 0.27 mm from one end |
+| One USB D- contact joined after the clamp | Joined on inner layer 2, before the clamp |
 | MCU drove 1 uF directly on the radio's reset pin | 10k in series (R602), capacitor 0.7 mm from the pin |
 | Left and right speaker plugs had opposite pin order | Plus is pin 1 on every speaker plug |
 | Woofer cable fitted a small speaker's plug | Woofer plug is now 3-way |
 | No polarity marks at the battery plug | +, - and T (thermistor) printed for all 8 pins |
 | 3.5 mm sockets sat too far in for a 3 mm panel | Moved out, the noses stick out 3.3 mm |
-| Balanced plug (not fitted) faced a panel | Now a vertical one |
+| Balanced plug (not fitted then) faced a panel | Replaced by a 4.4 mm socket on the board edge |
 | Mounting hole close to the antenna | Moved, at least 15 mm away |
 | No marks for the assembly machine | Three 1 mm fiducials |
-| USB power chip pads 0.125 mm apart | 0.225 mm, rule exception removed |
+| USB power chip pads 0.125 mm apart | 0.325 mm, rule exception removed |
 | LED pads and socket peg holes not as in the maker's drawing | Corrected |
 | No layer stack in the board file | JLC04161H-7628 entered |
 
-**Not covered by the review:** the crystal's own drawing (Kyocera CX3225FB, which pads are ground), the capacitor and small transistor packages, the controlled Micro-Fit 43045 drawing, how far the 7 A fuse derates at 6 A when warm, any simulation, and the fit in an enclosure.
+## Second check (2026-12-24)
+A fresh reviewer checked the corrected board. No wrong pins or shorts, but some of the corrections were not right:
+
+| Found | Now |
+|---|---|
+| The new USB D- link on the bottom was cut by the CC1 line, so it was joined only through a long way round | Moved to inner layer 2, measured as connected before the clamp |
+| The light's pads had been moved to the wrong place | Back to KiCad's own footprint, which matches Wuerth's drawing |
+| 3.5 mm sockets 0.25 mm too close to the edge | Moved out |
+| Battery sense, charger limit and converter feedback lines close to switching copper | More room, see "Known compromises" |
+| Woofer and battery marks not in line with the pins | Moved |
+
+Left as they are: a 0.14 mm neck in the woofer amplifier's two boot capacitor lines (it carries a few milliwatts).
+
+The crystal and Micro-Fit footprints have now been compared with the makers' own drawings and match. The fuse is now 10 A, because a 7 A one has too little margin when warm.
 
 ## Changes to the schematic during layout
 - The two audio buses swapped amplifiers: woofer amplifier now on I2S1 with the radio, left/right amplifier on I2S2 with the aux converter. Shorter lines, same function.
 - The two headphone-detect inputs swapped MCU pins.
 - Battery, rocker and speaker plugs are Molex Micro-Fit 3.0 instead of Micro-Lock Plus. Reason: Micro-Lock Plus crimps are rated 3.0 A at most (Molex 5055700002-PS), and these carry up to 6 A over two or three contacts.
-- From the review: a 10k resistor in the radio's reset line (R602), 10 ohm in the aux converter's 5 V supply (R805), a 3-way woofer plug, one pin order for all speaker plugs, and a vertical balanced plug.
+- From the review: a 10k resistor in the radio's reset line (R602), 10 ohm in the aux converter's 5 V supply (R805), a 3-way woofer plug, one pin order for all speaker plugs, and a 4.4 mm balanced socket with its circuit fitted.
 - The second rocker pole switches two small transistors, so it carries only signal current.
 
 ## Before ordering
-1. A v2 enclosure model, then check holes, plugs, knob, antenna and the height of the Micro-Fit plugs (8.8 mm with latch; the cable plugs stick out about 7.7 mm past the board).
-2. Compare the Micro-Fit footprints with a real plug, and the crystal footprint with its drawing.
-3. Order the vias under the chips filled and capped if the price is acceptable, plain tented ones otherwise. Ask for assembly rails, and for the USB socket's shell tabs to be soldered through the board.
-4. Order files (gerbers, drills, position files, parts list) are not made yet.
+1. Try the real plugs on the full-size print: `ai-files/pcb/v2/plug-fit-print-A4.pdf`.
+2. Look at the order files in `Desktop/JLC order/desktopSpeaker` and approve them. Nothing is ordered.
 
 ## How it is made
 `generator/pcb/`: `spec.py` (outline and fixed parts), `placement.json` (all positions), `copper.py` (power areas), `route.py` (router), `all.sh OUTFOLDER` (stitch, build, design rules). `audit.py` and `current.py` check what KiCad does not. A change made by hand in KiCad is lost at the next build.

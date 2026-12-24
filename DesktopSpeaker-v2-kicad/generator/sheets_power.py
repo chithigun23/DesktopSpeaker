@@ -77,7 +77,7 @@ def _(s):
     s.port("PD_OUT", 9, 13, "l", "input"); s.w((9, 13), (37, 13), (37, 23), (40, 23)); s.w((37, 21), (40, 21)); s.tag("PD_OUT", 35, 26, 40)
     s.v("C", "100nF 50V", 14, 13, "PD_OUT", "GND", gnd=True, note="X7R, at the VBUS pins")
     for x in (21, 28):
-        s.v("C", "10uF 50V", x, 13, "PD_OUT", "GND", gnd=True, fp=C1206, note="X7R")
+        s.v("C", "10uF 50V", x, 13, "PD_OUT", "GND", gnd=True, fp=C1206, note="X5R or X7R")
     for y in (24, 27):
         s.w((40, y), (33, y)); s.gnd(33, y)
     for n, y, k_ in (("I2C_SCL", 32, "input"), ("I2C_SDA", 33, "bidirectional"), ("CHG_INT_N", 35, "output")):
@@ -87,7 +87,7 @@ def _(s):
     s.w((40, 41), (30, 41)); s.v("R", "27.0k", 30, 41, "PROG", "GND", gnd=True, note="1%. 4 cells, 750 kHz")
     s.w((48, 21), (50, 21), (50, 13), (76, 13))
     for x, v, f in ((55, "100nF 50V", C0402), (62, "10uF 50V", C1206), (69, "10uF 50V", C1206), (76, "10uF 50V", C1206)):
-        s.v("C", v, x, 13, "PMID", "GND", gnd=True, fp=f, note="X7R")
+        s.v("C", v, x, 13, "PMID", "GND", gnd=True, fp=f, note="X7R" if f == C0402 else "X5R or X7R")
     s.w((48, 23), (50, 23), (50, 22), (56, 22)); s.v("C", "47nF 50V", 56, 22, "B1", "SW1", note="X7R")
     s.w((48, 25), (64, 25), (64, 25.5)); s.w((48, 29), (64, 29), (64, 28.5))
     o = s.sym("Device:L", "L", "2.2uH", 64, 27, fp="Inductor_SMD:L_Bourns_SRN6045TA", mpn="SRN6045TA-2R2Y", note="750 kHz needs 2.2 uH")
@@ -128,7 +128,7 @@ def _(s):
     s.tag("NTC_RET", jx + 5, y[7], jx); s.w((jx, y[6]), (24, y[6])); s.port("NTC", 24, y[6], "r", "passive")
     yf = 12
     s.tag("PACK", 26, yf, 30.5); s.flag(28, 10, "GND"); s.w((28, 10), (30, 10)); s.gnd(30, 10)
-    across(s, "F", "7A", 32, yf, "PACK", "FUSED", fp="Fuse:Fuse_Littelfuse-NANO2-451_453", mpn="0451007.MRL", note="Very fast. Breaks 300 A DC (element14 listing): check against the chosen pack's short-circuit current")
+    across(s, "F", "10A", 32, yf, "PACK", "FUSED", fp="Fuse:Fuse_Littelfuse-NANO2-451_453", mpn="0451010.MRL", note="Very fast. Littelfuse: use at most 75 % all the time, and 96 % of that at 60 C, so 7.2 A against our 6 A. Breaks 400 A at 32 V DC. The pack must trip below it (8 to 12 A)")
     k = s.sym("Connector_Generic:Conn_01x06", "J", "ROCKER, 2 POLES", 45, 16, mpn="43045-0600", fp=MF % (6, 3), rp=(46.6, 15.6, "left"), vp=(46.6, 16.4, "left"),
               note="To a two-pole panel rocker. Pole 1: pins 3+6 to 2+5, battery current. Pole 2: pin 4 to 1, signal. Housing 43025-0600, so it cannot be mixed up with the battery")
     pins(s, k, FUSED=(3, 4, 6), SWITCHED=(2, 5), ON=1)
@@ -182,7 +182,7 @@ def buck(s, rt, l, mpn, vo, en, ncap, coil, tight=None):
     pins(s, u, **{"SYS": 3, "SS" + n: 7, "GND": 4, "BST" + n: 6, "SW" + n: 5, "FB" + n: 8})
     pwr(s, "SYS", 7, 17); s.w((7, 17), (34, 17))
     for x in (7, 14):
-        s.v("C", "10uF 50V", x, 17, "SYS", "GND", gnd=True, fp=C1206, note="X7R")
+        s.v("C", "10uF 50V", x, 17, "SYS", "GND", gnd=True, fp=C1206, note="X5R or X7R")
     s.v("C", "100nF 50V", 21, 17, "SYS", "GND", gnd=True, note="X7R, right at the VIN and GND pins")
     if en:
         s.pin(en, u, 2); s.w((34, 18), (28, 18), (28, 25), (22, 25)); s.port(en, 22, 25, "l", "input")

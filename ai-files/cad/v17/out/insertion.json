@@ -1,0 +1,273 @@
+{
+ "moves": [
+  {
+   "step": "1 woofer down into the base",
+   "positions": 65,
+   "worst_mm3": 0.0,
+   "at": "0.0 mm out",
+   "ok": true
+  },
+  {
+   "step": "2 pack up into its bay from below",
+   "positions": 61,
+   "worst_mm3": 0.0,
+   "at": null,
+   "ok": true
+  },
+  {
+   "step": "3 hatch: tongues in at 14 degrees, then swing shut",
+   "positions": 50,
+   "worst_mm3": 0.0,
+   "at": "0.0 deg",
+   "ok": true
+  },
+  {
+   "step": "4 roof down onto the woofer chamber",
+   "positions": 61,
+   "worst_mm3": 0.0,
+   "at": "0.0 mm out",
+   "ok": true
+  },
+  {
+   "step": "5 board down onto the roof",
+   "positions": 61,
+   "worst_mm3": 0.0,
+   "at": "0.0 mm out",
+   "ok": true
+  },
+  {
+   "step": "6a speaker cable plugs pushed in from the front",
+   "positions": 31,
+   "worst_mm3": 0.0,
+   "at": null,
+   "ok": true
+  },
+  {
+   "step": "6b battery and rocker plugs pushed in from the side",
+   "positions": 31,
+   "worst_mm3": 0.0,
+   "at": null,
+   "ok": true
+  },
+  {
+   "step": "7 shell down over everything (with rocker, light pipe)",
+   "positions": 81,
+   "worst_mm3": 0.0,
+   "at": null,
+   "ok": true
+  },
+  {
+   "step": "8a side connector plate from the left",
+   "positions": 38,
+   "worst_mm3": 0.0,
+   "at": null,
+   "ok": true
+  },
+  {
+   "step": "8b rear connector plate with button pusher from behind",
+   "positions": 38,
+   "worst_mm3": 0.0,
+   "at": null,
+   "ok": true
+  },
+  {
+   "step": "9 front drivers from the front",
+   "positions": 61,
+   "worst_mm3": 0.0,
+   "at": null,
+   "ok": true
+  },
+  {
+   "step": "10a grille from the front",
+   "positions": 31,
+   "worst_mm3": 0.0,
+   "at": null,
+   "ok": true
+  },
+  {
+   "step": "10b knob from above",
+   "positions": 35,
+   "worst_mm3": 0.0,
+   "at": null,
+   "ok": true
+  },
+  {
+   "step": "Service: hatch off the finished speaker",
+   "positions": 50,
+   "worst_mm3": 0.0,
+   "at": "0.0 deg",
+   "ok": true
+  },
+  {
+   "step": "Service: pack out of the finished speaker (lead unplugged)",
+   "positions": 61,
+   "worst_mm3": 0.0,
+   "at": null,
+   "ok": true
+  },
+  {
+   "step": "Largest pack, 45.5 x 80 x 45.5, up into the bay",
+   "positions": 61,
+   "worst_mm3": 0.0,
+   "at": null,
+   "ok": true
+  }
+ ],
+ "control": {
+  "step": "Control (must collide): shell 1.5 mm too far left to right",
+  "positions": 61,
+  "worst_mm3": 4467.609,
+  "at": "0.0 mm out",
+  "ok": false
+ },
+ "hull_used": [
+  "Woofer_W3-2052SC"
+ ],
+ "access": [
+  {
+   "screw": "board_roof_1",
+   "mm3": 0.0,
+   "ok": true
+  },
+  {
+   "screw": "board_roof_2",
+   "mm3": 0.0,
+   "ok": true
+  },
+  {
+   "screw": "board_roof_3",
+   "mm3": 0.0,
+   "ok": true
+  },
+  {
+   "screw": "board_4",
+   "mm3": 0.0,
+   "ok": true
+  },
+  {
+   "screw": "roof_1",
+   "mm3": 0.0,
+   "ok": true
+  },
+  {
+   "screw": "roof_2",
+   "mm3": 0.0,
+   "ok": true
+  },
+  {
+   "screw": "shell_1",
+   "mm3": 0.0,
+   "ok": true
+  },
+  {
+   "screw": "shell_2",
+   "mm3": 0.0,
+   "ok": true
+  },
+  {
+   "screw": "shell_3",
+   "mm3": 0.0,
+   "ok": true
+  },
+  {
+   "screw": "shell_4",
+   "mm3": 0.0,
+   "ok": true
+  },
+  {
+   "screw": "shell_5",
+   "mm3": 0.0,
+   "ok": true
+  },
+  {
+   "screw": "hatch_1",
+   "mm3": 0.0,
+   "ok": true
+  },
+  {
+   "screw": "hatch_2",
+   "mm3": 0.0,
+   "ok": true
+  },
+  {
+   "screw": "woofer_M5_1",
+   "mm3": 0.0,
+   "ok": true
+  },
+  {
+   "screw": "woofer_M5_2",
+   "mm3": 0.0,
+   "ok": true
+  },
+  {
+   "screw": "woofer_M5_3",
+   "mm3": 0.0,
+   "ok": true
+  },
+  {
+   "screw": "woofer_M5_4",
+   "mm3": 0.0,
+   "ok": true
+  },
+  {
+   "screw": "driver_1",
+   "mm3": 0.0,
+   "ok": true
+  },
+  {
+   "screw": "driver_2",
+   "mm3": 0.0,
+   "ok": true
+  },
+  {
+   "screw": "driver_3",
+   "mm3": 0.0,
+   "ok": true
+  },
+  {
+   "screw": "driver_4",
+   "mm3": 0.0,
+   "ok": true
+  },
+  {
+   "screw": "driver_5",
+   "mm3": 0.0,
+   "ok": true
+  },
+  {
+   "screw": "driver_6",
+   "mm3": 0.0,
+   "ok": true
+  },
+  {
+   "screw": "driver_7",
+   "mm3": 0.0,
+   "ok": true
+  },
+  {
+   "screw": "driver_8",
+   "mm3": 0.0,
+   "ok": true
+  },
+  {
+   "screw": "side_plate_1",
+   "mm3": 0.0,
+   "ok": true
+  },
+  {
+   "screw": "side_plate_2",
+   "mm3": 0.0,
+   "ok": true
+  },
+  {
+   "screw": "rear_plate_1",
+   "mm3": 0.0,
+   "ok": true
+  },
+  {
+   "screw": "rear_plate_2",
+   "mm3": 0.0,
+   "ok": true
+  }
+ ]
+}

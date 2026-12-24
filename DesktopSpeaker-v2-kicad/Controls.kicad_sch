@@ -2268,7 +2268,7 @@
 	(symbol (lib_id "Device:LED_ABRG") (at 213.36 132.08 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "a3bddcee-52b2-5aee-8a8a-5323d964017d")
 		(property "Reference" "D1" (at 213.36 141.224 0) (effects (font (size 1.27 1.27))))
 		(property "Value" "150141M173100" (at 213.36 143.256 0) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "DS2:LED_RGB_Wuerth-PLCC4_3.2x2.8mm_150141M173100" (at 213.36 132.08 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "LED_SMD:LED_RGB_Wuerth-PLCC4_3.2x2.8mm_150141M173100" (at 213.36 132.08 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "MPN" "150141M173100" (at 213.36 132.08 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Note" "Pin 1 is the common anode, 2 blue, 3 red, 4 green (Wuerth drawing rev 2.9)" (at 213.36 132.08 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(pin "1" (uuid "72bde992-4237-544e-be72-44c0143e12d1"))

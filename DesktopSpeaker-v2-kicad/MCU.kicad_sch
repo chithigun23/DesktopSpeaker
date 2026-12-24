@@ -3368,7 +3368,7 @@
 		(property "Value" "24MHz 8pF" (at 40.64 51.054 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm" (at 40.64 55.88 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "MPN" "CX3225FB24000D0FZZH1" (at 40.64 55.88 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Note" "8 pF load on purpose. A 60 ohm, 8 pF crystal needs about 0.5 mA/V to start; the MCU allows 1.5 mA/V at most. An 18 pF one needs too much" (at 40.64 55.88 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Note" "8 pF load on purpose. At 40 ohm (Kyocera's limit) it needs about 0.32 mA/V to start; the MCU allows 1.5 mA/V at most. An 18 pF one needs too much" (at 40.64 55.88 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(pin "1" (uuid "64e7f768-cccb-5a91-9c5f-c422317dc14a"))
 		(pin "2" (uuid "db1003c6-c2cc-5897-ad5d-28c5362ec291"))
 		(pin "3" (uuid "80017da8-7e12-5ed3-b3a7-2f4e6349636f"))

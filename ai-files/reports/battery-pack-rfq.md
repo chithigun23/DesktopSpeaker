@@ -1,6 +1,57 @@
-# Battery pack RFQ (draft for the user to send; 1S4P version 2026-11-03, first draft 1S2P 2026-10-12)
+# Battery pack quote request
 
-**Do not send this version (2026-12-24).** v2 uses a 4S1P pack, which needs a 4S protection board with balancing, different currents, a thermistor on its own two wires (not joined to P- inside the pack) and a new shape. A new request is written once the enclosure size is known.
+**Draft, nothing has been sent. Chithi sends it.** 4S1P version for v2, 2026-12-24. The older 1S versions are at the end as history: don't send those.
+
+Send to: Keeppower (keeppower.com.cn sales), CM Batteries (cmbatteries.com) or any pack assembler. `sourcing-2026-10-12.md` section 4 lists the candidates found. Send it after the enclosure has been approved, because the outline in item 6 comes from it.
+
+---
+Subject: Quote request: 4S1P 21700 Li-ion pack, 14.4 V 5 Ah, with balancing protection board and thermistor, qty 2 and 5, ship to Australia
+
+Hello,
+
+I need a custom 4S1P lithium-ion pack for a portable speaker prototype. Please quote 2 and 5 pieces with lead time and shipping to Australia, and tell me which items below you cannot meet.
+
+1. **Cells:** 4 x 21700, 5000 mAh, high-rate type (Samsung INR21700-50S preferred, Molicel INR21700-P45B or equal accepted), in series: 4S1P, 14.4 V nominal, 16.8 V full, about 72 Wh. All four cells from the same model and production lot, matched in capacity (within 2 %) and resistance (within 1 mOhm), and within 10 mV of each other before welding.
+2. **Protection board** on the pack, common port (charge and discharge through the same two terminals), with **cell balancing**:
+   - over-charge 4.25 V per cell, over-discharge 2.5 to 2.8 V per cell;
+   - continuous discharge 7 A or more, continuous charge 5 A or more;
+   - discharge over-current trip between 8 A and 12 A, with a delay of at least 10 ms. A board that trips above 15 A is not acceptable;
+   - short-circuit protection;
+   - own consumption below 20 uA;
+   - passive balancing, 40 mA or more per cell. Please state the cell voltage at which balancing starts. I prefer 4.10 to 4.15 V;
+   - automatic recovery after a fault, once the load is removed or a charger is connected. Please state how.
+3. **Second protection, separate from the board:**
+   - a fuse of about 15 A in the positive lead, rated for at least 32 V DC, with a breaking capacity above the pack's short-circuit current (please state both);
+   - a thermal cut-off of about 85 C touching the cells, in series with the pack, that holds at least 7 A at 45 C ambient.
+4. **Thermistor:** one 10 kOhm NTC at 25 C, B25/85 about 3435 K (103AT-2 type), glued between two cells at mid-length. **Both of its wires come out separately. Neither may be joined to the pack's negative terminal.**
+5. **Leads and plug:** Molex Micro-Fit 3.0 housing **43025-0800** (genuine Molex, 8-way, 2 rows) with crimps 43030-0007. Lead length 100 mm (+10/-0), measured from the wrap to the back of the plug.
+
+   | Pin | Connection | Wire |
+   |---|---|---|
+   | 1, 2, 5 | Pack positive, three wires | 20 AWG each |
+   | 3, 4, 8 | Pack negative, three wires | 20 AWG each |
+   | 6 | Thermistor, wire A | 24 AWG |
+   | 7 | Thermistor, wire B | 24 AWG |
+
+   A wrong pin order destroys the product, so please send a photo of the finished plug with the pin numbers marked.
+6. **Outline:** two by two cells, side by side: 44 x 44 x 80 mm or smaller, including the protection board, wrap and tape. The hard limit is 45.5 x 45.5 x 80 mm. Round the four long edges to about 10 mm radius, following the cells. The leads leave from the top long side, 15 to 20 mm from one end. The pack sits in a closed bay with vents to the outside. Please send a dimensioned drawing with the quote, showing the board, the fuse, the thermal cut-off and where the leads leave.
+7. **Assembly:** spot-welded pure nickel, 0.15 to 0.2 mm; no soldering on the cells; insulation ring on every positive end; fish paper between cells of different voltage and at both ends; heat-shrink overall. Do not cover the cells' safety vents: nothing hard in front of them, and openings in the wrap at both ends. Please also tell me how much open area you advise for a housing around this pack, in case one cell vents.
+8. **Documents:** cell data sheet, protection board specification with all trip values and delays, part numbers and ratings of the fuse and the thermal cut-off, UN38.3 test summary for this pack, safety data sheet, and how you ship lithium batteries to Australia.
+
+Thank you.
+---
+
+Notes for Chithi
+- **Check the plug before the first connection:** with a meter, pins 1, 2 and 5 positive, 3, 4 and 8 negative, and no connection from pins 6 or 7 to any of them. Then connect with USB unplugged and the rocker off.
+- **Why the trip point is 8 to 12 A:** the charger chip on the board carries at most 6 A RMS from the battery. The board's own fuse is 10 A and only acts on a short circuit.
+- **Why the separate thermistor wires:** the rocker switch opens one of them, which stops the charger while the battery is switched off.
+- **Balancing only works near full charge.** If firmware stops charging early to save the cells, for example at 4.1 V, a board that starts balancing at 4.2 V never balances. Firmware then needs a full charge now and then.
+- **Shipping:** 72 Wh is under the 100 Wh limit, but UN38.3 papers are still needed.
+- No price yet.
+
+---
+
+## History: 1S4P version (2026-11-03, superseded, do not send)
 
 Send to: Keeppower (keeppower.com.cn sales), CM Batteries (cmbatteries.com), or any pack assembler; see `sourcing-2026-10-12.md` section 4 for the candidates found (they were found for 1S2P; ask them for the 1S4P version below).
 

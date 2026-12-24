@@ -58,8 +58,12 @@ syms = [
     box("OPA1688", 4, 5, fp="Package_SO:SOIC-8_3.9x4.9mm_P1.27mm", descr="Dual op-amp, 36 V, low distortion",
         left=((3, "+INA", I, 3), (2, "-INA", I, 1), (5, "+INB", I, -1), (6, "-INB", I, -3)),
         right=((1, "OUTA", O, 2), (7, "OUTB", O, -2)), top=((8, "V+", PI, 0),), bottom=((4, "V-", PI, 0),)),
+    # G-Switch drawing C-GT03321667P-01. 9 and 10 are a switch of their own, not joined to the plug. 11 is the metal shell
+    box("GT-3321667P-01", 5, 7, fp="DS2:Jack_4.4mm_G-Switch_GT-3321667P-01", descr="4.4 mm balanced headphone socket, 5 poles",
+        left=((8, "L+", P, 6), (7, "L+", P, 5), (6, "L-", P, 3), (5, "R+", P, 1), (4, "R+", P, 0), (3, "R-", P, -2), (2, "R-", P, -3), (10, "DETECT", P, -5)),
+        right=((9, "SWITCH", P, 5), (1, "GND", P, 0), (11, "SHELL", P, -5))),
 ]
-syms += [take(DOCS / "kicad-library/symbols/Molex.kicad_sym", f"505578-0{k}71", None).replace('"Molex:', '"DS2:') for k in (2, 4, 5, 6)]
+syms += [take(DOCS / "kicad-library/symbols/Molex.kicad_sym", f"505578-0{k}71", None).replace('"Molex:', '"DS2:') for k in (2, 4, 5)]
 out = V2 / "lib/DS2.kicad_symdir"
 out.mkdir(exist_ok=True)
 for s in syms:

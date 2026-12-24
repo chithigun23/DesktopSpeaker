@@ -20,7 +20,7 @@ def amp(s, x, y, tag, i2s, mono):
     s.w((x + 3, y - 13), (x + 3, y - 22), (x + 38, y - 22)); pwr(s, "SYS", x + 3, y - 22)
     caps = [("100nF 50V", C0402), ("22uF 25V", C1206), ("100nF 50V", C0402), ("22uF 25V", C1206)]
     for i, (v, f) in enumerate(caps):
-        s.v("C", v, x + 8 + 6 * i, y - 22, "SYS", "GND", gnd=True, fp=f, note="X7R. One of each at pins 3-4 and one of each at pins 21-22")
+        s.v("C", v, x + 8 + 6 * i, y - 22, "SYS", "GND", gnd=True, fp=f, note=("X7R" if f == C0402 else "X5R") + ". One of each at pins 3-4 and one of each at pins 21-22")
     polar(s, "100uF 35V", x + 32, y - 22, "SYS", "Capacitor_SMD:CP_Elec_6.3x5.8", "EEE-FT1V101AP", "Bulk"); polar(s, "100uF 35V", x + 38, y - 22, "SYS", "Capacitor_SMD:CP_Elec_6.3x5.8", "EEE-FT1V101AP", "Bulk")
     s.w((x - 3, y - 13), (x - 3, y - 20), (x - 17, y - 20)); pwr(s, "+3V3", x - 17, y - 20)
     s.v("C", "4.7uF 10V", x - 17, y - 20, "+3V3", "GND", gnd=True, fp=C0603, note="X5R"); s.v("C", "100nF 16V", x - 10, y - 20, "+3V3", "GND", gnd=True, note="X7R, at pin 6")
@@ -77,10 +77,10 @@ def _(s):
         s.port(n, 18, 34 + 2 * i, "l", k); s.tag(n, 26, 34 + 2 * i, 18)
 
 
-@sheet("Headphones", "Headphone output: DAC, buffer, sockets and balanced option")
+@sheet("Headphones", "Headphone output: DAC, buffers and sockets")
 def _(s):
     s.text(5, 6, "2 V RMS into the HD 660S2 (300 ohm), and enough current for 32 ohm headphones. Output impedance is about 5 ohm. The relay connects the sockets only after the supplies have settled,\n"
-                 "so there is no switch-on thump. Parts marked DNP (not fitted) add the 4.4 mm balanced output.")
+                 "so there is no switch-on thump. The 4.4 mm socket is balanced: 4 V RMS. Use one socket at a time.")
     # DAC
     s.text(8, 11.4, "DAC", 1.6, True)
     u = s.sym("Audio:PCM5102A", "U", "PCM5102APWR", 30, 30, mpn="PCM5102APWR", rp=(32, 36.6, "left"), vp=(32, 37.4, "left"))
@@ -136,29 +136,30 @@ def _(s):
     detect(s, 112, 76, "SW635", "HP635_DET"); detect(s, 112, 88, "SW35", "HP35_DET")
 
     s.text(8, 74.6, "The buffer inverts, and the firmware inverts the headphone data to match. Firmware limit for 32 ohm headphones: about 4 dB below full scale, where the buffer runs out of current.")
-    # balanced option
-    g = s.sym("Device:D_TVS_Dual_AAC", "D", "PESD5V0S2BT", 111, 93, fp="Package_TO_SOT_SMD:SOT-23", mpn="PESD5V0S2BT,215", dnp=True, rp=(111, 90.6, None), vp=(111, 91.4, None))
+    # balanced socket
+    g = s.sym("Device:D_TVS_Dual_AAC", "D", "PESD5V0S2BT", 111, 93, fp="Package_TO_SOT_SMD:SOT-23", mpn="PESD5V0S2BT,215", rp=(111, 90.6, None), vp=(111, 91.4, None))
     pins(s, g, HPN_LN=1, HPN_RN=2, GND=3); s.gnd(111, 94.5); s.tag("HPN_LN", 103, 93, 107.5); s.tag("HPN_RN", 119, 93, 114.5); clamp(s, g, 106.5, 97)
     for n, x in (("HPN_LN", 94), ("HPN_RN", 103)):
-        s.tag(n, x - 5, 101, x); s.v("R", "10k", x, 101, n, "GND", gnd=True, dnp=True)
-    relay_stage(s, 80, ("LN", "RN"), "HPN", "Balanced option: inverted copies (not fitted)", True)
-    b = s.sym("DS2:505578-0671", "J", "BALANCED 4.4 mm", 150, 78, mpn="505575-0671", fp="DS2:Molex_Micro-Lock_Plus_505575-0671_1x06-1MP_P2.00mm_Vertical", dnp=True, note="Vertical, because the front panel covers the board edge here. To a panel 4.4 mm socket: L+, L-, R+, R-, ground, plug detect. Housing 505570-0601", rp=(141, 73.6, "left"), vp=(141, 74.4, "left"))
-    pins(s, b, HP_L=1, HPN_LN=2, HP_R=3, HPN_RN=4, GND=(5, "MP"), BAL_DET=6)
-    for n, p in (("HP_L", 1), ("HPN_LN", 2), ("HP_R", 3), ("HPN_RN", 4), ("BAL_DET", 6)):
-        x, y = b.p(p); s.tag(n, x - 5, y, x)
-    x, y = b.p(5); s.gnd_side(x, y); s.gnd(*b.p("MP"))
+        s.tag(n, x - 5, 101, x); s.v("R", "10k", x, 101, n, "GND", gnd=True, note="Holds the line at 0 V while the relay is open")
+    relay_stage(s, 80, ("LN", "RN"), "HPN", "Balanced output: inverted copies", True)
+    b = s.sym("DS2:GT-3321667P-01", "J", "4.4 mm BALANCED", 149, 79, mpn="GT-3321667P-01", note="For the HD 660S2's 4.4 mm plug. LCSC C2762984. Pins 9 and 10 are a switch of their own: firmware learns whether it opens or closes with a plug. Its pins are 0.8 mm long, so they end inside the board: paste from the top, then solder into the slots from below", rp=(144, 70.4, "left"), vp=(144, 71.2, "left"))
+    pins(s, b, HP_L=(7, 8), HPN_LN=6, HP_R=(4, 5), HPN_RN=(2, 3), GND=(1, 9, 11), BAL_DET=10)
+    for n, ps in (("HP_L", (8, 7)), ("HPN_LN", (6,)), ("HP_R", (5, 4)), ("HPN_RN", (3, 2)), ("BAL_DET", (10,))):
+        for p in ps:
+            x, y = b.p(p); s.tag(n, x - 3, y, x)
+    for p in (9, 1, 11):
+        x, y = b.p(p); s.gnd_side(x, y, right=True)
     s.w((141, 90), (148, 90)); s.port("BAL_DET", 148, 90, "r", "output")
-    s.v("R", "100k", 141, 87, "+3V3A", "BAL_DET", dnp=True, note="Low = plug in, if the panel socket has a switch to ground"); pwr(s, "+3V3A", 141, 87)
+    s.v("R", "100k", 141, 87, "+3V3A", "BAL_DET", note="For the socket's switch, pins 9 and 10"); pwr(s, "+3V3A", 141, 87)
 
 
 def relay_stage(s, y, ch, out, title, inv):
-    """dual buffer from y down, then 4.7 ohm and the relay. inv: inverts the normal outputs for the balanced option"""
+    """dual buffer from y down, then 4.7 ohm and the relay. inv: inverts the normal outputs for the balanced output"""
     s.text(8, y - 6.6, title, 1.6, True)
-    d = dict(dnp=inv)
     A, B = ch
     IN = lambda c: ("B" if inv else "F") + "IN_" + c
     BUF = lambda c: ("BB" if inv else "BUF_") + c
-    u = s.sym("DS2:OPA1688", "U", "OPA1688IDR", 52, y + 6, mpn="OPA1688IDR", rp=(52.6, y + 12, "left"), vp=(52.6, y + 12.8, "left"), **d)
+    u = s.sym("DS2:OPA1688", "U", "OPA1688IDR", 52, y + 6, mpn="OPA1688IDR", rp=(52.6, y + 12, "left"), vp=(52.6, y + 12.8, "left"))
     pins(s, u, HPP=8, HPN=4)
     pwr(s, "+4V5", 52, y - 1); s.w((52, y + 13), (52, y + 14)); s.w((52, y + 14), (48, y + 14)); pwr(s, "-4V5", 48, y + 14)
     for p, c in ((1, A), (7, B)):
@@ -173,31 +174,31 @@ def relay_stage(s, y, ch, out, title, inv):
         s.pin(IN(c), u, neg); s.tag(IN(c), 40, u.p(neg)[1], 46)
         if inv:
             src = ("BUF_L", "BUF_R")[i]
-            s.tag(src, 8, yy, 14.5); across(s, "R", "2.00k", 16, yy, src, IN(c), note="0.1%", **d); s.w((17.5, yy), (33, yy))
+            s.tag(src, 8, yy, 14.5); across(s, "R", "2.00k", 16, yy, src, IN(c), note="1%"); s.w((17.5, yy), (33, yy))
         else:
             dac = ("DAC_L", "DAC_R")[i]
             s.tag(dac, 6.5, yy, 12.5); across(s, "R", "470R", 14, yy, dac, "FLT_" + c, note="1%"); s.w((15.5, yy), (24, yy))
             s.v("C", "2.2nF 50V", 18, yy, "FLT_" + c, "GND", gnd=True, note="C0G. Removes the DAC's high-frequency noise")
             across(s, "R", "1.5k", 25.5, yy, "FLT_" + c, IN(c), note="1%. With the 470R the gain is -1.02, and the DAC sees about 2k (1k is its minimum)"); s.w((27, yy), (33, yy))
         s.tag(IN(c), 28, yy)
-        across(s, "R", "2.00k", 34.5, yy, IN(c), BUF(c), note="0.1%" if inv else "1%", **d); s.tag(BUF(c), 40.5, yy, 36)
+        across(s, "R", "2.00k", 34.5, yy, IN(c), BUF(c), note="1%"); s.tag(BUF(c), 40.5, yy, 36)
         s.w((31.5, yy), (31.5, yy + 3), (33, yy + 3)); s.w((37.5, yy), (37.5, yy + 3), (36, yy + 3))
-        across(s, "C", "47pF 50V", 34.5, yy + 3, IN(c), BUF(c), note="C0G. Keeps the stage stable", **d)
+        across(s, "C", "47pF 50V", 34.5, yy + 3, IN(c), BUF(c), note="C0G. Keeps the stage stable")
     # out through 4.7 ohm to the relay
-    s.w((58, y + 4), (66.5, y + 4)); across(s, "R", "4.7R", 68, y + 4, BUF(A), out + "A", fp="Resistor_SMD:R_0603_1608Metric", note="1%. Keeps the buffer stable with long cables", **d)
-    s.w((58, y + 8), (62, y + 8), (62, y + 9), (66.5, y + 9)); across(s, "R", "4.7R", 68, y + 9, BUF(B), out + "B", fp="Resistor_SMD:R_0603_1608Metric", note="1%", **d)
+    s.w((58, y + 4), (66.5, y + 4)); across(s, "R", "4.7R", 68, y + 4, BUF(A), out + "A", fp="Resistor_SMD:R_0603_1608Metric", note="1%. Keeps the buffer stable with long cables")
+    s.w((58, y + 8), (62, y + 8), (62, y + 9), (66.5, y + 9)); across(s, "R", "4.7R", 68, y + 9, BUF(B), out + "B", fp="Resistor_SMD:R_0603_1608Metric", note="1%")
     s.tag(BUF(A), 59, y + 4); s.tag(BUF(B), 59, y + 8)
-    k = s.sym("DS2:Relay_DPDT", "K", "G6K-2F-Y-DC5", 88, y + 12, mpn="G6K-2F-Y-DC5", fp="Relay_SMD:Relay_DPDT_Omron_G6K-2F-Y", note="Open at rest. 5 V, 21 mA coil", rp=(95.5, y + 11.6, "left"), vp=(95.5, y + 12.4, "left"), **d)
+    k = s.sym("DS2:Relay_DPDT", "K", "G6K-2F-Y-DC5", 88, y + 12, mpn="G6K-2F-Y-DC5", fp="Relay_SMD:Relay_DPDT_Omron_G6K-2F-Y", note="Open at rest. 5 V, 21 mA coil", rp=(95.5, y + 11.6, "left"), vp=(95.5, y + 12.4, "left"))
     pins(s, k, P5V="A1", **{out + "COIL": "A2", out + "A": 24, out + "B": 14, f"{out}_{A}": 21, f"{out}_{B}": 11})
     s.nc(k, 12, 22)
     s.w((69.5, y + 4), (93, y + 4), (93, y + 9)); s.w((69.5, y + 9), (72, y + 9), (72, y + 6), (89, y + 6), (89, y + 9))
     s.w((88, y + 15), (88, y + 18)); s.tag(f"{out}_{B}", 99, y + 18, 88); s.w((92, y + 15), (92, y + 16)); s.tag(f"{out}_{A}", 99, y + 16, 92)
     pwr(s, "+5V", 84, y + 9)
     # coil driver
-    q_ = s.sym("Transistor_FET:AO3400A", "Q", "AO3400A", 83, y + 20, mpn="AO3400A", note="Specified at 2.5 V gate drive, so 3.3 V surely switches it. LCSC C20917", rp=(85, y + 20.6, "left"), vp=(85, y + 21.4, "left"), **d)
+    q_ = s.sym("Transistor_FET:AO3400A", "Q", "AO3400A", 83, y + 20, mpn="AO3400A", note="Specified at 2.5 V gate drive, so 3.3 V surely switches it. LCSC C20917", rp=(85, y + 20.6, "left"), vp=(85, y + 21.4, "left"))
     s.pin("HP_RELAY", q_, 1); s.pin("GND", q_, 2); s.pin(out + "COIL", q_, 3); s.gnd(84, y + 22)
     s.w((84, y + 15), (84, y + 18)); s.w((84, y + 16), (76, y + 16))
-    f = s.sym("Diode:BAT54W", "D", "BAT54W", 76, y + 14.5, rot=270, mpn="BAT54W", note="Takes the coil's kick when the relay opens", rp=(70, y + 13.6, "left"), vp=(70, y + 14.4, "left"), **d)
+    f = s.sym("Diode:BAT54W", "D", "BAT54W", 76, y + 14.5, rot=270, mpn="BAT54W", note="Takes the coil's kick when the relay opens", rp=(70, y + 13.6, "left"), vp=(70, y + 14.4, "left"))
     s.pin("+5V", f, 3); s.pin(out + "COIL", f, 1); s.text(63.5, y + 15.1, CLAMPS["BAT54W"]); s.clamped.add(f.ref)
     s.w(f.p(3), (76, y + 12)); pwr(s, "+5V", 76, y + 12)
     if inv:
@@ -206,4 +207,4 @@ def relay_stage(s, y, ch, out, title, inv):
         s.w((81, y + 20), (72, y + 20)); s.port("HP_RELAY", 72, y + 20, "l", "input")
     for i, (r, t) in enumerate((("+4V5", "+"), ("-4V5", "-"))):
         xx = 10 + 9 * i
-        pwr(s, r, xx, y + 17); s.v("C", "100nF 16V", xx, y + 17, r, "GND", gnd=True, note="X7R, at the buffer's supply pins", **d)
+        pwr(s, r, xx, y + 17); s.v("C", "100nF 16V", xx, y + 17, r, "GND", gnd=True, note="X7R, at the buffer's supply pins")

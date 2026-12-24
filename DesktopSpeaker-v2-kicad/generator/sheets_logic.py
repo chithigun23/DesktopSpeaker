@@ -45,7 +45,7 @@ def _(s):
     # start-up parts
     s.text(8, 13.4, "Clock, reset and core supply", 1.6, True)
     c = s.sym("Device:Crystal_GND24", "Y", "24MHz 8pF", 16, 20, fp="Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm", mpn="CX3225FB24000D0FZZH1", rp=(16, 17.4, None), vp=(16, 18.1, None),
-              note="8 pF load on purpose. A 60 ohm, 8 pF crystal needs about 0.5 mA/V to start; the MCU allows 1.5 mA/V at most. An 18 pF one needs too much")
+              note="8 pF load on purpose. At 40 ohm (Kyocera's limit) it needs about 0.32 mA/V to start; the MCU allows 1.5 mA/V at most. An 18 pF one needs too much")
     pins(s, c, HSE_IN=1, HSE_OUT=3, GND=(2, 4)); s.gnd(16, 22)
     s.tag("HSE_IN", 6, 20, 10); s.w((10, 20), (14.5, 20)); s.w((17.5, 20), (22, 20)); s.tag("HSE_OUT", 29, 20, 22)
     s.v("C", "10pF 50V", 10, 20, "HSE_IN", "GND", gnd=True, note="C0G"); s.v("C", "10pF 50V", 22, 20, "HSE_OUT", "GND", gnd=True, note="C0G")
@@ -127,7 +127,7 @@ def _(s):
     s.v("R", "100k", 38, 45, "+3V3", "BTN_POWER_N", note="33 uA only while pressed"); pwr(s, "+3V3", 38, 45); s.v("C", "100nF 16V", 45, 48, "BTN_POWER_N", "GND", gnd=True)
 
     s.text(68, 41.4, "Status light", 1.6, True)
-    d = s.sym("Device:LED_ABRG", "D", "150141M173100", 84, 50, mpn="150141M173100", fp="DS2:LED_RGB_Wuerth-PLCC4_3.2x2.8mm_150141M173100",
+    d = s.sym("Device:LED_ABRG", "D", "150141M173100", 84, 50, mpn="150141M173100", fp="LED_SMD:LED_RGB_Wuerth-PLCC4_3.2x2.8mm_150141M173100",
               rp=(84, 53.6, None), vp=(84, 54.4, None), note="Pin 1 is the common anode, 2 blue, 3 red, 4 green (Wuerth drawing rev 2.9)")
     pins(s, d, P5V=1, K_R=3, K_G=4, K_B=2)
     s.w((86, 50), (91, 50)); pwr(s, "+5V", 91, 50)

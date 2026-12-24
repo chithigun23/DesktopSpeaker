@@ -21,7 +21,7 @@ THROUGH = {"TPD4E05U06DQAR": {"9", "10"}}
 
 
 def kicad(*a):
-    for limit in (45, 90):   # kicad-cli sometimes hangs at start-up
+    for limit in (90, 400):   # kicad-cli sometimes hangs at start-up, or is slow when the PC is busy
         try:
             return subprocess.run([CLI, *map(str, a)], capture_output=True, text=True, timeout=limit)
         except subprocess.TimeoutExpired:

@@ -6,7 +6,7 @@ HOLES = [(4, 4), (96, 4), (16.5, 86), (96, 86)]   # M3
 HOLE_KEEP = 3.3
 FID = [(4, 86), (96.25, 80), (20, 5)]     # 1 mm marks for the assembly machine
 # areas closed to other copper: layers, what is kept out, corners
-KEEPOUT = [dict(l="B", tracks=True, vias=True, pour=False, poly=[(x - .8, y), (x + .8, y), (x + .8, y + 1.25), (x - .8, y + 1.25)]) for x in (39.63, 42.54) for y in (35.8, 44.45)]      # the feet of the debug cable
+KEEPOUT = [dict(l="B", tracks=True, vias=True, pour=False, poly=[(x - .8, y), (x + .8, y), (x + .8, y + 1.25), (x - .8, y + 1.25)]) for x in (39.37, 42.54) for y in (35.8, 44.45)]      # the feet of the debug cable
 
 FIXED = {}
 REGION = {}
@@ -31,8 +31,8 @@ def region(x0, y0, x1, y1, refs):
 # ---- panel and cable connectors
 fix("J901", 52, 8.98, 0); fix("J902", 67, 8.98, 0); fix("J903", 28, 8.98, 0)          # speakers, front
 fix("J301", 9, 22.2, 90); fix("J302", 9, 36.7, 90)                                       # battery, rocker, left
-fix("J101", 31, H - 6.2, 0); fix("J801", 85.6, H - 5.65, 90); fix("SW702", 51, H - 3, 180)   # rear: USB-C, aux, power button. The jacks' 6 mm noses are lower than the board, so their bodies end at its edge
-fix("J1001", W - 16.95, 42.7, 0); fix("J1002", W - 5.65, 63.4, 180); fix("J1003", W - 7.1, 30.9, 90)   # right: headphones
+fix("J101", 31, H - 6.2, 0); fix("J801", 85.6, H - 5.4, 90); fix("SW702", 51, H - 3, 180)   # rear: USB-C, aux, power button. The jacks' 6 mm noses are lower than the board, so their bodies end 0.35 mm outside it: a board cut 0.2 mm too big still lets them sit flat
+fix("J1001", W - 16.95, 43.2, 0); fix("J1002", W - 5.4, 63.9, 180); fix("J1003", W, 35.9, 0)   # right: headphones
 fix("U601", 6.5, 69, 90)       # antenna hangs over the left edge
 fix("SW701", 80, 12.2, 0)      # volume knob, goes up through the top
 
@@ -139,10 +139,10 @@ near(12, "C1010.1-U1002.3", "C1011.1-U1002.10", "C1011.2-U1002.9", "C1014.1-U100
 near(10, "C1021.1-U1003.8", "C1022.1-U1003.4"); near(6, "R1008.1-U1003.2", "R1011.1-U1003.6", "C1018.1-U1003.2", "C1020.1-U1003.6", "D1002.1-J1002.5", "D1002.2-J1002.2")
 near(14, "C1013.1-U1003.8", "C1016.1-U1003.4", "C805.1-U801.3"); near(10, "R1011.1-U1003.6", "R1008.1-U1003.2", "D801.1-J801.5", "D801.2-J801.2", "D1002.1-J1002.5", "D1002.2-J1002.2"); near(4, "D1001.1-K1001.A2")
 region(56, 20, 90, 41, "U1004 K1002 Q1002 D1003 D1004 C1025 C1026 C1027 C1028 R1020 R1021 R1022 R1023 R1024 R1025 R1026 R1027 R1028")
-near(8, "C1027.1-U1004.8", "C1028.1-U1004.4"); near(4, "D1003.1-J1003.2", "D1003.2-J1003.4", "D1004.1-K1002.A2")
+near(8, "C1027.1-U1004.8", "C1028.1-U1004.4"); near(4, "D1003.1-J1003.6", "D1003.2-J1003.2", "D1004.1-K1002.A2")
 # ---- frozen placement: spots found by the optimiser, then moved by hand to keep the high-current paths clear
 ROW = {"R102": 29.1, "R103": 30.14, "C103": 31.17, "C104": 32.19, "R104": 33.22, "C110": 34.7}   # under U101, in the order of its pins
-MOVED = {"C202": (1.0, .15, 0), "R1028": (6.8, -.1, 0), "C929": (.27, 0, 0), "C930": (.27, 0, 0), "C910": (.35, 0, 0), "C911": (.35, 0, 0), "R518": (.95, 0, 0), "C208": (.5, 0, 0), "C411": (0, 0, 180)}
+MOVED = {"C202": (1.0, .15, 0), "C929": (.27, 0, 0), "C930": (.27, 0, 0), "C910": (.35, 0, 0), "C911": (.35, 0, 0), "R518": (.95, 0, 0), "C208": (.5, 0, 0), "C411": (0, 0, 180)}
 RAILS = {"GND", "+3V3", "+3V3A", "+5V", "SYS", "/PD_OUT", "+4V5", "-4V5", "/BAT"}
 KEEP = []          # boxes with no parts
 GAP = {"J501": .3} # extra room round a part

@@ -21,11 +21,11 @@ The 5 V boost converters, load switches, USB data switch, fuel gauge and always-
 ## Protection on the power input
 The rule is an eFuse plus reverse-polarity protection. What is used, and why:
 - **USB side:** the PD chip has back-to-back switches (no reverse current) and overvoltage lockout, the charger limits its input current, and a TVS2200 and a Schottky hold VBUS. An eFuse would repeat all of that.
-- **Battery side:** current flows both ways through one lead, so an eFuse cannot be used. Instead: a 7 A fuse for short circuits, a P-channel transistor (SI7101DN) for a reversed pack, and the pack's own board for over-current.
+- **Battery side:** current flows both ways through one lead, so an eFuse cannot be used. Instead: a 10 A fuse for short circuits, a P-channel transistor (SI7101DN) for a reversed pack, and the pack's own board for over-current.
 - **Slow start:** closing the rocker charges about 500 uF. Without a limit that is tens of amps through the charger chip, which allows 10 A peak. A second SI7101DN ramps it at about 1.1 V/ms: 0.6 A for 15 ms, about 10 W at the start (the data sheet allows about 50 W for that time). Calculated, not simulated.
 - **Two-pole rocker:** the second pole switches the slow-start gate and the thermistor's return. With the rocker off the charger sees "too cold" and does not try to charge the empty capacitors when USB is plugged in. That needs no firmware. The pack's thermistor therefore needs **its own two wires**.
 - **Limit 1:** the reverse-polarity transistor blocks a reversed pack only while the charger side is discharged. With USB plugged in, or just after, only the fuse acts. Connect a new pack with USB unplugged and the rocker off. The plug is keyed, so it takes a wrongly wired pack.
-- **Limit 2:** the charger chip carries 6 A RMS from the battery. The 7 A fuse does not protect the range just above that, so firmware must cap amplifier power, and the pack board's trip point must suit.
+- **Limit 2:** the charger chip carries 6 A RMS from the battery. The 10 A fuse (Littelfuse 0451010.MRL) does not protect the range just above that, so firmware must cap amplifier power, and the pack board must trip at 8 to 12 A. A 7 A fuse was too small: a fuse should run at 75 % of its rating at most, less when warm, which leaves about 5 A. The 10 A one leaves about 7.2 A.
 - **Plug-in ring:** the charger's BAT pin stands 20 V. A pack plugged in with the rocker already on, into ceramic capacitors alone, rings to about 30 V (calculated). A 100 uF electrolytic holds it to 17 to 19 V for 0.3 to 1 uH of lead. Measure it on the first board.
 
 ## Standby current (calculated, typical)
@@ -53,13 +53,15 @@ The MCU is the I2S master for everything, from one 24 MHz crystal. Firmware trim
 
 All MCU pin functions were checked against table 10 of the STM32H503 data sheet. The full list is `MCU` in `generator/sheets_logic.py`.
 
-**Crystal:** 8 pF load type on purpose. An 18 pF one needs about 2.8 mA/V to start; the MCU allows 1.5 mA/V.
+**Crystal:** 8 pF load type on purpose. An 18 pF one needs about 2.8 mA/V to start; the MCU allows 1.5 mA/V. The part is Kyocera CX3225FB24000D0FZZH1: 40 ohm at most, so it needs about 0.32 mA/V. Its drawing matches the footprint (pads 1 and 3 crystal, 2 and 4 ground).
 
 ## Headphones (HD 660S2)
-PCM5102A, 470 ohm and 2.2 nF filter, OPA1688 inverting buffer (gain -1.02), 4.7 ohm, relay, then a 6.35 mm socket (NRJ6HF-1-AU) and the 3.5 mm socket in parallel. 2.1 V RMS into 300 ohm. The buffer inverts so that its inputs stay at 0 V: they only work up to 2 V below the positive supply, and a normal follower would pass that near full volume. Firmware inverts the data to match. With 32 ohm headphones the buffer runs out of current about 4 dB below full scale (about 50 mW), so firmware needs a low-impedance limit. The balanced 4.4 mm output is drawn but marked "not fitted": it doubles the voltage and needs a second buffer, relay and a panel socket.
+PCM5102A, 470 ohm and 2.2 nF filter, OPA1688 inverting buffer (gain -1.02), 4.7 ohm, relay, then a 6.35 mm socket (NRJ6HF-1-AU) and the 3.5 mm socket in parallel. 2.1 V RMS into 300 ohm. The buffer inverts so that its inputs stay at 0 V: they only work up to 2 V below the positive supply, and a normal follower would pass that near full volume. Firmware inverts the data to match. With 32 ohm headphones the buffer runs out of current about 4 dB below full scale (about 50 mW), so firmware needs a low-impedance limit. 
+
+**Balanced 4.4 mm output (fitted since the afternoon of 2026-12-24).** A second OPA1688 (U1004) inverts both channels, so the headphones see twice the voltage: about 4 V RMS into 300 ohm, or 55 mW, against 15 mW from the single-ended sockets. It has its own relay (K1002) and a socket on the board: G-Switch GT-3321667P-01, LCSC C2762984, about A$11. The whole addition is about A$17 to 20 of parts. It was going to be left off because no normal shop seemed to have a socket, but LCSC has this one. The socket's pins are only 0.8 mm long, shorter than the board is thick, so it is soldered with paste from the top and then topped up through the slots from below. Use one headphone socket at a time.
 
 ## Plugs
-Battery (8-way), rocker (6-way), small speakers (2-way) and woofer (3-way, middle pin open, so its cable cannot fit a small speaker's plug) are Molex Micro-Fit 3.0, not the default Micro-Lock Plus: that one's crimps are rated 3.0 A at most, and these paths carry up to 6 A over two or three contacts. Board parts 43045-0800, 43045-0600, 43650-0200 and 43650-0300; housings 43025-0800, 43025-0600, 43645-0200 and 43645-0300; crimps 43030-0007. Plus is pin 1 on every speaker plug. The balanced headphone plug stays Micro-Lock Plus, vertical (505575-0671), because the front panel covers the board edge there.
+Battery (8-way), rocker (6-way), small speakers (2-way) and woofer (3-way, middle pin open, so its cable cannot fit a small speaker's plug) are Molex Micro-Fit 3.0, not the default Micro-Lock Plus: that one's crimps are rated 3.0 A at most, and these paths carry up to 6 A over two or three contacts. Board parts 43045-0800, 43045-0600, 43650-0200 and 43650-0300; housings 43025-0800, 43025-0600, 43645-0200 and 43645-0300; crimps 43030-0007. Plus is pin 1 on every speaker plug.
 
 ## Debug connectors
 MCU: TC2030-IDC (legged), because it holds itself on and the cable on the parts list is legged. The radio has no connector of its own: the MCU holds it in download mode and passes USB data through.
@@ -88,9 +90,18 @@ Two separate reviewers checked the circuit against the data sheets, one for powe
 6. Hold `ESP_EN` low for 50 ms to reset the radio: it has 10k and 1 uF on that pin.
 7. Set the I2S pins to low or medium speed.
 
+## Parts swapped for stock (2026-12-24)
+Digi-Key could not be checked: its website asked for a robot check, and the saved keys only give example data.
+
+| Was | Now | Why |
+|---|---|---|
+| TI TVS2200DRVR | ElecSuper ESTVS2200DRVR (LCSC C42400188) | LCSC 0, Mouser 0 until January. Same pins and package, clamps at 28.0 V at 40 A |
+| Samsung CL31B106KBHNNNE, 10 uF 50 V | Taiyo Yuden UMK316BBJ106ML-T | LCSC 0, Mouser 0. X5R instead of X7R, same size and voltage |
+| Nexperia BAT54W,115 | onsemi BAT54WT1G (LCSC C153738) | Mouser 0, LCSC 1 |
+
 ## Not verified
 - Nothing is built or simulated. The converters, plug-in ring and headphone stability need bench tests.
-- The fuse's 300 A DC breaking rating is from a distributor listing. Check it against the short-circuit current of the pack that is ordered.
+- The fuse breaks up to 400 A at 32 V DC (Littelfuse 451/453 data sheet). Check that against the short-circuit current of the pack that is ordered.
 - MCU pull-ups are lost in Standby unless the IORETEN bits are set, so set them in firmware where needed (reference manual).
 
 PCB layout: `v2-pcb-layout-2026-12-24.md`.
