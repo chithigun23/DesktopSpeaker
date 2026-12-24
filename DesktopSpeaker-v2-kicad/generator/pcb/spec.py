@@ -2,8 +2,11 @@
 FIXED: placed by hand (x, y, rotation). REGION: the optimiser (place.cpp) finds the spot inside this box.
 NEAR: pad pairs that must sit close, with a weight. All other nets are only kept short."""
 W, H = 100.0, 90.0
-HOLES = [(4, 4), (96, 4), (4, 86), (96, 86)]   # M3
+HOLES = [(4, 4), (96, 4), (16.5, 86), (96, 86)]   # M3
 HOLE_KEEP = 3.3
+FID = [(4, 86), (96.25, 80), (20, 5)]     # 1 mm marks for the assembly machine
+# areas closed to other copper: layers, what is kept out, corners
+KEEPOUT = [dict(l="B", tracks=True, vias=True, pour=False, poly=[(x - .8, y), (x + .8, y), (x + .8, y + 1.25), (x - .8, y + 1.25)]) for x in (39.63, 42.54) for y in (35.8, 44.45)]      # the feet of the debug cable
 
 FIXED = {}
 REGION = {}
@@ -26,10 +29,10 @@ def region(x0, y0, x1, y1, refs):
 
 
 # ---- panel and cable connectors
-fix("J901", 52, 8.98, 0); fix("J902", 67, 8.98, 0); fix("J903", 29.5, 8.98, 0)          # speakers, front
+fix("J901", 52, 8.98, 0); fix("J902", 67, 8.98, 0); fix("J903", 28, 8.98, 0)          # speakers, front
 fix("J301", 9, 22.2, 90); fix("J302", 9, 36.7, 90)                                       # battery, rocker, left
-fix("J101", 31, H - 6.2, 0); fix("J801", 85.6, H - 9.2, 90); fix("SW702", 51, H - 3, 180)   # rear: USB-C, aux, power button
-fix("J1001", W - 16.95, 42.7, 0); fix("J1002", W - 9.2, 63.4, 180); fix("J1003", W - 7.5, 30.9, 90)   # right: headphones
+fix("J101", 31, H - 6.2, 0); fix("J801", 85.6, H - 5.65, 90); fix("SW702", 51, H - 3, 180)   # rear: USB-C, aux, power button. The jacks' 6 mm noses are lower than the board, so their bodies end at its edge
+fix("J1001", W - 16.95, 42.7, 0); fix("J1002", W - 5.65, 63.4, 180); fix("J1003", W - 7.1, 30.9, 90)   # right: headphones
 fix("U601", 6.5, 69, 90)       # antenna hangs over the left edge
 fix("SW701", 80, 12.2, 0)      # volume knob, goes up through the top
 
@@ -61,6 +64,8 @@ fix("L905", 31 - 3.6, 24.4 - 8, 90); fix("L906", 31 + 3.6, 24.4 - 8, 90)
 fix("C917", 61 - 2.6, 24.4 - 12.85, 0); fix("C919", 61 + 2.6, 24.4 - 12.85, 180)
 fix("C916", 61 - 11.1, 24.4 - 10.3, 180); fix("C918", 61 + 11.1, 24.4 - 10.3, 0)
 fix("C935", 31 - 4.3, 24.4 - 12.85, 180); fix("C936", 31 + 4.3, 24.4 - 12.85, 0)
+
+fix("C925", 42.3, 20.4, 90)      # away from J501: its cable is released with two fingers
 
 # ---- battery path, left edge
 fix("F301", 15.25, 26.4, 270); fix("Q301", 16.1, 39.3, 0); fix("Q302", 21.1, 39.3, 180)
@@ -118,20 +123,21 @@ near(6, "R502.1-U501.8", "R503.1-U501.9", "R504.1-U501.11", "R505.1-U501.34", "R
 
 near(5, *(f"R{r}.1-U501.{p}" for r, p in ()))
 # ---- radio, controls
-region(0.6, 79, 22, H - 0.6, "C601 C602"); region(20, 52, 40, 86, "C603 R601"); near(8, "C602.1-U601.2"); near(5, "C601.1-U601.2"); near(3, "C603.1-U601.3")
+region(0.6, 79, 22, H - 0.6, "C601 C602 C603 R602"); region(20, 52, 40, 86, "R601"); near(8, "C602.1-U601.2"); near(5, "C601.1-U601.2"); near(8, "C603.1-U601.3", "R602.2-U601.3")
 region(76.5, 0.7, 92.5, 7, "D701"); region(76.5, 0.7, 92.5, 7, "R706 R707 R708")
 region(72, 7, 99.5, 24, "R701 R702 R703 C701 C702 C703"); region(42, 74, 62, H - 0.6, "R704 R705 C704")
 
 # ---- aux input
-region(56, 66, 80, H - 0.6, "U801 C801 C802 C803 C804 C805 C806 C807 C808 C809 C810 C811 R801 R802 R803 R804 R805 R806 D801")
+region(56, 66, 80, H - 0.6, "U801 C801 C802 C803 C804 C805 C806 C807 C808 C809 C810 C811 R801 R802 R803 R804 R805 R806 R807 D801"); near(6, "R805.2-C806.1")
 near(10, "C805.1-U801.3", "C807.1-U801.4", "C809.1-U801.1"); near(5, "C806.1-U801.3", "C808.1-U801.4", "C810.1-U801.1", "C802.2-U801.13", "C804.2-U801.14"); near(6, "D801.1-J801.5", "D801.2-J801.2")
 
 # ---- headphones
 region(59.5, 36, 88, 76, "U1001 U1002 U1003 C1001 C1002 C1003 C1004 C1005 C1006 C1007 C1008 C1009 C1010 C1011 C1012 C1013 C1014 C1015 C1016 C1017 C1018 C1019 C1020 C1021 C1022 R1001 R1002 R1003 R1004 R1005 R1006 R1007 R1008 R1009 R1010 R1011")
 region(60, 36, 90, 76, "K1001 Q1001 D1001 R1012 R1013"); region(66, 38, 99.4, 76, "D1002 R1014 R1015 R1016 R1017 R1018 R1019 C1023 C1024")
 near(12, "C1001.1-U1001.1", "C1002.1-U1001.8", "C1003.1-U1001.20", "C1006.1-U1001.2", "C1006.2-U1001.4", "C1009.1-U1001.5", "C1007.1-U1001.18"); near(5, "C1004.1-U1001.8", "C1005.1-U1001.1", "C1008.1-U1001.18")
-near(12, "C1010.1-U1002.3", "C1011.1-U1002.10", "C1011.2-U1002.9", "C1014.1-U1002.5", "C1012.1-U1002.11", "C1015.1-U1002.6"); near(5, "C1013.1-U1002.11", "C1016.1-U1002.6", "R1002.2-U1002.2", "R1003.1-U1002.2", "R1004.2-U1002.7", "R1005.1-U1002.7")
-near(10, "C1021.1-U1003.8", "C1022.1-U1003.4"); near(6, "R1008.1-U1003.2", "R1011.1-U1003.6", "C1018.1-U1003.2", "C1020.1-U1003.6", "D1002.1-J1002.5", "D1002.2-J1002.2"); near(4, "D1001.1-K1001.A2")
+near(12, "C1010.1-U1002.3", "C1011.1-U1002.10", "C1011.2-U1002.9", "C1014.1-U1002.5", "C1012.1-U1002.11", "C1015.1-U1002.6"); near(5, "R1002.2-U1002.2", "R1003.1-U1002.2", "R1004.2-U1002.7", "R1005.1-U1002.7")
+near(10, "C1021.1-U1003.8", "C1022.1-U1003.4"); near(6, "R1008.1-U1003.2", "R1011.1-U1003.6", "C1018.1-U1003.2", "C1020.1-U1003.6", "D1002.1-J1002.5", "D1002.2-J1002.2")
+near(14, "C1013.1-U1003.8", "C1016.1-U1003.4", "C805.1-U801.3"); near(10, "R1011.1-U1003.6", "R1008.1-U1003.2", "D801.1-J801.5", "D801.2-J801.2", "D1002.1-J1002.5", "D1002.2-J1002.2"); near(4, "D1001.1-K1001.A2")
 region(56, 20, 90, 41, "U1004 K1002 Q1002 D1003 D1004 C1025 C1026 C1027 C1028 R1020 R1021 R1022 R1023 R1024 R1025 R1026 R1027 R1028")
 near(8, "C1027.1-U1004.8", "C1028.1-U1004.4"); near(4, "D1003.1-J1003.2", "D1003.2-J1003.4", "D1004.1-K1002.A2")
 # ---- frozen placement: spots found by the optimiser, then moved by hand to keep the high-current paths clear
@@ -140,4 +146,4 @@ MOVED = {"C202": (1.0, .15, 0), "R1028": (6.8, -.1, 0), "C929": (.27, 0, 0), "C9
 RAILS = {"GND", "+3V3", "+3V3A", "+5V", "SYS", "/PD_OUT", "+4V5", "-4V5", "/BAT"}
 KEEP = []          # boxes with no parts
 GAP = {"J501": .3} # extra room round a part
-NETW = {"/USB_DP": 3, "/USB_DM": 3, "Net-(D103-K)": 3, "/MCU/HSE_IN": 3, "/MCU/HSE_OUT": 3, "Net-(Q301-D)": 4, "Net-(D301-A1)": 3}
+NETW = {"/Headphones/FIN_L": 4, "/Headphones/FIN_R": 4, "/USB_DP": 3, "/USB_DM": 3, "Net-(D103-K)": 3, "/MCU/HSE_IN": 3, "/MCU/HSE_OUT": 3, "Net-(Q301-D)": 4, "Net-(D301-A1)": 3}

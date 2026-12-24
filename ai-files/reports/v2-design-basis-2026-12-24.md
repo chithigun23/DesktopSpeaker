@@ -59,7 +59,7 @@ All MCU pin functions were checked against table 10 of the STM32H503 data sheet.
 PCM5102A, 470 ohm and 2.2 nF filter, OPA1688 inverting buffer (gain -1.02), 4.7 ohm, relay, then a 6.35 mm socket (NRJ6HF-1-AU) and the 3.5 mm socket in parallel. 2.1 V RMS into 300 ohm. The buffer inverts so that its inputs stay at 0 V: they only work up to 2 V below the positive supply, and a normal follower would pass that near full volume. Firmware inverts the data to match. With 32 ohm headphones the buffer runs out of current about 4 dB below full scale (about 50 mW), so firmware needs a low-impedance limit. The balanced 4.4 mm output is drawn but marked "not fitted": it doubles the voltage and needs a second buffer, relay and a panel socket.
 
 ## Plugs
-Battery (8-way), rocker (6-way) and speakers (2-way) are Molex Micro-Fit 3.0, not the default Micro-Lock Plus: that one's crimps are rated 3.0 A at most, and these paths carry up to 6 A over two or three contacts. Board parts 43045-0800, 43045-0600 and 43650-0200; housings 43025-0800, 43025-0600 and 43645-0200; crimps 43030-0007. The balanced headphone plug stays Micro-Lock Plus.
+Battery (8-way), rocker (6-way), small speakers (2-way) and woofer (3-way, middle pin open, so its cable cannot fit a small speaker's plug) are Molex Micro-Fit 3.0, not the default Micro-Lock Plus: that one's crimps are rated 3.0 A at most, and these paths carry up to 6 A over two or three contacts. Board parts 43045-0800, 43045-0600, 43650-0200 and 43650-0300; housings 43025-0800, 43025-0600, 43645-0200 and 43645-0300; crimps 43030-0007. Plus is pin 1 on every speaker plug. The balanced headphone plug stays Micro-Lock Plus, vertical (505575-0671), because the front panel covers the board edge there.
 
 ## Debug connectors
 MCU: TC2030-IDC (legged), because it holds itself on and the cable on the parts list is legged. The radio has no connector of its own: the MCU holds it in download mode and passes USB data through.
@@ -85,6 +85,8 @@ Two separate reviewers checked the circuit against the data sheets, one for powe
 3. Keep the battery current under 6 A RMS.
 4. Invert the headphone data, and limit the level for 32 ohm headphones.
 5. Turn off the charger's automatic battery discharge (EN_AUTO_IBATDIS).
+6. Hold `ESP_EN` low for 50 ms to reset the radio: it has 10k and 1 uF on that pin.
+7. Set the I2S pins to low or medium speed.
 
 ## Not verified
 - Nothing is built or simulated. The converters, plug-in ring and headphone stability need bench tests.

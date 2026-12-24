@@ -12,6 +12,14 @@ mm = P.FromMM; OX, OY = 50.0, 50.0     # board corner on the page
 g = lambda x, k: next((i[1].strip('"') for i in x if isinstance(i, list) and i[0] == k), "")
 
 
+# JLC04161H-7628: 0.21 mm from the top to the ground layer
+_c = lambda n, t: f'\t\t\t(layer "{n}" (type "copper") (thickness {t}))\n'
+_d = lambda n, k, t, m, e: f'\t\t\t(layer "dielectric {n}" (type "{k}") (thickness {t}) (material "{m}") (epsilon_r {e}) (loss_tangent 0.02))\n'
+_m = lambda s: f'\t\t\t(layer "{s}.SilkS" (type "{"Top" if s == "F" else "Bottom"} Silk Screen"))\n', lambda s: f'\t\t\t(layer "{s}.Mask" (type "{"Top" if s == "F" else "Bottom"} Solder Mask") (thickness 0.01))\n'
+STACK = ("\t\t(stackup\n" + _m[0]("F") + '\t\t\t(layer "F.Paste" (type "Top Solder Paste"))\n' + _m[1]("F") + _c("F.Cu", .035) + _d(1, "prepreg", .2104, "7628", 4.4) + _c("In1.Cu", .0152) + _d(2, "core", 1.065, "FR4", 4.6)
+         + _c("In2.Cu", .0152) + _d(3, "prepreg", .2104, "7628", 4.4) + _c("B.Cu", .035) + _m[1]("B") + '\t\t\t(layer "B.Paste" (type "Bottom Solder Paste"))\n' + _m[0]("B") + '\t\t\t(copper_finish "ENIG")\n\t\t\t(dielectric_constraints no)\n\t\t)\n')
+
+
 def netlist():
     with tempfile.TemporaryDirectory() as t:
         f = Path(t) / "n.net"
@@ -129,6 +137,8 @@ def make(name="DesktopSpeaker-v2"):
     for i, (x, y) in enumerate(spec.HOLES):
         f = load("MountingHole:MountingHole_3.2mm_M3"); f.SetReference(f"H{i + 1}"); f.SetPosition(v(x, y)); f.SetBoardOnly(True); f.SetExcludedFromBOM(True); f.SetExcludedFromPosFiles(True)
         f.Reference().SetVisible(False); b.Add(f)
+    for i, (x, y) in enumerate(spec.FID):
+        f = load("Fiducial:Fiducial_1mm_Mask2mm"); f.SetReference(f"FID{i + 1}"); f.SetPosition(v(x, y)); f.SetBoardOnly(True); f.SetExcludedFromBOM(True); f.SetExcludedFromPosFiles(True); f.Reference().SetVisible(False); b.Add(f)
     LAY = dict(F=P.F_Cu, I1=P.In1_Cu, I2=P.In2_Cu, B=P.B_Cu)
     for z in cu.get("zones", []):
         o = P.ZONE(b); o.SetLayer(LAY[z["l"]]); o.SetNet(ni[z["net"]]); o.SetZoneName(z.get("name", ""))
@@ -136,9 +146,9 @@ def make(name="DesktopSpeaker-v2"):
         o.SetAssignedPriority(z["prio"]); o.SetLocalClearance(mm(z.get("clr", .2))); o.SetMinThickness(mm(z.get("min", .25)))
         o.SetPadConnection(P.ZONE_CONNECTION_FULL if z.get("solid") else P.ZONE_CONNECTION_THERMAL); o.SetThermalReliefGap(mm(.25)); o.SetThermalReliefSpokeWidth(mm(.4))
         o.SetIslandRemovalMode(P.ISLAND_REMOVAL_MODE_ALWAYS); b.Add(o)
-    for z in cu.get("keeps", []):
+    for z in cu.get("keeps", []) + [dict(name="foot of the debug cable", **k) for k in spec.KEEPOUT]:
         for l in z["l"]:
-            o = P.ZONE(b); o.SetLayer(LAY[l]); o.SetIsRuleArea(True); o.SetZoneName(z["name"]); o.SetDoNotAllowTracks(z.get("tracks", False)); o.SetDoNotAllowVias(z.get("vias", False)); o.SetDoNotAllowZoneFills(True); o.SetDoNotAllowPads(False); o.SetDoNotAllowFootprints(False)
+            o = P.ZONE(b); o.SetLayer(LAY[l]); o.SetIsRuleArea(True); o.SetZoneName(z["name"]); o.SetDoNotAllowTracks(z.get("tracks", False)); o.SetDoNotAllowVias(z.get("vias", False)); o.SetDoNotAllowZoneFills(z.get("pour", True)); o.SetDoNotAllowPads(False); o.SetDoNotAllowFootprints(False)
             c = P.SHAPE_LINE_CHAIN(); [c.Append(v(*q)) for q in z["poly"]]; c.SetClosed(True); o.Outline().AddOutline(c); b.Add(o)
     rt = json.load(open(HERE / "routes.json")) if (HERE / "routes.json").exists() else dict(tracks=[], vias=[])
     for t in rt["tracks"]:
@@ -149,6 +159,7 @@ def make(name="DesktopSpeaker-v2"):
         import finish
         finish.run(P, b, v, mm, place, comps)
     P.SaveBoard(str(path), b)
+    t = path.read_text(encoding="utf-8"); assert t.count("\t(setup\n") == 1; path.write_text(t.replace("\t(setup\n", "\t(setup\n" + STACK, 1), encoding="utf-8", newline="\n")
     pro = path.with_suffix(".kicad_pro"); j = json.load(open(pro, encoding="utf-8")); s = j["board"]["design_settings"].setdefault("rule_severities", {})
     s["silk_edge_clearance"] = "ignore"        # the edge plugs' outlines reach past the board edge; the factory cuts them off
     json.dump(j, open(pro, "w", encoding="utf-8", newline="\n"), indent=2)

@@ -45,22 +45,21 @@ def amp(s, x, y, tag, i2s, mono):
         s.w((x + 13, y0), (x + 20, y0), (x + 20, yl), (x + 23.5, yl)); s.coil("10uH", x + 25, yl, net, out, **COIL)
         s.w((x + 26.5, yl), (x + 38, yl)); s.v("C", "680nF 50V", x + 31, yl, out, "GND", gnd=True, fp=C0805, note="X7R")
 
-    def plug(name, a, b, ya, yb, yc, flip=False):
-        """a: speaker plus (upper row), b: minus. flip: plus on pin 2, so the copper does not cross on the board"""
-        j = s.sym("Connector_Generic:Conn_01x02", "J", name, x + 43, yc, mpn="43650-0200", fp="Connector_Molex:Molex_Micro-Fit_3.0_43650-0200_1x02_P3.00mm_Horizontal", note="Micro-Fit 3.0, not Micro-Lock: a 4 ohm speaker can take more than the 3 A its contacts allow. Housing 43645-0200, crimps 43030-0007", rp=(x + 44.5, yc - 0.3, "left"), vp=(x + 44.5, yc + 0.5, "left"))
-        pins(s, j, **({b: 1, a: 2} if flip else {a: 1, b: 2}))
-        if flip:
-            s.tag(a, x + 42, ya, x + 38); s.tag(b, x + 42, yb, x + 38); s.tag(b, x + 34, yc, x + 41); s.tag(a, x + 34, yc + 1, x + 41)
-            return
-        s.w((x + 38, ya), (x + 38, yc), (x + 41, yc)); s.w((x + 38, yb), (x + 38, yc + 1), (x + 41, yc + 1))
+    def plug(name, a, b, ya, yb, yc, n=2):
+        """a: speaker plus, always pin 1. b: minus, the last pin. n: 3 for the woofer, so its cable does not fit a small speaker's plug"""
+        j = s.sym(f"Connector_Generic:Conn_01x0{n}", "J", name, x + 43, yc, mpn=f"43650-0{n}00", fp=f"Connector_Molex:Molex_Micro-Fit_3.0_43650-0{n}00_1x0{n}_P3.00mm_Horizontal", note=f"Micro-Fit 3.0, not Micro-Lock: a 4 ohm speaker can take more than the 3 A its contacts allow. Housing 43645-0{n}00, crimps 43030-0007" + (". 3-way so it cannot be swapped with a small speaker" if n == 3 else ""), rp=(x + 44.5, yc - 0.3, "left"), vp=(x + 44.5, yc + 0.5, "left"))
+        pins(s, j, **{a: 1, b: n}); y1, y2 = j.p(1)[1], j.p(n)[1]
+        if n == 3:
+            s.nc(j, 2)
+        s.w((x + 38, ya), (x + 38, y1), (x + 41, y1)); s.w((x + 38, yb), (x + 38, y2), (x + 41, y2))
 
     if mono:
         s.w((x + 20, y - 8), (x + 20, y - 6)); s.w((x + 13, y - 8), (x + 20, y - 8)); s.w((x + 20, y + 2), (x + 20, y + 4)); s.w((x + 13, y + 2), (x + 20, y + 2))
         leg(N("OP"), "SPK_W_P", y - 6, y - 6); leg(N("ON"), "SPK_W_N", y + 4, y + 4)
-        plug("WOOFER", "SPK_W_P", "SPK_W_N", y - 6, y + 4, y - 2)
+        plug("WOOFER", "SPK_W_P", "SPK_W_N", y - 6, y + 4, y - 2, 3)
     else:
         leg(ap, "SPK_L_P", y - 8, y - 13); leg(am, "SPK_L_N", y - 6, y - 6); plug("LEFT", "SPK_L_P", "SPK_L_N", y - 13, y - 6, y - 11)
-        leg(bp, "SPK_R_P", y + 2, y + 2); leg(bm, "SPK_R_N", y + 4, y + 9); plug("RIGHT", "SPK_R_P", "SPK_R_N", y + 2, y + 9, y + 6, True)
+        leg(bp, "SPK_R_P", y + 2, y + 2); leg(bm, "SPK_R_N", y + 4, y + 9); plug("RIGHT", "SPK_R_P", "SPK_R_N", y + 2, y + 9, y + 6)
 
 
 @sheet("Amplifiers", "Speaker amplifiers: left and right, and woofer")
@@ -69,7 +68,7 @@ def _(s):
                  "The crossover and EQ run in the MCU, and each chip checks its own clocks, temperature and current.")
     s.text(60, 10.6, "Left and right: stereo, one bridge per speaker", 1.6, True)
     amp(s, 62, 36, "F", "I2S2", False)
-    s.text(110, 60.6, "Speaker plugs: plus is pin 1 on LEFT and WOOFER, and pin 2 on RIGHT.\nThe board is marked + and - at each plug. This way the speaker copper does not cross.")
+    s.text(110, 60.6, "Speaker plugs: plus is pin 1 on all three, so LEFT and RIGHT cables are the same.\nThe woofer plug has 3 ways, so its cable cannot go into a small speaker's plug.")
     s.text(8, 98, "WARNING for the firmware: the woofer chip starts in stereo mode, which would short its two halves together.\nSet PBTL (register 0x02, bit 2) and read it back before it leaves deep sleep, and again after every\nPDN or supply reset.")
     s.text(60, 60.6, "Woofer: both halves in parallel (PBTL)", 1.6, True)
     amp(s, 62, 87, "W", "I2S1", True)
@@ -143,7 +142,7 @@ def _(s):
     for n, x in (("HPN_LN", 94), ("HPN_RN", 103)):
         s.tag(n, x - 5, 101, x); s.v("R", "10k", x, 101, n, "GND", gnd=True, dnp=True)
     relay_stage(s, 80, ("LN", "RN"), "HPN", "Balanced option: inverted copies (not fitted)", True)
-    b = s.sym("DS2:505578-0671", "J", "BALANCED 4.4 mm", 150, 78, mpn="505578-0671", dnp=True, note="To a panel 4.4 mm socket: L+, L-, R+, R-, ground, plug detect. Housing 505570-0601", rp=(141, 73.6, "left"), vp=(141, 74.4, "left"))
+    b = s.sym("DS2:505578-0671", "J", "BALANCED 4.4 mm", 150, 78, mpn="505575-0671", fp="DS2:Molex_Micro-Lock_Plus_505575-0671_1x06-1MP_P2.00mm_Vertical", dnp=True, note="Vertical, because the front panel covers the board edge here. To a panel 4.4 mm socket: L+, L-, R+, R-, ground, plug detect. Housing 505570-0601", rp=(141, 73.6, "left"), vp=(141, 74.4, "left"))
     pins(s, b, HP_L=1, HPN_LN=2, HP_R=3, HPN_RN=4, GND=(5, "MP"), BAL_DET=6)
     for n, p in (("HP_L", 1), ("HPN_LN", 2), ("HP_R", 3), ("HPN_RN", 4), ("BAL_DET", 6)):
         x, y = b.p(p); s.tag(n, x - 5, y, x)

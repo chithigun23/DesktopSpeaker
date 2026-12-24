@@ -7,7 +7,3 @@
 (rule "USB-C locating holes"
 	(condition "A.memberOfFootprint('J101') && B.memberOfFootprint('J101')")
 	(constraint hole_clearance (min 0.14mm)))
-# Pads 20 and 23 of the USB power chip are 0.125 mm apart in TI's own land pattern.
-(rule "TI land pattern of TPS25730D"
-	(condition "A.memberOfFootprint('U101') && B.memberOfFootprint('U101')")
-	(constraint clearance (min 0.12mm)))

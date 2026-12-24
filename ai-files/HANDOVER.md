@@ -7,9 +7,9 @@ Updated 2026-12-24. The current KiCad schematics are the source of truth. Update
 - **Owner decision 2026-12-24: v2 with a 4S1P pack.** The v1 work below (RT-16 board, 1S4P pack, CAD v16) is superseded, but kept.
 - **Schematic:** `DesktopSpeaker-v2-kicad/`, 10 sheets, drawn by `generator/build.py` and checked by `generator/check.py`. Its README says how to change it. Preview: `ai-files/DesktopSpeaker-v2-preview.pdf`.
 - **Reasons, power budget, clocks, protection, parts to watch and what is not verified:** `ai-files/reports/v2-design-basis-2026-12-24.md`.
-- **Checks (2026-12-24):** 0 ERC messages, all 185 nets match the intended connections, reviewed independently against the data sheets. Not simulated or built.
-- **PCB (2026-12-24):** laid out and routed, `DesktopSpeaker-v2-kicad/DesktopSpeaker-v2.kicad_pcb`, 100 x 90 mm, 4 layers, 0 design rule violations, 0 unconnected. Review list, compromises and what is open: `ai-files/reports/v2-pcb-layout-2026-12-24.md`. Drawn by `generator/pcb/`.
-- **Next:** v2 enclosure around this board, independent layout review, pack quote for 4S (balancing board, new shape), order files, firmware.
+- **Checks (2026-12-24):** 0 ERC messages, all 190 nets match the intended connections, reviewed independently against the data sheets. Not simulated or built.
+- **PCB (2026-12-24):** laid out and routed, `DesktopSpeaker-v2-kicad/DesktopSpeaker-v2.kicad_pcb`, 100 x 90 mm, 4 layers, 0 design rule violations, 0 unconnected. Reviewed by three independent reviewers against the data sheets and corrected; the corrections have not had a second review. Review list, findings, compromises and what is open: `ai-files/reports/v2-pcb-layout-2026-12-24.md`. Drawn by `generator/pcb/`.
+- **Next:** v2 enclosure around this board, check the crystal and Micro-Fit footprints, pack quote for 4S (balancing board, new shape), order files, firmware.
 
 ## v1 state (2026-11-03)
 

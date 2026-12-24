@@ -138,5 +138,19 @@
       0
     ],
     "source": "Built: outline from the KiCad footprint, profile from the LXW H3000S14 drawing (Micro-Fit compatible, filed as Molex_43650-0300_C503478.pdf). Molex drawing not reachable"
+  },
+  "Molex_Micro-Fit_3.0_43650-0300_1x03_P3.00mm_Horizontal": {
+    "file": "Molex_Micro-Fit_43650-0300.step",
+    "offset": [
+      0,
+      0,
+      0
+    ],
+    "rotate": [
+      0,
+      0,
+      0
+    ],
+    "source": "Built: outline from the KiCad footprint, profile from the LXW H3000S14 drawing (Micro-Fit compatible, filed as Molex_43650-0300_C503478.pdf). Molex drawing not reachable"
   }
 }

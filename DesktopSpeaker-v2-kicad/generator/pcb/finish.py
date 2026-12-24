@@ -95,6 +95,8 @@ def run(P, b, v, mm, place, comps):
     # chips, plugs and the like first, then the small parts with the fewest free spots
     order = sorted(parts, key=lambda f: (f.GetReference()[0] in "RC", place_one(f, True), f.GetReference()))
     for f in order:
-        if not place_one(f):
+        if f.GetReference() in marks.REF:
+            x, y, a = marks.REF[f.GetReference()]; t = f.Reference(); t.SetLayer(layer); t.SetVisible(True); t.SetTextSize(P.VECTOR2I(mm(1), mm(1))); t.SetTextThickness(mm(.15)); t.SetTextAngleDegrees(a); t.SetPosition(v(x, y))
+        elif not place_one(f):
             hidden.append(f.GetReference())
     print("references that do not fit on the silkscreen:", len(hidden), " ".join(hidden))

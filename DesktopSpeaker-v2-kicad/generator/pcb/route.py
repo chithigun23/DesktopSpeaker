@@ -16,16 +16,23 @@ real = lambda n: bool(n) and "unconnected-" not in n
 nets = sorted({p["net"] for p in P if real(p["net"])}); nid = {n: i for i, n in enumerate(nets)}
 lay = lambda l: (1 if "F" in l else 0) | (2 if "B" in l else 0)
 L = [f"B {spec.W} {spec.H}"]
+
+
+def wide(p):
+    """extra room round a pad, on top of the normal spacing: debug contacts 0.5 mm (Tag-Connect), crystal and converter inputs"""
+    return .37 if p["ref"] == "J501" else .3 if re.search(r"HSE_", p["net"]) and p["ref"] != "U501" else .35 if re.search(r"U801-VIN|ADC_[LR]$", p["net"]) and p["ref"] != "U801" else .15 if p["ref"] == "U801" and p["n"] in ("13", "14") else 0
+
+
 for p in P:
     if p["npth"]:
         L.append(f"I -2 3 {.18 if p['ref'] == 'SW701' else .075} {poly(circ(p['x'], p['y'], max(p['d']) / 2))}")
     for o in p["poly"]:
         if not p["npth"]:
-            L.append(f"I {nid.get(p['net'], -2)} {lay(p['l'])} 0 {poly(o)}")
+            L.append(f"I {nid.get(p['net'], -2)} {lay(p['l'])} {wide(p)} {poly(o)}")
             if not p["d"][0]:
                 L.append(f"S {poly(o)}")
     if p["d"][0]:
-        L.append(f"O {p['x']} {p['y']} {max(p['d']) / 2}")
+        L.append(f"O {p['x']} {p['y']} {max(p['d']) / 2 + (.2 if p['ref'] == 'J501' else 0)}")
 for x, y in spec.HOLES:
     L.append(f"I -2 3 0 {poly(circ(x, y, 3.2))}")
 for k in keeps():
@@ -74,7 +81,7 @@ for n, v in by.items():
 
 CLOCK = r"/(MCU/)?I2S|/USB_D|HSE_"; ANA = r"/Headphones/(BUF|FIN|BIN|BB|DAC|HP_|HPN|FBN)|C10(17|19)-Pad1|/Aux_in/(VREF|JACK)|C80[13]-Pad1|U801-VIN|U401-FB|U402-FB|K100[12]-Pad|ILIM|U201-PROG|/NTC|BATP"
 W3 = r"^\+3V3$|^\+5V$"; W2 = r"^\+3V3A$|^[+-]4V5$|D103-K|/HP_[LR]$"
-W1 = r"/BAT$|REGN|SW[12]?\)|OUT_|BST|BTST|GVDD|AVDD|VR_DIG|VCAP|PD_3V3|LDO|V33IN|U1002-C|CAP[PM]|VNEG|D100[14]-A|K100[12]-Pad|HPN|SHIELD|FUSED|SWITCHED|SDRV|DRAIN|Q301-D|PD_OUT"
+W1 = r"ADC_5V|/BAT$|REGN|SW[12]?\)|OUT_|BST|BTST|GVDD|AVDD|VR_DIG|VCAP|PD_3V3|LDO|V33IN|U1002-C|CAP[PM]|VNEG|D100[14]-A|K100[12]-Pad|HPN|SHIELD|FUSED|SWITCHED|SDRV|DRAIN|Q301-D|PD_OUT"
 jobs = []; J = []
 for n, v in by.items():
     if n == "GND":
@@ -83,7 +90,7 @@ for n, v in by.items():
             if root(i) in good:
                 L.append(f"G {poly(X[i]['o'])}")
             else:
-                for k in range(2 if X[i]["g"].area > 1.2 else 1):
+                for k in range(2 if X[i]["g"].area > 1.2 or X[i]["ref"].split(".")[0] in ("C204", "C210", "C201", "C220", "C411", "C403", "C1010", "C1012") else 1):
                     J.append(n); jobs.append(f"J GND:{X[i]['ref']}#{k} {nid[n]} 3 3 1 0 1 1 1 1 {X[i]['l']} {poly(X[i]['o'])}")
         continue
     g = {}

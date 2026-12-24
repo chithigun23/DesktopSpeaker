@@ -164,6 +164,193 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Connector_Generic:Conn_01x03"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Conn_01x03"
+				(at 0 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "connector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Connector*:*_1x??_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Conn_01x03_1_1"
+				(rectangle
+					(start -1.27 3.81)
+					(end 1.27 -3.81)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(rectangle
+					(start -1.27 2.667)
+					(end 0 2.413)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 0.127)
+					(end 0 -0.127)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -2.413)
+					(end 0 -2.667)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -5.08 2.54 0)
+					(length 3.81)
+					(name "Pin_1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "Pin_2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -2.54 0)
+					(length 3.81)
+					(name "Pin_3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "DS2:TAS5825MRHBR"
 			(pin_names
 				(offset 1.016)
@@ -1751,7 +1938,7 @@
 	(text "Speaker amplifiers: left and right, and woofer" (exclude_from_sim no) (at 12.7 15.24 0) (effects (font (size 2 2) (thickness 0.3) (bold yes)) (justify left top)) (uuid "fa89bd79-957e-5853-bc9f-13848d9de17c"))
 	(text "Both chips run straight from SYS, 12 to about 17 V. TAS5825M works up to 26.4 V.\nThe crossover and EQ run in the MCU, and each chip checks its own clocks, temperature and current." (exclude_from_sim no) (at 12.7 20.32 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "a5f2799b-a109-5a6b-8856-4e1f299dc2a8"))
 	(text "Left and right: stereo, one bridge per speaker" (exclude_from_sim no) (at 152.4 32.004 0) (effects (font (size 1.6 1.6) (thickness 0.3) (bold yes)) (justify left top)) (uuid "233222f7-8107-5e77-9dc2-539d778ad1bf"))
-	(text "Speaker plugs: plus is pin 1 on LEFT and WOOFER, and pin 2 on RIGHT.\nThe board is marked + and - at each plug. This way the speaker copper does not cross." (exclude_from_sim no) (at 279.4 159.004 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "bb67c070-425f-54ae-87e8-f84054a1dcdc"))
+	(text "Speaker plugs: plus is pin 1 on all three, so LEFT and RIGHT cables are the same.\nThe woofer plug has 3 ways, so its cable cannot go into a small speaker's plug." (exclude_from_sim no) (at 279.4 159.004 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "bb67c070-425f-54ae-87e8-f84054a1dcdc"))
 	(text "WARNING for the firmware: the woofer chip starts in stereo mode, which would short its two halves together.\nSet PBTL (register 0x02, bit 2) and read it back before it leaves deep sleep, and again after every\nPDN or supply reset." (exclude_from_sim no) (at 20.32 254 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "0f814668-c9cb-5ab1-bf3f-b127a3b39000"))
 	(text "Woofer: both halves in parallel (PBTL)" (exclude_from_sim no) (at 152.4 159.004 0) (effects (font (size 1.6 1.6) (thickness 0.3) (bold yes)) (justify left top)) (uuid "f7e022ee-21b8-519c-af53-ca2600d068b1"))
 	(text "Shared control lines" (exclude_from_sim no) (at 20.32 81.28 0) (effects (font (size 1.6 1.6) (thickness 0.3) (bold yes)) (justify left top)) (uuid "1dcd9e64-f4bd-5b0f-9a17-d5b2c6596c33"))
@@ -1759,6 +1946,7 @@
 	(no_connect (at 134.62 114.3) (uuid "74b7c841-1f18-5e1c-ab99-2b3ae61b1cd3"))
 	(no_connect (at 134.62 241.3) (uuid "81f5933f-f2c9-5759-bb02-06385c68a40a"))
 	(no_connect (at 134.62 243.84) (uuid "8d77574d-cdeb-58d1-b171-8231a4a2d8a6"))
+	(no_connect (at 261.62 220.98) (uuid "90d7aa95-49f4-520a-9466-5e7d1f485475"))
 	(junction (at 114.3 45.72) (diameter 0) (color 0 0 0 0) (uuid "cdceaf79-9140-5b5c-b11e-ecc88e6b19e8"))
 	(junction (at 114.3 175.26) (diameter 0) (color 0 0 0 0) (uuid "293ac40b-7b86-5807-97c8-c9e264124c0d"))
 	(junction (at 132.08 45.72) (diameter 0) (color 0 0 0 0) (uuid "f732ffab-a51e-5315-8a67-d3bba83b8fbb"))
@@ -1893,16 +2081,16 @@
 	(wire (pts (xy 236.22 236.22) (xy 254 236.22)) (stroke (width 0) (type default)) (uuid "9a9d38ad-6099-534f-9c48-84be3fdf3844"))
 	(wire (pts (xy 238.76 40.64) (xy 254 40.64)) (stroke (width 0) (type default)) (uuid "771b5c8c-9859-5cf2-9dc7-d2454fed9b96"))
 	(wire (pts (xy 238.76 170.18) (xy 254 170.18)) (stroke (width 0) (type default)) (uuid "97cd1fdb-e0a7-55d7-b6a0-372302cdfd6e"))
-	(wire (pts (xy 243.84 111.76) (xy 261.62 111.76)) (stroke (width 0) (type default)) (uuid "b2e74b7e-a4b8-5f07-9d2e-f0f0d41efaa8"))
-	(wire (pts (xy 243.84 114.3) (xy 261.62 114.3)) (stroke (width 0) (type default)) (uuid "749ec598-178c-5cea-8cb0-622e721f2192"))
 	(wire (pts (xy 254 63.5) (xy 254 68.58)) (stroke (width 0) (type default)) (uuid "0739d76d-b0c1-561d-a38f-9b8a28bfc360"))
 	(wire (pts (xy 254 68.58) (xy 261.62 68.58)) (stroke (width 0) (type default)) (uuid "680257d1-623a-5938-b178-90483e04b520"))
 	(wire (pts (xy 254 71.12) (xy 254 81.28)) (stroke (width 0) (type default)) (uuid "9a4964af-e2ff-5e08-98e6-51695e4adcd6"))
 	(wire (pts (xy 254 71.12) (xy 261.62 71.12)) (stroke (width 0) (type default)) (uuid "f523d6af-9a58-53bf-80c8-82bf3721611f"))
-	(wire (pts (xy 254 101.6) (xy 264.16 101.6)) (stroke (width 0) (type default)) (uuid "fda97671-dbde-5dcf-afaf-a72083ac1a74"))
-	(wire (pts (xy 254 119.38) (xy 264.16 119.38)) (stroke (width 0) (type default)) (uuid "eca2feb0-ceef-53f4-9fd3-19b1e4558ae3"))
-	(wire (pts (xy 254 210.82) (xy 254 220.98)) (stroke (width 0) (type default)) (uuid "a44deb27-8ca8-5e9c-b2a9-a9198f285ca8"))
-	(wire (pts (xy 254 220.98) (xy 261.62 220.98)) (stroke (width 0) (type default)) (uuid "2ea1b80a-9b03-503d-9193-490093b347ee"))
+	(wire (pts (xy 254 101.6) (xy 254 111.76)) (stroke (width 0) (type default)) (uuid "2adb571a-e788-53df-a05c-67d43cc42575"))
+	(wire (pts (xy 254 111.76) (xy 261.62 111.76)) (stroke (width 0) (type default)) (uuid "75387ca9-dda7-5f55-b633-11ea6e7afa35"))
+	(wire (pts (xy 254 114.3) (xy 254 119.38)) (stroke (width 0) (type default)) (uuid "7d26ac40-18eb-5068-80a6-3ee9c91d91b1"))
+	(wire (pts (xy 254 114.3) (xy 261.62 114.3)) (stroke (width 0) (type default)) (uuid "9e1f16c6-4276-5839-aa34-bfa3f10eafd7"))
+	(wire (pts (xy 254 210.82) (xy 254 218.44)) (stroke (width 0) (type default)) (uuid "60805653-b55f-5857-aaa1-2452473ef32f"))
+	(wire (pts (xy 254 218.44) (xy 261.62 218.44)) (stroke (width 0) (type default)) (uuid "4a999c17-86bf-57a8-a612-97c622ec70f5"))
 	(wire (pts (xy 254 223.52) (xy 254 236.22)) (stroke (width 0) (type default)) (uuid "6f8461f0-39ed-5bc5-9d39-0a466f52f4ab"))
 	(wire (pts (xy 254 223.52) (xy 261.62 223.52)) (stroke (width 0) (type default)) (uuid "8969fa99-8fe7-5678-9227-75c2ccc51d08"))
 	(hierarchical_label "I2S2_CK" (shape input) (at 127 71.12 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "c9acce0f-57b8-5d0b-9f86-7db3e52cbafc"))
@@ -1919,10 +2107,6 @@
 	(label "I2C_SCL" (at 114.3 86.36 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "998c2d3d-5698-5df6-a55c-280df4e42d02"))
 	(label "AMP_PDN_N" (at 114.3 93.98 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "8faffff1-e754-5182-bfbe-351577da35a6"))
 	(label "AMP_FAULT_N" (at 114.3 109.22 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "8b8f773d-fade-5917-bd6b-1ec93e0037c2"))
-	(label "SPK_R_P" (at 264.16 101.6 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "aa04748d-ae01-581a-891b-195df6046992"))
-	(label "SPK_R_N" (at 264.16 119.38 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "d9a60431-eabb-56ce-9558-cb63db10ca0e"))
-	(label "SPK_R_N" (at 243.84 111.76 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "a929d10f-362f-52e3-b079-0ed68a8104e6"))
-	(label "SPK_R_P" (at 243.84 114.3 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "9cf9e571-735a-5733-b05c-4fb81269b90f"))
 	(label "I2C_SDA" (at 114.3 213.36 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "13b75d2e-f028-5b25-a85b-a165ec128655"))
 	(label "I2C_SCL" (at 114.3 215.9 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "2950739d-1d59-56a2-8f38-bd0a652c211d"))
 	(label "AMP_PDN_N" (at 114.3 223.52 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "c81a67ea-f68d-5426-b259-3078fb67410c"))
@@ -2671,14 +2855,15 @@
 		(pin "1" (uuid "2fdcbed8-e434-5e79-910f-edd241d096d2"))
 		(instances (project "DesktopSpeaker-v2" (path "/f3419588-6eb8-506d-8acb-b64a50a2aaca/b7c2eb6d-bf03-5a52-91ce-067da530dc26" (reference "#PWR936") (unit 1))))
 	)
-	(symbol (lib_id "Connector_Generic:Conn_01x02") (at 266.7 220.98 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "4c66e76e-fa55-54cd-b41d-fc7f1d140834")
+	(symbol (lib_id "Connector_Generic:Conn_01x03") (at 266.7 220.98 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "4c66e76e-fa55-54cd-b41d-fc7f1d140834")
 		(property "Reference" "J3" (at 270.51 220.218 0) (effects (font (size 1.27 1.27)) (justify left)))
 		(property "Value" "WOOFER" (at 270.51 222.25 0) (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Footprint" "Connector_Molex:Molex_Micro-Fit_3.0_43650-0200_1x02_P3.00mm_Horizontal" (at 266.7 220.98 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "MPN" "43650-0200" (at 266.7 220.98 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Note" "Micro-Fit 3.0, not Micro-Lock: a 4 ohm speaker can take more than the 3 A its contacts allow. Housing 43645-0200, crimps 43030-0007" (at 266.7 220.98 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Connector_Molex:Molex_Micro-Fit_3.0_43650-0300_1x03_P3.00mm_Horizontal" (at 266.7 220.98 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "MPN" "43650-0300" (at 266.7 220.98 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Note" "Micro-Fit 3.0, not Micro-Lock: a 4 ohm speaker can take more than the 3 A its contacts allow. Housing 43645-0300, crimps 43030-0007. 3-way so it cannot be swapped with a small speaker" (at 266.7 220.98 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(pin "1" (uuid "ca8643f1-183d-5f75-8e51-50735e1ad6dd"))
 		(pin "2" (uuid "0409ba23-560f-5383-9818-41d653dc43c0"))
+		(pin "3" (uuid "0b2d6d7a-2305-5b91-98d4-196a89e01ffd"))
 		(instances (project "DesktopSpeaker-v2" (path "/f3419588-6eb8-506d-8acb-b64a50a2aaca/b7c2eb6d-bf03-5a52-91ce-067da530dc26" (reference "J903") (unit 1))))
 	)
 	(sheet_instances (path "/" (page "1")))

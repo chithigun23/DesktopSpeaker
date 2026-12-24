@@ -1,5 +1,5 @@
 """Pads on the board: geometry from parts.json turned to their place in placement.json. python geom.py out.png x0 y0 x1 y1 : map with net names"""
-import json, sys
+import json, math, sys
 from pathlib import Path
 import spec
 HERE = Path(__file__).resolve().parent
@@ -26,11 +26,13 @@ def pads():
             x, y = f(g["x"], g["y"])
             d = g["d"] if int(place[r][2]) % 180 == 0 else g["d"][::-1]
             out.append(dict(ref=r, n=g["n"], net=g["net"], l=g["l"], x=x, y=y, poly=[[f(*q) for q in o] for o in g["poly"]], d=d, npth=g["npth"]))
+    for i, (x, y) in enumerate(spec.FID):
+        out.append(dict(ref=f"FID{i + 1}", n="1", net="", l="F", x=x, y=y, poly=[[(x + 1.05 * math.cos(k * math.pi / 8), y + 1.05 * math.sin(k * math.pi / 8)) for k in range(16)]], d=[0, 0], npth=False))
     return out
 
 
 def keeps():
-    return [dict(ref=r, l=k["l"], tracks=k["tracks"], vias=k["vias"], pour=k["pour"], poly=[tf(r)(*q) for q in o]) for r, v in parts.items() for k in v["keep"] for o in k["poly"]]
+    return [dict(ref=r, l=k["l"], tracks=k["tracks"], vias=k["vias"], pour=k["pour"], poly=[tf(r)(*q) for q in o]) for r, v in parts.items() for k in v["keep"] for o in k["poly"]] + [dict(ref="", **k) for k in spec.KEEPOUT]
 
 
 if __name__ == "__main__":

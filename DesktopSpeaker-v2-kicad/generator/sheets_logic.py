@@ -89,15 +89,16 @@ def _(s):
     s.text(5, 6, "The radio receives Bluetooth audio (A2DP) and sends it to the MCU over I2S. It is an I2S slave, so the MCU sets the clock and the radio reports its buffer level by serial.\n"
                  "ESP_EN low switches it off completely. Keep copper and metal away from the antenna end of the module.")
     u = s.sym("RF_Module:ESP32-WROOM-32E", "U", "ESP32-WROOM-32E-N4", 56, 38, fp="DS2:ESP32-WROOM-32E_Drill0.3", mpn="ESP32-WROOM-32E-N4", rp=(57.4, 53, "left"), vp=(57.4, 53.8, "left"))
-    pins(s, u, P3V3=2, GND="[1,15,38,39]", ESP_EN=3, ESP_IO0=25, ESP_TX=35, ESP_RX=34, I2S1_WS=10, I2S1_CK=11, I2S1_SDI=36)
+    pins(s, u, P3V3=2, GND="[1,15,38,39]", EN_RC=3, ESP_IO0=25, ESP_TX=35, ESP_RX=34, I2S1_WS=10, I2S1_CK=11, I2S1_SDI=36)
     s.nc(u, 4, 5, 6, 7, 8, 9, 12, 13, 14, 16, 23, 24, 26, 27, 28, 29, 30, 31, 33, 37)
     s.gnd(56, 52)
     pwr(s, "+3V3", 34, 18); s.w((34, 18), (56, 18), (56, 24))
     s.v("C", "22uF 10V", 34, 18, "+3V3", "GND", gnd=True, fp=C0805, note="X5R. Radio bursts reach about 500 mA"); s.v("C", "100nF 16V", 43, 18, "+3V3", "GND", gnd=True, note="X7R, at pin 2")
-    x, y = u.p(3); s.w((x, y), (30, y)); s.port("ESP_EN", 30, y, "l", "input")
-    s.v("C", "1uF 10V", 43, y, "ESP_EN", "GND", gnd=True, fp=C0603, note="Lets the supply settle before the chip starts")
+    x, y = u.p(3); s.w((x, y), (36.5, y)); s.w((33.5, y), (30, y)); s.port("ESP_EN", 30, y, "l", "input")
+    s.v("C", "1uF 10V", 43, y, "EN_RC", "GND", gnd=True, fp=C0603, note="With the 10k: Espressif's start-up delay. Hold ESP_EN low for 50 ms to reset")
     x, y = u.p(25); s.w((x, y), (80, y)); s.port("ESP_IO0", 80, y, "r", "input")
     s.v("R", "10k", 74, y - 3, "+3V3", "ESP_IO0", note="Normal start"); pwr(s, "+3V3", 74, y - 3)
+    across(s, "R", "10k", 35, u.p(3)[1], "ESP_EN", "EN_RC", note="The MCU pin must not charge 1 uF directly")
     for n, p, k in (("ESP_TX", 35, "output"), ("ESP_RX", 34, "input"), ("I2S1_SDI", 36, "output"), ("I2S1_WS", 10, "input"), ("I2S1_CK", 11, "input")):
         x, y = u.p(p); s.w((x, y), (66, y)); s.port(n, 66, y, "r", k)
     s.text(8, 62, "IO2, IO5, IO12 and IO15 set the start-up mode. They are left open, so the module's own pulls choose the normal one.")
@@ -126,7 +127,7 @@ def _(s):
     s.v("R", "100k", 38, 45, "+3V3", "BTN_POWER_N", note="33 uA only while pressed"); pwr(s, "+3V3", 38, 45); s.v("C", "100nF 16V", 45, 48, "BTN_POWER_N", "GND", gnd=True)
 
     s.text(68, 41.4, "Status light", 1.6, True)
-    d = s.sym("Device:LED_ABRG", "D", "150141M173100", 84, 50, mpn="150141M173100", fp="LED_SMD:LED_RGB_Wuerth-PLCC4_3.2x2.8mm_150141M173100",
+    d = s.sym("Device:LED_ABRG", "D", "150141M173100", 84, 50, mpn="150141M173100", fp="DS2:LED_RGB_Wuerth-PLCC4_3.2x2.8mm_150141M173100",
               rp=(84, 53.6, None), vp=(84, 54.4, None), note="Pin 1 is the common anode, 2 blue, 3 red, 4 green (Wuerth drawing rev 2.9)")
     pins(s, d, P5V=1, K_R=3, K_G=4, K_B=2)
     s.w((86, 50), (91, 50)); pwr(s, "+5V", 91, 50)
@@ -152,17 +153,20 @@ def _(s):
         s.w((35.5, y0), (50.5, y0)); s.v("R", "10k", 39, y0, "DIV_" + ch, "GND", gnd=True, note="1%"); s.v("C", "330pF 50V", 45, y0, "DIV_" + ch, "GND", gnd=True, note="C0G. Keeps radio noise out")
         across(s, "C", "2.2uF 16V", 52, y0, "DIV_" + ch, "ADC_" + ch, fp=C0805, note="X7R")
     u = s.sym("DS2:PCM1808", "U", "PCM1808PWR", 72, 28, mpn="PCM1808PWR", rp=(75.4, 34.8, "left"), vp=(75.4, 35.6, "left"))
-    pins(s, u, ADC_L=13, ADC_R=14, VREF=1, GND=(2, 5, 10, 11, 12), P5V=3, P3V3A=4, I2S2_SDI=9, I2S2_CK=8, I2S2_WS=7, I2S2_MCK=6)
+    pins(s, u, ADC_L=13, ADC_R=14, VREF=1, GND=(2, 5, 10, 11, 12), ADC_5V=3, P3V3A=4, I2S2_SDI=9, I2S2_CK=8, I2S2_WS=7, I2S2_MCK=6)
     s.w((53.5, 20), (60, 20), (60, 24), (65, 24)); s.w((53.5, 30), (57, 30), (57, 26), (65, 26))
     s.tag("VREF", 61, 29, 65)
     s.w((65, 31), (63, 31), (63, 33), (65, 33)); s.w((63, 32), (65, 32)); s.w((63, 33), (63, 36)); s.gnd(63, 36)
     s.gnd(70, 36) ; s.gnd(74, 36)
     for n, p, k in (("I2S2_SDI", 9, "output"), ("I2S2_CK", 8, "input"), ("I2S2_WS", 7, "input"), ("I2S2_MCK", 6, "input")):
         x, y1 = u.p(p); s.w((x, y1), (84, y1)); s.port(n, 84, y1, "r", k)
-    pwr(s, "+5V", 70, 20); pwr(s, "+3V3A", 74, 20)
+    s.w((70, 20), (70, 18)); s.tag("ADC_5V", 64, 18, 70); pwr(s, "+3V3A", 74, 20)
     s.text(8, 46.4, "Converter supplies", 1.6, True)
-    for net, x in (("+5V", 12), ("+3V3A", 32)):
-        pwr(s, net, x, 51); s.w((x, 51), (x + 8, 51)); s.v("C", "100nF 16V", x, 51, net, "GND", gnd=True, note="X7R, at the pin"); s.v("C", "10uF 10V", x + 8, 51, net, "GND", gnd=True, fp=C0603)
+    pwr(s, "+5V", 6, 51); s.w((6, 51), (6.5, 51)); across(s, "R", "10R", 8, 51, "+5V", "ADC_5V", note="Keeps the 5 V converter's ripple out. 0.1 V drop"); s.w((9.5, 51), (12, 51)); s.tag("ADC_5V", 26, 51, 20); s.flag(16, 51, "ADC_5V")
+    for net, x in (("ADC_5V", 12), ("+3V3A", 32)):
+        if net[0] == "+":
+            pwr(s, net, x, 51)
+        s.w((x, 51), (x + 8, 51)); s.v("C", "100nF 16V", x, 51, net, "GND", gnd=True, note="X7R, at the pin"); s.v("C", "10uF 10V", x + 8, 51, net, "GND", gnd=True, fp=C0603)
     s.tag("VREF", 48, 51, 52); s.w((52, 51), (60, 51)); s.v("C", "100nF 16V", 52, 51, "VREF", "GND", gnd=True, note="X7R, at pin 1"); s.v("C", "10uF 10V", 60, 51, "VREF", "GND", gnd=True, fp=C0603)
     detect(s, 74, 48, "AUX_SW", "AUX_DET")
 
