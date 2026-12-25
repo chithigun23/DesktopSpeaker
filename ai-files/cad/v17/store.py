@@ -8,7 +8,7 @@ def folder():
     h = hashlib.sha1()
     for f in ('params.py', 'model.py', 'boardstep.py'):
         h.update(open(os.path.join(P.HERE, f), 'rb').read())
-    h.update(boardstep.key().encode())
+    h.update(boardstep.key().encode()); h.update(boardstep.mic_key().encode())
     return os.path.join(tempfile.gettempdir(), 'speaker-v17', 'parts-' + h.hexdigest()[:12])
 
 def get():

@@ -36,6 +36,8 @@ def overlaps(p):
     for a, b in itertools.combinations(names, 2):
         if p[a].group == 'board' and p[b].group == 'board':
             continue                             # the board itself is KiCad's job
+        if a.startswith('Mic_') and b.startswith('Mic_'):
+            continue
         if gap(bb[a], bb[b]) > 0:
             continue
         tested += 1; v = common(p[a].shape, p[b].shape)
@@ -89,6 +91,9 @@ def clearances(p):
     r['Pack to its bay'] = near(p, eq('Pack_4S1P'), eq('Base'))
     big = M.pack(P.PACK_MAX); r['Largest pack to its bay'] = dict(mm=round(dist(big, p['Base'].shape), 2), a='Pack 45.5', b='Base'); r['Largest pack to the hatch'] = dict(mm=round(dist(big, p['Hatch'].shape), 2), a='Pack 45.5', b='Hatch')
     r['Pack to the hatch'] = near(p, eq('Pack_4S1P'), eq('Hatch'))
+    mic = lambda n: n.startswith('Mic_') or n == 'Plug_mic_board'
+    r['Microphone board and its plug to the parts below'] = near(p, mic, lambda n: not mic(n) and p[n].group != 'shell' and not n.startswith('Bend_') and n != 'Shell')
+    r['Microphone cable bend room to other plugs and wires'] = near(p, lambda n: n == 'Bend_mic_board', lambda n: n.startswith(('Plug_', 'Bend_')) and 'mic_board' not in n)
     r['Knob to the shell'] = near(p, eq('Knob'), eq('Shell'))
     r['Shell to the base box (sides)'] = dict(mm=P.GAP, a='Shell', b='Base')
     r['Screw heads under the base to the desk'] = dict(mm=round(P.FOOT_H - 5.0, 2), a='M5 heads', b='desk')
@@ -191,7 +196,7 @@ if __name__ == '__main__':
         res['pack_vent'] = pack_vent(p); print(json.dumps(res['pack_vent'], indent=1))
         res['printed'] = printed(p); print(res['printed'])
         res['woofer_worst'] = woofer_worst(p); print(res['woofer_worst'])
-        cnt = {}; lab = lambda L, k: ('M5' if k == 'm5' else 'M3') + 'x%d %s' % (L, k)
+        cnt = {}; lab = lambda L, k: {'m5': 'M5', 'm2': 'M2'}.get(k, 'M3') + 'x%d %s' % (L, k)
         for n, _, _, L, k, _ in screws: cnt[lab(L, k)] = cnt.get(lab(L, k), 0) + 1
         res['screws'] = dict(total=len(screws), kinds=cnt, inserts=sum(n.startswith('Insert') for n in p)); print(res['screws'])
     import boardstep

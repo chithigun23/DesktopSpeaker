@@ -16,8 +16,8 @@ def poly(shape, tol=.12, ang=.25):
     c = vtk.vtkCleanPolyData(); c.SetInputData(pd); n = vtk.vtkPolyDataNormals(); n.SetInputConnection(c.GetOutputPort()); n.SetFeatureAngle(30); n.SplittingOn(); n.Update()
     return n.GetOutput()
 
-def picture(items, path, view, up=(0, 0, 1), size=(1500, 1050), zoom=1.25, cut=None, labels=(), title=None, parallel=False):
-    """items: [(shape, colour, alpha, offset)]; cut: (point, normal): the half on the side of the normal is removed and capped"""
+def picture(items, path, view, up=(0, 0, 1), size=(1500, 1050), zoom=1.25, cut=None, labels=(), title=None, parallel=False, focus=None):
+    """items: [(shape, colour, alpha, offset)]; cut: (point, normal): the half on the side of the normal is removed and capped. focus: (point, height in mm) to look at one spot, parallel only"""
     ren = vtk.vtkRenderer(); ren.SetBackground(1, 1, 1)
     for shape, col, alpha, off in items:
         pd = poly(shape) if isinstance(shape, cq.Shape) else shape
@@ -65,6 +65,8 @@ def picture(items, path, view, up=(0, 0, 1), size=(1500, 1050), zoom=1.25, cut=N
     if parallel:
         cam.ParallelProjectionOn()
     ren.ResetCamera(); cam.Zoom(zoom)
+    if focus:
+        cam.SetFocalPoint(*focus[0]); cam.SetPosition(*(np.array(focus[0], float) + 700 * v)); cam.SetParallelScale(focus[1] / 2)
     lk = vtk.vtkLightKit(); lk.SetKeyLightIntensity(.95); lk.AddLightsToRenderer(ren)
     w = vtk.vtkRenderWindow(); w.SetOffScreenRendering(1); w.SetMultiSamples(8); w.SetSize(*size); w.AddRenderer(ren); ren.SetUseDepthPeeling(1); w.SetAlphaBitPlanes(1); ren.ResetCameraClippingRange(); w.Render()
     f = vtk.vtkWindowToImageFilter(); f.SetInput(w); f.ReadFrontBufferOff(); f.Update()

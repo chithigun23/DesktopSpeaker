@@ -75,6 +75,7 @@ XE, YE = P.bx(P.BW), P.by(P.BD)                                                 
 Y44, Y635, Y35 = P.by(P.HP44_Y), P.by(P.HP635_Y), P.by(P.HP35_Y)
 Z635, ZPJ, ZUSB, ZBTN, Z44 = (P.BZ + z for z in (P.Z_635, P.Z_PJ, P.Z_USB, P.Z_BTN, P.Z_44))
 XU, XB, XA = P.bx(P.USB_X), P.bx(P.BTN_X), P.bx(P.AUX_X)
+MIC_SCR = [(P.MIC_X0 + x, P.MIC_Y0 + y) for x, y in P.MIC_HOLES]; MIC_PORT = (P.MIC_X0 + P.MIC_PORT[0], P.MIC_Y0 + P.MIC_PORT[1])
 # connector plates: block (through the wall) and flange
 SB = (86.7, 129.7, 59.35, 79.0); SF = (77.0, 139.4, 57.4, 80.6); S_SCR = [(81.9, 69.0), (134.5, 69.0)]         # y0 y1 z0 z1
 TRENCH = (Y44 - 6.7, Y35 + 5.95, 60.15, 77.85)            # shared recess for the three headphone plugs, y0 y1 z0 z1
@@ -195,7 +196,14 @@ def shell():
         for a in (-1, 1):
             for b in (-1, 1):
                 s = s.union(cyly(4.2, x + a * P.DR_HOLES, P.DR_Z + b * P.DR_HOLES, P.DR_SEAT + 1, P.DR_SEAT + 8.0))
+    # microphone board: two screw posts, a pad for the gasket round the sound hole, and a rib under the board's rear edge
+    for x, y in MIC_SCR:
+        s = s.union(cyl(3.0, x, y, P.MIC_Z, P.ZTOP_IN + .5))
+    s = s.union(cyl(P.MIC_GASKET[0], *MIC_PORT, P.MIC_Z + P.MIC_GASKET[2], P.ZTOP_IN + .5)).union(box(P.MIC_X0 + 4, P.MIC_X0 + 16, P.MIC_Y0 + P.MIC_D - .85, P.MIC_Y0 + P.MIC_D + .15, P.MIC_Z, P.ZTOP_IN + .5))
     # ---- cuts
+    for x, y in MIC_SCR:
+        s = s.cut(cyl(P.M2_R, x, y, P.MIC_Z - 1, P.MIC_Z + P.M2_L + .7))
+    s = s.cut(cyl(P.MIC_HOLE_R, *MIC_PORT, P.MIC_Z, P.H - P.MIC_SKIN))
     s = s.cut(box(-75.2, 75.2, -1, P.GRILLE_T + .2, 8.0, 76.9))
     for sx in (-1, 1):
         x = sx * P.DR_X; q = P.DR_POCKET
@@ -338,6 +346,16 @@ def plugs():
         out['Bend_' + n] = val(box(P.bx(x1), P.bx(x0), P.by(y0), P.by(y1), z0 + 11.61, z0 + 14.6))
     return out
 
+def mic():
+    """the microphone board under the shell's top, its gasket, cable plug and wires"""
+    out = OrderedDict()
+    for i, s in enumerate(boardstep.mic_load()):
+        b = s.BoundingBox(); out['Mic_PCB' if b.xlen > 19 and b.ylen > 16 and b.zlen < 1.2 else 'Mic_part_%d' % i] = s.rotate(V(), V(1, 0, 0), 180).translate(V(P.MIC_X0, P.MIC_Y0, P.MIC_Z))
+    a, b, t = P.MIC_GASKET; out['Seal_mic'] = val(cyl(a, *MIC_PORT, P.MIC_Z, P.MIC_Z + t).cut(cyl(b, *MIC_PORT, P.MIC_Z - 1, P.MIC_Z + 2)))
+    z, y = P.MIC_Z - P.MIC_T, P.MIC_Y0 + P.MIC_D
+    out['Plug_mic_board'] = val(box(P.MIC_X0 + 1, P.MIC_X0 + 19, y + .02, y + 7.7, z - 5.6, z + .3)); out['Bend_mic_board'] = val(box(P.MIC_X0 + 1, P.MIC_X0 + 19, y + 7.71, y + 17.7, z - 5.6, z))
+    return out
+
 def cord():
     """2 mm foam cord in the corner between shell and base, drawn squeezed"""
     c = cav(.35, P.BASE_T, P.BASE_T + 1.2).cut(cav(P.GAP, P.BASE_T, P.BASE_T + 1.2))
@@ -370,6 +388,8 @@ def insert(x, y, z, d):
 def screw(x, y, z, d, L, kind='button'):
     """(x,y,z) = under the head (top of the head for countersunk), d = drive direction"""
     dv = V(*d)
+    if kind == 'm2':
+        return cq.Solid.makeCylinder(1.0, L, V(x, y, z), dv).fuse(cq.Solid.makeCylinder(2.0, 1.6, V(x, y, z) - dv * 1.6, dv)).clean()
     s = cq.Solid.makeCylinder(1.5, L, V(x, y, z), dv)
     if kind == 'csk':
         return s.fuse(cq.Solid.makeCone(2.95, 1.5, 1.45, V(x, y, z), dv)).clean()
@@ -410,6 +430,9 @@ def fasteners():
         add('side_plate_%d' % (i + 1), (OUT_S, y, z), (1, 0, 0), 8, 'csk', (-P.W / 2 + P.PL_REB, y, z), 'plates')
     for i, (x, z) in enumerate(R_SCR):
         add('rear_plate_%d' % (i + 1), (x, OUT_R, z), (0, -1, 0), 8, 'csk', (x, P.D - P.PL_REB, z), 'plates')
+    for i, (x, y) in enumerate(MIC_SCR):
+        add('mic_%d' % (i + 1), (x, y, P.MIC_Z - P.MIC_T), up, 4, 'm2', None, 'mic')
+        out['Insert_mic_%d' % (i + 1)] = cq.Solid.makeCylinder(P.M2_R, P.M2_L, V(x, y, P.MIC_Z), V(0, 0, 1)).cut(cq.Solid.makeCylinder(1.0, P.M2_L, V(x, y, P.MIC_Z), V(0, 0, 1)))
     return out
 
 def feet():
@@ -459,11 +482,13 @@ def parts(with_board=True):
         p[n] = Part(s, 'plate_rear' if n in ('Seal_aux', 'Seal_usb_button') else 'plate_side', foam)
     for n, s in plugs().items():
         p[n] = Part(s, 'cables', (.85, .85, .3) if n.startswith('Plug') else (.9, .5, .2), 1 if n.startswith('Plug') else .4)
+    for n, s in mic().items():
+        p[n] = Part(s, 'shell', foam if n.startswith('Seal') else (.85, .85, .3) if n.startswith('Plug') else (.9, .5, .2) if n.startswith('Bend') else (.05, .35, .2) if n == 'Mic_PCB' else (.2, .2, .22), .4 if n.startswith('Bend') else 1)
     for n, s in fasteners().items():
         st = [q for q in SCREWS if n.endswith(q[0])][0][5]
-        g = {'board': 'board_screws', 'roof': 'roof_screws', 'shell': 'shell_screws', 'hatch': 'hatch_screws', 'woofer': 'woofer_screws', 'drivers': 'driver_screws', 'plates': 'plate_screws'}[st]
+        g = {'board': 'board_screws', 'roof': 'roof_screws', 'shell': 'shell_screws', 'hatch': 'hatch_screws', 'woofer': 'woofer_screws', 'drivers': 'driver_screws', 'plates': 'plate_screws', 'mic': 'shell'}[st]
         if n.startswith('Insert'):
-            g = {'board': 'base', 'roof': 'base', 'shell': 'shell', 'hatch': 'base', 'drivers': 'shell', 'plates': 'shell'}[st]
+            g = {'board': 'base', 'roof': 'base', 'shell': 'shell', 'hatch': 'base', 'drivers': 'shell', 'plates': 'shell', 'mic': 'shell'}[st]
         p[n] = Part(s, g, brass if n.startswith('Insert') else steel)
     if with_board:
         for n, s, v, z in board():

@@ -6,8 +6,10 @@ Everything fits the target size of 163 x 156 x 82 mm. The script finds 0 uninten
 
 **Checked again on 2026-12-25** with the remade board: new cable plugs, new 4.4 mm socket, and the rocker, expansion and microphone plugs that stand upright. Only the side plate changed, because the 4.4 mm socket moved 0.7 mm.
 
+**Checked once more the same day with the optional microphone board** (`mic-board-2026-12-25.md`). Only the shell changed: two screw posts, a gasket pad, a rest rib and a sound hole that stops 0.6 mm below the surface. Print it as it is, also without the microphone.
+
 - Model: `ai-files/cad/v17/`. Rebuild everything with `python ai-files/cad/v17/build.py` (6 to 12 minutes).
-- Files: `step/` (assembly and every printed part), `stl/` (turned the way they print), `renders/` (9 pictures), `out/` (all check results).
+- Files: `step/` (assembly and every printed part), `stl/` (turned the way they print), `renders/` (11 pictures), `out/` (all check results).
 - The assembly STEP leaves out the smallest board parts to save space. The checks use all of them.
 
 ![Outside](../cad/v17/renders/1_front_left.png)
@@ -72,7 +74,7 @@ So ask for 44 x 44 x 80 or less, and never accept more than 45.5 x 45.5 x 80, wr
 
 **Taking the battery out:** hatch off (2 screws), but its plug is on the board, so the shell must come off too: 15 screws in total. The woofer stays in.
 
-## Screws: 29, inserts: 23
+## Screws: 29, inserts: 23 (31 and 25 with the microphone)
 
 | Screw | Number | For |
 |---|---|---|
@@ -84,6 +86,7 @@ So ask for 44 x 44 x 80 or less, and never accept more than 45.5 x 45.5 x 80, wr
 | M3 x 8 | 10 | 8 front drivers, 2 hatch |
 | M3 x 8 countersunk | 4 | connector plates |
 | M5 x 30 wood screw | 4 | woofer, from below into its frame |
+| M2 x 4 | 2 | microphone board, only if fitted |
 
 The two nylon screws cut their own thread in the plastic. Metal ones there would sit about 10 mm from the antenna.
 
@@ -95,7 +98,8 @@ The two nylon screws cut their own thread in the plastic. Metal ones there would
 4. Hatch: tongues in at an angle, swing shut, 2 screws.
 5. Roof down, 2 screws.
 6. Board down, 4 screws. Plug in the woofer, battery and speaker cables. If used, plug in the expansion and microphone cables from above. The debug connector is open from above.
-7. Fit the rocker and the light pipe in the shell. Plug the rocker cable into the board. Shell down, 5 screws from below.
+7. Only with the microphone: drill its sound hole through with a 2 mm drill, stick on the dust mesh and the gasket, screw the board under the shell's top, and plug its cable into J13 together with the rocker's.
+   Fit the rocker and the light pipe in the shell. Plug the rocker cable into the board. Shell down, 5 screws from below.
 8. Side plate, then rear plate with the button pusher, 2 screws each.
 9. Connect the front drivers and fit them from the front, 8 screws.
 10. Grille, knob, feet.
@@ -125,6 +129,7 @@ The script moves the parts in steps of 0.5 to 1.5 mm. As a test of the test, the
 | Double-sided foam tape (VHB type) | 4 pieces, 18 x 12 mm | feet |
 | Sealing putty or silicone | a little | driver terminals, roof screws |
 | Rocker NKK JWMW21RA1A | 1 | |
+| Microphone, optional: M2 x 4 screws and M2 x 3 heat-set inserts (3.2 mm hole) | 2 each | plus 1 mm soft foam and dust mesh |
 | Grille screws | 0 | the grille pushes in on two pegs |
 
 Buy a few spare screws and inserts. The feet and the cable gland are printed in soft TPU.
@@ -145,6 +150,9 @@ Buy a few spare screws and inserts. The feet and the cable gland are printed in 
 | Battery plug J2 to shell | 9.80 | pass |
 | Upright plugs (rocker J3, expansion J12, microphone J13) to the shell above | 3.80 | pass |
 | Wires of the upright plugs, bent flat, to the shell | 0.80 | pass, tight. See "Assumed" |
+| Microphone board and its plug to the parts below (woofer plug J8) | 1.14 | pass |
+| Microphone cable plug to the shell | 0.70 | pass |
+| Microphone wires, bent, to a plug on the expansion connector J12 | 0.15 | pass, tight, only if both are used |
 | Rocker terminals to front driver | 5.05 | pass |
 | Front driver to woofer box | 0.90 | pass |
 | Woofer magnet to roof | 5.25 | pass |

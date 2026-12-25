@@ -33,6 +33,25 @@ def export():
         subprocess.run([CLI, 'pcb', 'export', 'step', '--force', '--subst-models', '--user-origin', '50x50mm', '--output', f, PCB], check=True, capture_output=True)
     return f
 
+MIC_DIR = os.path.join(P.REPO, 'DesktopSpeaker-mic-kicad')
+MIC_PCB = os.path.join(MIC_DIR, 'DesktopSpeaker-mic.kicad_pcb')
+
+def mic_key():
+    h = hashlib.sha1(open(MIC_PCB, 'rb').read()); lib = os.path.join(MIC_DIR, 'lib', '3d')
+    for f in sorted(os.listdir(lib)):
+        h.update(('%s%d' % (f, os.path.getsize(os.path.join(lib, f)))).encode())
+    return h.hexdigest()[:12]
+
+def mic_load():
+    """solids of the microphone board, corner at 0,0, bare side at z = 0, parts side up, y towards the rear is negative"""
+    d = os.path.join(tempfile.gettempdir(), 'speaker-v17'); os.makedirs(d, exist_ok=True); f = os.path.join(d, 'mic-%s.step' % mic_key())
+    if not os.path.exists(f):
+        subprocess.run([CLI, 'pcb', 'export', 'step', '--force', '--subst-models', '--user-origin', '50x50mm', '--output', f, MIC_PCB], check=True, capture_output=True)
+    s = cq.importers.importStep(f).solids().vals(); b = cq.Compound.makeCompound(s).BoundingBox()
+    if len(s) < 8 or abs(b.zmin) > .05 or b.zmax < 4:
+        raise RuntimeError('the microphone board did not export completely: %d solids, z %.2f to %.2f' % (len(s), b.zmin, b.zmax))
+    return s
+
 def _name(l):
     a = TDataStd_Name()
     return a.Get().ToExtString() if l.FindAttribute(TDataStd_Name.GetID_s(), a) else ''

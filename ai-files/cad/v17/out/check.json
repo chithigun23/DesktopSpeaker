@@ -1,8 +1,8 @@
 {
  "overlaps": {
-  "solids": 467,
-  "pairs": 39060,
-  "tested": 673,
+  "solids": 502,
+  "pairs": 56000,
+  "tested": 721,
   "unintended": [],
   "intended": [
    [
@@ -44,7 +44,7 @@
   ],
   "wire_room": []
  },
- "board_key_overlaps": "6a692fbafc3f",
+ "board_key_overlaps": "70cadac53884",
  "board_solids": 374,
  "clearances": {
   "Board and its parts to the shell": {
@@ -147,10 +147,20 @@
    "a": "Plug_J13_microphone",
    "b": "Driver_ND65_L"
   },
-  "Wire bend room to anything but its plug": {
-   "mm": 0.8,
-   "a": "Bend_J3_rocker",
+  "Cable plug mic_board to shell": {
+   "mm": 0.7,
+   "a": "Plug_mic_board",
    "b": "Shell"
+  },
+  "Cable plug mic_board to front drivers": {
+   "mm": 23.15,
+   "a": "Plug_mic_board",
+   "b": "Driver_ND65_R"
+  },
+  "Wire bend room to anything but its plug": {
+   "mm": 0.67,
+   "a": "Bend_J8_woofer",
+   "b": "Mic_part_4"
   },
   "Front drivers to the woofer box": {
    "mm": 0.9,
@@ -202,6 +212,16 @@
    "a": "Pack_4S1P",
    "b": "Hatch"
   },
+  "Microphone board and its plug to the parts below": {
+   "mm": 1.14,
+   "a": "Plug_mic_board",
+   "b": "Plug_J8_woofer"
+  },
+  "Microphone cable bend room to other plugs and wires": {
+   "mm": 0.15,
+   "a": "Bend_mic_board",
+   "b": "Plug_J12_expansion"
+  },
   "Knob to the shell": {
    "mm": 0.6,
    "a": "Knob",
@@ -218,7 +238,7 @@
    "b": "desk"
   }
  },
- "board_key_clear": "6a692fbafc3f",
+ "board_key_clear": "70cadac53884",
  "antenna": {
   "pack": {
    "mm": 15.76,
@@ -265,13 +285,13 @@
    "box": 0.8073,
    "roof": 0.0372,
    "driver_pockets_open_to_front": 0.0549,
-   "shell_inside_cavity": 0.0353,
+   "shell_inside_cavity": 0.0355,
    "drivers": 0.0654,
    "air_in_front_of_the_cones_behind_the_seat": 0.016,
    "board": 0.0284,
-   "plugs_rocker_plates": 0.013
+   "plugs_rocker_plates": 0.0138
   },
-  "front_net_L": 0.6521584322071876,
+  "front_net_L": 0.6511557296858689,
   "bay_L": 0.2091090310175805,
   "bay_free_L": 0.06459628978886207,
   "vent_open_mm2": 1320.2592896,
@@ -306,7 +326,7 @@
     156.0,
     78.0
    ],
-   "cm3": 245.6,
+   "cm3": 245.7,
    "fits_bed": true
   },
   "Base": {
@@ -428,7 +448,7 @@
   "M5x30 tip above the frame back": 10.4
  },
  "screws": {
-  "total": 29,
+  "total": 31,
   "kinds": {
    "M3x16 button": 3,
    "M3x6 nylon": 1,
@@ -437,9 +457,10 @@
    "M3x12 button": 5,
    "M3x8 button": 10,
    "M5x30 m5": 4,
-   "M3x8 csk": 4
+   "M3x8 csk": 4,
+   "M2x4 m2": 2
   },
-  "inserts": 23
+  "inserts": 25
  },
- "board_key_rest": "6a692fbafc3f"
+ "board_key_rest": "70cadac53884"
 }

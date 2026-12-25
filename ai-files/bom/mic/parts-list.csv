@@ -1,0 +1,11 @@
+Used at,Part number,Maker,What,Quantity,Shop,Order number,AUD each,AUD total,Stock,Note
+U1,DMM-4026-B-I2S-R,PUI Audio,I2S microphone,1,Mouser,665-DMM-4026-B-I2S-R,4.76,4.76,358,"3.63 each for ten. Second source on the same pads: TDK ICS-43432, obsolete, LCSC only"
+J1,505578-0771,Molex,"Micro-Lock Plus 2.0 plug, 7-way, side entry",1,Mouser,538-505578-0771,1.52,1.52,3712,
+R1,RC0805FR-07100RL,YAGEO,100R 0805,1,Mouser,603-RC0805FR-07100RL,0.16,0.16,60115,
+C1,CC0603KRX7R9BB104,YAGEO,100nF 50V 0603,1,Mouser,603-CC603KRX7R9BB104,0.26,0.26,45398751,"On the speaker's own list from LCSC, but LCSC C14663 was at 0 on 25 December. Mouser has it"
+C2,CL10B105KO8NNNC,Samsung,1uF 16V 0603,1,LCSC,C59782,0,0,330210,Spare on the speaker's list
+R2,0603WAF330JT5E,UNI-ROYAL,33R 0603,1,LCSC,C23140,0,0,1433900,Spare on the speaker's list
+"R3,R4,R5",0603WAF1003T5E,UNI-ROYAL,100k 0603,3,LCSC,C25803,0,0,7271600,Spare on the speaker's list
+Speaker board J13,505575-0771,Molex,"Micro-Lock Plus 2.0 plug, 7-way, upright",1,Mouser,538-505575-0771,2.07,2.07,2748,Goes on the speaker board
+Cable,505570-0701,Molex,"Micro-Lock Plus 2.0 cable housing, 7-way",2,Mouser,538-505570-0701,0.48,0.96,2770,
+Cable,217500-2122,Molex,"Lead, 22 AWG, 150 mm, red, tin contact crimped on both ends",7,Mouser,538-217500-2122,1.81,12.67,944,"No crimp tool and no soldering needed. Tin, like the plugs"

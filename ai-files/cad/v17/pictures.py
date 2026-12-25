@@ -26,6 +26,9 @@ if __name__ == '__main__':
             if g == 'woofer': z = 75 if False else 0
             return (x, y, z)
         pic('6_exploded', it(real, off), (-.95, -1.5, .55), zoom=1.12, size=(1500, 1700))
+    if go('10'): pic('10_microphone_section', it(real), (-1, 0, 0), cut=((1.1, 0, 0), (-1, 0, 0)), parallel=True, focus=((1.1, 37, 73), 42), size=(1600, 1000), labels=[
+        ('sound hole, drilled open only when fitted', (0, 34, 89), (0, 27.6, 81)), ('gasket', (0, 17, 86), (0, 25.1, 77)), ('microphone', (0, 14, 70), (0, 27, 74.8)), ('microphone board', (0, 45, 86.5), (0, 38, 76)), ('cable plug', (0, 60, 78), (0, 46, 73)), ('roof screw', (0, 24, 56), (0, 33.5, 60.5)), ('woofer cable plug', (0, 62, 60), (0, 51, 66))])
+    if go('11'): pic('11_shell_inside_microphone', it(lambda n, g: g == 'shell' and not n.startswith(('Plug', 'Bend'))), (.25, .9, -1.1), zoom=1.5, up=(0, 0, -1))
     x = P.WF_X
     if go('7'): pic('7_section_woofer', it(real), (-1, 0, 0), cut=((x, 0, 0), (-1, 0, 0)), parallel=True, zoom=1.35, size=(1600, 1000), labels=[
         ('woofer, fires down', (0, 175, 20), (-30, 118, 25)), ('sealed woofer chamber', (0, 178, 44), (-30, 146, 44)), ('board', (0, 176, 66), (-30, 146, 62.8)), ('front chamber', (0, -14, 72), (-30, 40, 66)), ('grille', (0, -14, 40), (-30, 1, 40)), ('guard', (0, 104, -16), (-20, 104, 1))])

@@ -104,7 +104,7 @@ if __name__ == '__main__':
     # screwdriver access
     print('screwdriver access', flush=True)
     order = ['woofer', 'pack', 'hatch', 'roof', 'gland', 'board', 'cables', 'shell', 'plates', 'drivers', 'grille']
-    has = dict(woofer=('base', 'woofer', 'feet'), hatch=('base', 'woofer', 'pack', 'hatch', 'feet'), roof=('base', 'woofer', 'pack', 'hatch', 'roof'), board=('base', 'woofer', 'pack', 'hatch', 'roof', 'gland', 'board'),
+    has = dict(mic=('shell',), woofer=('base', 'woofer', 'feet'), hatch=('base', 'woofer', 'pack', 'hatch', 'feet'), roof=('base', 'woofer', 'pack', 'hatch', 'roof'), board=('base', 'woofer', 'pack', 'hatch', 'roof', 'gland', 'board'),
                shell=('base', 'woofer', 'woofer_screws', 'hatch', 'hatch_screws', 'shell', 'feet'), plates=('base', 'shell', 'board', 'plate_side', 'plate_rear', 'cables'), drivers=('base', 'shell', 'board', 'plate_side', 'plate_rear', 'cables', 'drivers'))
     acc = []; cache = {}
     for n, q, d, L, kind, stage in screws:

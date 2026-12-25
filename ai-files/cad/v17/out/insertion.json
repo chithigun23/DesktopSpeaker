@@ -60,7 +60,7 @@
    "step": "7 shell down over everything (with rocker, light pipe)",
    "positions": 81,
    "worst_mm3": 0.0,
-   "at": null,
+   "at": "0.0 mm out",
    "ok": true
   },
   {
@@ -273,6 +273,16 @@
   },
   {
    "screw": "rear_plate_2",
+   "mm3": 0.0,
+   "ok": true
+  },
+  {
+   "screw": "mic_1",
+   "mm3": 0.0,
+   "ok": true
+  },
+  {
+   "screw": "mic_2",
    "mm3": 0.0,
    "ok": true
   }

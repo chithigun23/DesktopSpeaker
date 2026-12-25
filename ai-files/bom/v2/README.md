@@ -17,7 +17,9 @@ All 109 lines are in stock for this quantity. Low ones: **TAS5825MRHBR 58** (it 
 
 C1 is now Murata's GRM31CR71H475MA12L from Mouser. The Samsung CL31B475KBHNNNE used before is at 0 at LCSC and Mouser; Digi-Key was not checked.
 
-The microphone plug J13 (Molex 505575-0771) is not on the list. If you want it, also get housing 505570-0701 and 7 crimps.
+**Changed later on 25 December:** C14663 (100nF, 23 used) went to 0 at LCSC. Mouser has the same part, 603-CC603KRX7R9BB104, and LCSC has C282519 with the same values.
+
+The microphone board, its plug J13 and its cable have their own list: `../mic/parts-list.csv`, A$22.40.
 
 ## Not on the board
 | Part | Quantity | Shop and order number | AUD | Stock |
@@ -27,7 +29,7 @@ The microphone plug J13 (Molex 505575-0771) is not on the list. If you want it, 
 | 4S battery pack | 1 | Made to order, see `../../reports/battery-pack-rfq.md` | no quote yet | |
 | Tag-Connect TC2050-IDC-NL cable, legless | 1 | Shared with the other boards, on their list | 0 | |
 | ST-LINK/V2, as the debugger | 1 | Already owned | 0 | |
-| Ready-crimped Micro-Lock Plus leads, 22 AWG, 300 mm, a contact on both ends (instead of a crimp tool) | 14 | Mouser 538-229820-2224, Molex 229820-2224 | 12 | 680 |
+| Ready-crimped Micro-Lock Plus leads, 22 AWG, 300 mm, a tin contact on both ends (instead of a crimp tool) | 14 | Mouser 538-217500-1124, Molex 217500-1124 | 26 | 1,217 |
 | Wire, 22 AWG, at most 1.5 mm outside | about 2 m | Any | open | |
 | Screws, inserts, foam, knob, light pipe, feet | | Quantities in `../../reports/v2-enclosure-2026-12-24.md` | open | |
 
