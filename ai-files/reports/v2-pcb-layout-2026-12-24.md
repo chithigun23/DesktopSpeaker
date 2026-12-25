@@ -171,7 +171,7 @@ This change was checked with the tools above and by eye, not by an independent r
 
 ## Before ordering
 1. Try the real plugs on the full-size print: `ai-files/pcb/v2/plug-fit-print-A4.pdf`.
-2. The owner approved the board on 2026-12-24 (v1.0, green), then asked for the TC2050 debug pads. The order files, in `Desktop/JLC order - on hold/desktopSpeaker`, are of the remade board since 2026-12-25. That board has not been approved yet. On hold: don't order.
+2. The owner approved the board on 2026-12-24 (v1.0, green), then asked for the TC2050 debug pads. The order files, in `Desktop/JLC order - on hold/desktopSpeaker`, are of the remade board since 2026-12-25. The owner approved that board on 2026-12-25. On hold: don't order.
 
 ## How it is made
 `generator/pcb/`: `spec.py` (outline and fixed parts), `placement.json` (all positions), `copper.py` (power areas), `route.py` (router), `all.sh OUTFOLDER` (stitch, build, design rules). `audit.py` and `current.py` check what KiCad does not. A change made by hand in KiCad is lost at the next build.
