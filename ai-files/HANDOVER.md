@@ -1,10 +1,10 @@
 # Desktop Speaker handover
 
-Updated 2026-12-24. The current KiCad schematics are the source of truth. Update this file in place; keep future AI exports, reports and helpers under `ai-files/` instead of creating additional notes around the project.
+Updated 2026-12-25. The current KiCad schematics are the source of truth. Update this file in place; keep future AI exports, reports and helpers under `ai-files/` instead of creating additional notes around the project.
 
 ## v2 started (2026-12-24)
 
-- **ON HOLD since 2026-12-24, the owner's choice, to save money. Don't order.** The v1.0 board stays approved and unchanged, and no work is running. To restart, read the top of `ORDER.md` in the order folder: stock must be checked again, and the woofer is a buyout item that may be gone.
+- **ON HOLD since 2026-12-24, the owner's choice, to save money. Don't order.** **One change since the approval (2026-12-25, the owner's request): the debug pads J501 are now a 10-pin TC2050-IDC-NL, for an ST-LINK/V2.** Board rebuilt and checked, order zip remade; details in the layout report. No other work is running. To restart, read the top of `ORDER.md` in the order folder: stock must be checked again, and the woofer is a buyout item that may be gone.
 - **Owner decision 2026-12-24: v2 with a 4S1P pack.** The v1 work below (RT-16 board, 1S4P pack, CAD v16) is superseded, but kept.
 - **Schematic:** `DesktopSpeaker-v2-kicad/`, 10 sheets, drawn by `generator/build.py` and checked by `generator/check.py`. Its README says how to change it. Preview: `ai-files/DesktopSpeaker-v2-preview.pdf`.
 - **Reasons, power budget, clocks, protection, parts to watch and what is not verified:** `ai-files/reports/v2-design-basis-2026-12-24.md`.
@@ -12,7 +12,7 @@ Updated 2026-12-24. The current KiCad schematics are the source of truth. Update
 - **PCB (2026-12-24):** laid out and routed, `DesktopSpeaker-v2-kicad/DesktopSpeaker-v2.kicad_pcb`, 100 x 90 mm, 4 layers, 0 design rule violations, 0 unconnected. Reviewed by three independent reviewers against the data sheets and corrected, then checked again by a fourth and corrected again. The balanced 4.4 mm headphone output is fitted (socket G-Switch GT-3321667P-01). Review list, findings, compromises and what is open: `ai-files/reports/v2-pcb-layout-2026-12-24.md`. Drawn by `generator/pcb/`.
 - **Enclosure (2026-12-24):** first full version, `ai-files/cad/v17/` (`build.py`), 163 x 156 x 82 mm, 0 unintended overlaps, assembly path checked. Report: `ai-files/reports/v2-enclosure-2026-12-24.md`. **Don't print before a real woofer is measured.** The gas vent is an estimate.
 - **Version:** The board itself is **v1.0**: it is the first one to be made, and the number only goes up for a change needed after testing a made board. "v2" in folder names means the second design.
-- **Parts list with shops, prices and stock:** `ai-files/bom/v2/README.md`, made by `generator/bom.py`. **Order files:** `Desktop/JLC order/desktopSpeaker` on the Windows PC, made by `generator/pcb/order.py`. **The owner approved the v1.0 board, in green, on 2026-12-24** and places the order. Not ordered by an agent; the zip must not change.
+- **Parts list with shops, prices and stock:** `ai-files/bom/v2/README.md`, made by `generator/bom.py`. **Order files:** `Desktop/JLC order - on hold/desktopSpeaker` on the Windows PC, made by `generator/pcb/order.py`. **The owner approved the v1.0 board, in green, on 2026-12-24** and places the order. Not ordered by an agent; the zip must not change.
 - **Battery:** quote request for the 4S pack is ready in `ai-files/reports/battery-pack-rfq.md`. The owner sends it.
 - **Firmware (2026-12-24):** first version 0.1 in `firmware/stm32/` (its README has behaviour, limits, build and tests). Charging, power, protection, USB and aux sound, headphones. Tested on the PC only, never on a board. Bluetooth is not written. **First power-up: `ai-files/reports/first-power-up-v1.0.md`**, step by step.
 - **Next:** the owner orders the board and parts, tries real plugs on `ai-files/pcb/v2/plug-fit-print-A4.pdf`, chooses a battery maker, and measures a woofer before the enclosure is printed. Then the first power-up.

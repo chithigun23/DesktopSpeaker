@@ -6,7 +6,7 @@ HOLES = [(4, 4), (96, 4), (16.5, 86), (96, 86)]   # M3
 HOLE_KEEP = 3.3
 FID = [(4, 86), (96.25, 80), (20, 5)]     # 1 mm marks for the assembly machine
 # areas closed to other copper: layers, what is kept out, corners
-KEEPOUT = [dict(l="B", tracks=True, vias=True, pour=False, poly=[(x - .8, y), (x + .8, y), (x + .8, y + 1.25), (x - .8, y + 1.25)]) for x in (39.37, 42.54) for y in (35.8, 44.45)]      # the feet of the debug cable
+KEEPOUT = []
 
 FIXED = {}
 REGION = {}
@@ -65,7 +65,7 @@ fix("C917", 61 - 2.6, 24.4 - 12.85, 0); fix("C919", 61 + 2.6, 24.4 - 12.85, 180)
 fix("C916", 61 - 11.1, 24.4 - 10.3, 180); fix("C918", 61 + 11.1, 24.4 - 10.3, 0)
 fix("C935", 31 - 4.3, 24.4 - 12.85, 180); fix("C936", 31 + 4.3, 24.4 - 12.85, 0)
 
-fix("C925", 42.3, 20.4, 90)      # away from J501: its cable is released with two fingers
+fix("C925", 42.3, 20.4, 90)      # away from J501, so the debug cable goes in easily
 
 # ---- battery path, left edge
 fix("F301", 15.25, 26.4, 270); fix("Q301", 16.1, 39.3, 0); fix("Q302", 21.1, 39.3, 180)

@@ -64,7 +64,7 @@ PCM5102A, 470 ohm and 2.2 nF filter, OPA1688 inverting buffer (gain -1.02), 4.7 
 Battery (8-way), rocker (6-way), small speakers (2-way) and woofer (3-way, middle pin open, so its cable cannot fit a small speaker's plug) are Molex Micro-Fit 3.0, not the default Micro-Lock Plus: that one's crimps are rated 3.0 A at most, and these paths carry up to 6 A over two or three contacts. Board parts 43045-0800, 43045-0600, 43650-0200 and 43650-0300; housings 43025-0800, 43025-0600, 43645-0200 and 43645-0300; crimps 43030-0007. Plus is pin 1 on every speaker plug.
 
 ## Debug connectors
-MCU: TC2030-IDC (legged), because it holds itself on and the cable on the parts list is legged. The radio has no connector of its own: the MCU holds it in download mode and passes USB data through.
+MCU: TC2050-IDC-NL (10-pin, legless; the owner's choice of 2026-12-25, one cable for every board, used with an ST-LINK/V2). Pin order of ARM's 10-pin plug and Tag-Connect's TC2050-ARM2010 adapter: 1 +3V3, 2 SWDIO, 3 GND, 4 SWCLK, 5 GND, 6 SWO, 7 BOOT0, 8 open, 9 GND, 10 NRST. Pin 7 is unused by SWD, so it carries BOOT0: joined to pin 1 at power-up it starts ST's USB loader. Pin 8 is open because a debugger may drive it (TDI). The radio has no connector of its own: the MCU holds it in download mode and passes USB data through.
 
 ## Parts to watch
 | Part | Status, 2026-12-24 |

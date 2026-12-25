@@ -55,7 +55,7 @@ For the first power-up add `-DBENCH_CHARGE=0` (no charging) and `-DBENCH_AMPS=0`
 
 ## Load, and see the log
 
-With a Pico 2 as debugger (`debugprobe`) on the TC2030 plug:
+With an ST-LINK/V2 on the TC2050 pads (wiring: first power-up list):
 
 ```powershell
 probe-rs run --chip STM32H503RB --connect-under-reset firmware/stm32/build/speaker.elf

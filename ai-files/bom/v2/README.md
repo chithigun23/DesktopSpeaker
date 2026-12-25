@@ -21,8 +21,8 @@ All 100 lines are in stock for this quantity. Low ones: SMBJ17CA 110, LM27762DSS
 | Dayton Audio ND65-4, front drivers | 2 | Parts Express 290-204 (USA), USD 23.98 each | 74 | 395 |
 | Tang Band W3-2052SC, woofer | 1 | Parts Express 299-572 (USA), USD 29.98 | 46 | In stock 24 December, but marked "BUYOUT", so it may not come back. Second choice below |
 | 4S battery pack | 1 | Made to order, see `../../reports/battery-pack-rfq.md` | no quote yet | |
-| Tag-Connect TC2030-IDC cable, **with legs** | 1 | tag-connect.com, USD 43 | 66 | Digi-Key 0 on 24 December (69.54, 8 weeks) |
-| Raspberry Pi Pico 2, as the debugger | 1 | Already in the motor controller's Mouser order: share it | 0 | |
+| Tag-Connect TC2050-IDC-NL cable, legless | 1 | Shared with the other boards, on their list | 0 | |
+| ST-LINK/V2, as the debugger | 1 | Already owned | 0 | |
 | Ready-crimped Micro-Fit wires, 20 AWG, 300 mm (instead of a crimp tool) | 8 + 8 | Mouser, Molex 214761-2114 red and 214761-1114 black | 28 | 1,381 and 1,862 |
 | Wire, 20 AWG and 24 AWG | about 2 m each | Any | open | |
 | Screws, inserts, foam, knob, light pipe, feet | | Quantities in `../../reports/v2-enclosure-2026-12-24.md` | open | |

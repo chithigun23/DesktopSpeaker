@@ -7,8 +7,20 @@ Do the steps in order. Write down each reading. **If a reading is outside its li
 ## What you need
 
 - Bench supply, 0 to 20 V, with a current limit. Multimeter. Oscilloscope if you have one.
-- Pico 2 with Raspberry Pi's `debugprobe` program on it, and the legged TC2030 cable. Wire the cable to the Pico: SWCLK (pin 4) to GP2, SWDIO (pin 2) to GP3, NRST (pin 3) to GP1, ground (pin 5) to GND. **Don't connect the board's 3.3 V pin to the Pico.**
-  - **Without the TC2030 cable:** solder four thin wires to the bare pads of J501 instead (pads 2, 3, 4 and 5), and glue them down so they can't tear a pad. The Pico pins, the log and every step below stay the same.
+- ST-LINK/V2 and the TC2050-IDC-NL cable. The cable has no legs: use Tag-Connect's clip, or hold it on by hand. Either Tag-Connect's TC2050-ARM2010 adapter, or six jumper wires:
+
+| TC2050 cable, J501 | Signal | ST-LINK/V2, 20-pin plug |
+|---|---|---|
+| 1 | +3V3 | 1 (it only measures the voltage) |
+| 2 | SWDIO | 7 |
+| 3 | ground | 8 |
+| 4 | SWCLK | 9 |
+| 6 | SWO | 13 |
+| 10 | NRST | 15 |
+
+  - With the adapter: bridge its pin 5 to **GND**, never to +5V (pin 5 is ground on this board), and leave TRST open.
+  - **Small USB-stick copies of the ST-LINK/V2 have a 10-pin plug with another order.** Never push the cable straight on. Go by the names printed on it: SWDIO, SWCLK, GND and RST. **Leave its 3.3 V and 5 V pins open**, because they put power out.
+  - Update the ST-LINK with STM32CubeProgrammer first. One has worked with this chip's sister (STM32H523) before.
 - Three 4 to 8 ohm, 25 W resistors as dummy loudspeakers. Real loudspeakers come last.
 - The battery cable (8-way) with bare ends, a 10 k resistor joined between its pins 6 and 7, and the rocker with its cable.
 - A plain 5 V USB charger, a USB-C charger of 45 W or more, a computer.
@@ -52,7 +64,7 @@ Loudspeakers off, USB unplugged. Bench supply to J301 (plus and minus as above):
 
 Build the bench version (commands in `firmware/stm32/README.md`): `-DBENCH_CHARGE=0 -DBENCH_AMPS=0`. In this version the light blinks red when the speaker is on, because the amplifiers are off.
 
-1. Supply 15.0 V, limit 0.3 A. Rocker on. Clip the TC2030 cable on, then load. The log starts with `speaker firmware`, and must say `crystal 1`.
+1. Supply 15.0 V, limit 0.3 A. Rocker on. Clip the TC2050 cable on, then load. The log starts with `speaker firmware`, and must say `crystal 1`.
 2. A status report comes every 5 s while the debugger is connected. Compare:
 
 | Line | Should be |
@@ -129,9 +141,9 @@ Sleep current, input current at 5 V, charge current and stop voltage, 4.4 mm soc
 
 ST's own loader is built into the MCU and works on its USB pins (AN2606, section 57). It loads a program, but shows no log, so this list can't be followed with it alone. Use it to update a tested board, or to rescue one whose firmware hangs.
 
-1. Battery and bench supply disconnected, everything unplugged.
-2. Join R501 pad 1 (BOOT0, the end nearer C508) to C508 pad 1 (+3V3, the end further from R501) with a short **insulated** wire. They are 2.3 mm apart, and C508's ground end lies between them: check with a meter that +3V3 isn't shorted to ground.
-3. Plug into the computer. It should find a new ST DFU device. Load `speaker.elf` with STM32CubeProgrammer, connection USB.
-4. Unplug, take the wire off, plug in again.
+1. Battery and bench supply disconnected, everything unplugged, no debugger on the cable.
+2. TC2050 cable on J501. At its free end, join pin 7 (BOOT0) to pin 1 (+3V3) with a jumper wire. Pins 3 and 5 between them are ground: don't touch them.
+3. Plug USB into the computer. It should find a new ST DFU device. Load `speaker.elf` with STM32CubeProgrammer, connection USB.
+4. Unplug, take the jumper off, plug in again.
 
 The radio (ESP32) has no plug of its own. The MCU can hold it in its loader and pass the data through, but that part of the firmware isn't written yet.

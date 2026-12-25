@@ -19,7 +19,7 @@ Board: `DesktopSpeaker-v2-kicad/DesktopSpeaker-v2.kicad_pcb`, revision 1.0. The 
 | Copper against current | Solved on the real copper, table below. Away from chip pins the areas meet IPC-2221 at 10 C rise, or are close and only millimetres long. Next to the pins the copper is narrower than the rule, because the pins are 0.2 mm wide |
 | Size | Set by the plugs along all four edges and by one-sided assembly. It also stays inside 100 x 100 mm, the cheapest size step at JLC (five boards are about A$41 in green, the chosen colour) |
 | Mounting holes | M3. Three are 4 mm in from the corners. The fourth is at (16.5, 86), so that it is 15 mm from the antenna. Checked against the v2 enclosure model (`v2-enclosure-2026-12-24.md`) |
-| Ground | The inner ground layer is one piece, 1001 vias in all. 9 slivers on top, 0.6 mm2 or less, have no via of their own but join the ground copper. One I2S line crosses the SYS area, for 0.4 mm |
+| Ground | The inner ground layer is one piece, 1006 vias in all. 12 slivers on top, 1 mm2 or less, have no via of their own but join the ground copper. One I2S line crosses the SYS area, for 0.4 mm |
 | Finish | Logo and v1.0 at the right edge. Every chip, plug, coil and transistor has its number on the board. About 130 small resistors and capacitors have no room for one: use the assembly drawing |
 
 ## Current
@@ -36,7 +36,7 @@ Solved with `generator/pcb/current.py` on the filled board, worst-case current.
 | Charger to both amplifiers together | 6 | 48 mV | 0.29 W |
 | USB socket to PD chip, PD chip to charger | 3 | 14 and 22 mV | 0.11 W |
 | Amplifiers to coils to speakers | 3 to 4 | under 9 mV each | under 0.03 W each |
-| 3.3 V to the radio | 0.5 | 42 mV | 0.02 W |
+| 3.3 V to the radio | 0.5 | 57 mV | 0.03 W |
 
 The busiest vias carry 0.98 A (SYS, both amplifiers at 3 A), 0.80 A (USB) and 0.67 A (charger ground pin). An earlier version of this report gave 0.80 A as the highest, which was wrong: it left out the ground pins. The radio's 3.3 V passes through single vias at 0.5 A.
 
@@ -47,7 +47,7 @@ In `DesktopSpeaker-v2.kicad_dru`, each limited to one part's own pads:
 Outlines of plugs that reach past the board edge are ignored. Pads of the side button were trimmed by up to 0.13 mm to keep 0.2 mm from its peg holes.
 
 ## Known compromises
-- **Audio data lines** run closer than the 0.6 mm rule in places, 3 to 15 mm per pair. They are slow (about 3 MHz bit clock) and have ground under them. The lines the MCU drives have a series resistor; the two data lines back to it (`I2S1_SDI`, `I2S2_SDI`) have none. The longest, the radio and woofer lines, are about 90 mm with 8 to 12 vias. Look at them with a scope on the first board, and set the MCU pins to low or medium speed.
+- **Audio data lines** run closer than the 0.6 mm rule in places, 3 to 15 mm per pair. They are slow (about 3 MHz bit clock) and have ground under them. The lines the MCU drives have a series resistor; the two data lines back to it (`I2S1_SDI`, `I2S2_SDI`) have none. The longest, the radio and woofer lines, are about 90 mm with 7 to 10 vias. Look at them with a scope on the first board, and set the MCU pins to low or medium speed.
 - **Aux converter:** the word clock `I2S2_WS` passes near the converter, with a strip of ground between it and the two analogue input pins. Still listen for a tone on a silent aux input.
 - **Charger setting pins** (PROG, ILIM, battery sense) pass 0.15 to 1.0 mm from switching copper, nearest at the pins themselves, against the 1 mm rule. The pins are neighbours on the chip.
 - **Headphone clamp** sits after the relay contact, about 6 mm from the socket. The clamp for the USB CC lines (D102) is on short branches.
@@ -96,6 +96,20 @@ Left as they are: a 0.14 mm neck in the woofer amplifier's two boot capacitor li
 
 The crystal and Micro-Fit footprints have now been compared with the makers' own drawings and match. The fuse is now 10 A, because a 7 A one has too little margin when warm.
 
+## Debug connector changed to TC2050 (2026-12-25)
+The owner asked for one debug cable for every board. J501 is now KiCad's `Tag-Connect_TC2050-IDC-NL` footprint (10 pins, no legs), in the place of the 6-pin one. No other part moved, and the board is the same size. Pin list and reasons: `v2-design-basis-2026-12-24.md`. The four big holes for the old cable's legs are gone.
+
+| Checked | Result |
+|---|---|
+| Design rules, schematic | 0 violations, 0 unconnected, 0 differences. 0 ERC messages |
+| Tag-Connect's drawing (TC2050-IDC-NL) | No track, via or copper between the two pad rows. Other tracks and vias are 0.5 mm or more from every pad; only the ground area comes closer, under the solder mask. No solder paste on the pads |
+| Room for the plug | The plug gets 12.4 mm wide 6.35 mm above the board, and there reaches 0.4 mm over C303. C303 is 6.1 mm high at most (Panasonic: 5.8 +/- 0.3), so it fits under. **Don't replace C303 with a taller capacitor** |
+| Current | High-current paths the same within 0.5 mV. The radio's 3.3 V now drops 57 mV instead of 42 mV at 0.5 A, which is fine |
+| Audio data lines | Bus 2 word clock 82 mm instead of 114 mm. Others about the same |
+| Parts, stencil, positions | Unchanged |
+
+This change was checked with the tools above and by eye, not by an independent reviewer.
+
 ## Changes to the schematic during layout
 - The two audio buses swapped amplifiers: woofer amplifier now on I2S1 with the radio, left/right amplifier on I2S2 with the aux converter. Shorter lines, same function.
 - The two headphone-detect inputs swapped MCU pins.
@@ -105,7 +119,7 @@ The crystal and Micro-Fit footprints have now been compared with the makers' own
 
 ## Before ordering
 1. Try the real plugs on the full-size print: `ai-files/pcb/v2/plug-fit-print-A4.pdf`.
-2. Done: the owner approved the order files in `Desktop/JLC order/desktopSpeaker` on 2026-12-24 (v1.0, green). The owner places the order.
+2. The owner approved the board on 2026-12-24 (v1.0, green), then asked for the TC2050 debug pads. The order files, in `Desktop/JLC order - on hold/desktopSpeaker`, have them since 2026-12-25. On hold: don't order.
 
 ## How it is made
 `generator/pcb/`: `spec.py` (outline and fixed parts), `placement.json` (all positions), `copper.py` (power areas), `route.py` (router), `all.sh OUTFOLDER` (stitch, build, design rules). `audit.py` and `current.py` check what KiCad does not. A change made by hand in KiCad is lost at the next build.

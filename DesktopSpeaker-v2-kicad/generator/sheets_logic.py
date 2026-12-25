@@ -55,12 +55,18 @@ def _(s):
     s.tag("VCAP2", 18, 39, 22); s.v("C", "2.2uF 10V", 22, 39, "VCAP2", "GND", gnd=True, fp=C0603, note="X7R, at pin 62")
 
     s.text(8, 47.4, "Programming and debug", 1.6, True)
-    j = s.sym("Connector:Conn_ARM_SWD_TagConnect_TC2030", "J", "TC2030-IDC", 14, 55, fp="Connector:Tag-Connect_TC2030-IDC-FP_2x03_P1.27mm_Vertical", mpn="none (pads only)",
-              note="Legged version: it holds itself on, and the cable already on the parts list is legged", rp=(14, 59, "left"), vp=(14, 59.8, "left"))
-    pins(s, j, P3V3=1, SWDIO=2, NRST=3, SWCLK=4, GND=5, SWO=6)
-    pwr(s, "+3V3", 13, 51); s.gnd(13, 59)
-    for n, p in (("NRST", 3), ("SWCLK", 4), ("SWDIO", 2), ("SWO", 6)):
-        x, y = j.p(p); s.tag(n, x + 4, y, x)
+    j = s.sym("Connector:TC2050", "J", "TC2050-IDC-NL", 18, 55, fp="Connector:Tag-Connect_TC2050-IDC-NL_2x05_P1.27mm_Vertical", mpn="none (pads only)",
+              note="Chithi's choice: one cable for every board. Legless, so it needs the cable's clip or a hand. Pin order of ARM's 10-pin plug and of Tag-Connect's TC2050-ARM2010 adapter, so a 20-pin ST-LINK/V2 fits through that adapter",
+              rp=(15.6, 59.9, "left"), vp=(15.6, 60.7, "left"))
+    pins(s, j, P3V3=1, SWDIO=2, GND=(3, 5, 9), SWCLK=4, SWO=6, BOOT0=7, NRST=10)
+    s.nc(j, 8)   # TDI in that order: a debugger may drive it, and SWD does not use it
+    x, y = j.p(1); s.w((x, y), (x - 2, y)); pwr(s, "+3V3", x - 2, y)
+    for p, r in ((3, False), (5, False), (9, True)):
+        s.gnd_side(*j.p(p), right=r)
+    for n, p, d in (("SWDIO", 2, -5), ("SWCLK", 4, -5), ("SWO", 6, 5), ("BOOT0", 7, 5), ("NRST", 10, 5)):
+        x, y = j.p(p); s.tag(n, x + d, y, x)
+    s.text(8, 63, "Loading over USB: join pins 1 and 7 of the cable while plugging in USB. The MCU then starts ST's own USB loader.\n"
+                  "Pin 1 only tells the debugger the supply voltage. Leave it open if the debugger puts out 3.3 V there.")
 
     s.text(116, 47.4, "Series resistors, at the MCU", 1.6, True)
     for i, n in enumerate(SERIES):
