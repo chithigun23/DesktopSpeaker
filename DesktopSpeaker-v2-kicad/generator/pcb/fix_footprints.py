@@ -1,8 +1,12 @@
 """Changes to footprints in lib/DS2.pretty after the layout review, 2026-12-24. Safe to run again.
 - TAS5825M: thermal pad paste cut out round the 13 vias that copper.py puts there (EPVIAS)
 - TPS25730D: pads 20 and 23 are 1.1 instead of 1.2 mm long, so 0.225 mm apart (JLC wants 0.15)
+- TPS25730D: drain pad (40) paste in four strips, clear of its three open vias
+- ESP32-WROOM-32E: the vias under it are covered on both sides, so no solder runs into them, and the mask has no closed rings (JLC reads those as a board edge)
+- Micro-Lock Plus: paste 0.15 mm past the pads all round. Molex asks for a 0.15 mm stencil, ours is 0.10 for the small chips
+- 505575-0771 (microphone, not fitted): no paste
 - PJ-307: 1.0 mm holes for its 0.8 mm pegs
-- GT-3321667P-01: the 4.4 mm socket, from G-Switch's drawing C-GT03321667P-01 A0 (nose to +x, origin on the axis at the front face of the body)"""
+- PJ-4R001A-5NGD01: the 4.4 mm socket, from G-Switch's drawing PJ-4R001A-5NGD01 A0, 2025-07-18 (nose to +x, origin on the axis at the front face of the body)"""
 import sys
 from pathlib import Path
 from shapely.geometry import Point, box
@@ -41,6 +45,37 @@ def pd(t):
     return t
 
 
+def drain(t):
+    n = [p for p in t if isp(p) and p[1] == '""' and float(get(p, "at")[1]) > 1]; t = [p for p in t if not any(p is q for q in n)]
+    for x in (1.07, 2.05):
+        for y in (-.65, .65):
+            t.append(["pad", '""', "smd", "roundrect", ["at", str(x), str(y)], ["size", ".48", "1.1"], ["layers", '"F.Paste"'], ["roundrect_rratio", "0.2"]])
+    return t
+
+
+def radio(t):
+    for p in t:
+        if isp(p) and p[2] == "thru_hole":
+            get(p, "layers")[1:] = ['"*.Cu"']
+    return t
+
+
+def plug(t):
+    for p in t:
+        if isp(p):
+            q = get(p, "solder_paste_margin")
+            if q: p.remove(q)
+            p.append(["solder_paste_margin", "0.15"])
+    return t
+
+
+def bare(t):
+    for p in t:
+        if isp(p):
+            get(p, "layers")[1:] = ['"F.Cu"', '"F.Mask"']
+    return t
+
+
 def jack(t):
     for p in t:
         if isp(p) and p[2] == "np_thru_hole":
@@ -49,24 +84,24 @@ def jack(t):
 
 
 def jack44():
-    """top view of the drawing turned by 180 degrees. Slots 1.4 x 0.5 in pads 1.9 x 1.0, pegs 1.2.
-    The pins are 0.8 mm long, half the board: so there is paste on top, and more solder goes into the slots from below"""
-    n = "Jack_4.4mm_G-Switch_GT-3321667P-01"
-    P = [(1, 2.6, 3.25), (3, 5.3, 3.25), (5, 8, 3.25), (2, 3.1, -3.25), (4, 5.8, -3.25), (6, 8.5, -3.25), (11, 11.75, 4.05), (11, 11.75, -4.05), (7, 16.5, 3.45), (10, 16.5, 1.95), (9, 16.5, -1.6), (8, 16.5, -3.45)]
-    o = [f'(footprint "{n}"', '(version 20260206)', '(generator "fix_footprints")', '(layer "F.Cu")', '(descr "4.4 mm 5-pole headphone socket, G-Switch GT-3321667P-01, right angle, through hole")', '(attr through_hole)']
+    """top view of the drawing, nose to the right. Slots 1.5 x 0.6 in pads 2.0 x 1.1, as the drawing asks. The pins are 2.1 mm long, so they come out under the board"""
+    n = "Jack_4.4mm_G-Switch_PJ-4R001A-5NGD01"
+    P = [(i + 1, x, 3.45, 0) for i, x in enumerate((1.6, 4.3, 7, 9.7))] + [(i + 5, x, -3.45, 0) for i, x in enumerate((1.6, 4.3, 7, 9.7))] + [(9, 13.75, 4.25, 0), (10, 13.75, -4.25, 0), (11, 17.5, -2.4, 1), (12, 17.5, 2.4, 1)]
+    o = [f'(footprint "{n}"', '(version 20260206)', '(generator "fix_footprints")', '(layer "F.Cu")', '(descr "4.4 mm 5-pole headphone socket, G-Switch PJ-4R001A-5NGD01, right angle, through hole")', '(attr through_hole)']
     for k, v, y, l in (("Reference", "REF**", -5.6, "F.SilkS"), ("Value", n, 5.6, "F.Fab")):
         o.append(f'(property "{k}" "{v}" (at -8.5 {y} 0) (layer "{l}") (effects (font (size 1 1) (thickness 0.15))))')
     rect = lambda x0, y0, x1, y1, l, w: o.append(f'(fp_rect (start {x0} {y0}) (end {x1} {y1}) (stroke (width {w}) (type solid)) (fill no) (layer "{l}"))')
-    rect(-17, -4.15, 0, 4.15, "F.Fab", .1); rect(0, -3.25, 3.5, 3.25, "F.Fab", .1); rect(-17.7, -4.6, 3.75, 4.6, "F.CrtYd", .05)
+    rect(-18.7, -4.15, 0, 4.15, "F.Fab", .1); rect(-16.2, -4.95, -11.2, 4.95, "F.Fab", .1); rect(0, -3.25, 3.5, 3.25, "F.Fab", .1); rect(-19, -5.2, 3.75, 5.2, "F.CrtYd", .05)
     for y in (-4.3, 4.3):
-        for a, b in ((-10.4, -.35), (-15.3, -13.1)):
+        for a, b in ((-11, -.35), (-18.8, -16.4)):
             o.append(f'(fp_line (start {a} {y}) (end {b} {y}) (stroke (width 0.12) (type solid)) (layer "F.SilkS"))')
-    for k, x, y in P:
-        o.append(f'(pad "{k}" thru_hole oval (at {-x} {y}) (size 1.9 1) (drill oval 1.4 0.5) (layers "*.Cu" "*.Mask" "F.Paste"))')
-    for x, y in ((6, 0), (13.5, 1.65)):
-        o.append(f'(pad "" np_thru_hole circle (at {-x} {y}) (size 1.2 1.2) (drill 1.2) (layers "*.Cu" "*.Mask"))')
+    for k, x, y, up in P:
+        s = ("1.1 2", "0.6 1.5") if up else ("2 1.1", "1.5 0.6")
+        o.append(f'(pad "{k}" thru_hole oval (at {-x} {y}) (size {s[0]}) (drill oval {s[1]}) (layers "*.Cu" "*.Mask"))')
     (L / f"{n}.kicad_mod").write_text("\n\t".join(o) + "\n)\n", encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":
-    edit("TAS5825MRHBR", tas); edit("Texas_REF0038A_WQFN-38-2EP_6x4mm_P0.4_Drill0.3", pd); edit("PJ-307", jack); jack44()
+    edit("TAS5825MRHBR", tas); edit("Texas_REF0038A_WQFN-38-2EP_6x4mm_P0.4_Drill0.3", lambda t: drain(pd(t))); edit("PJ-307", jack); jack44(); edit("ESP32-WROOM-32E_Drill0.3", radio)
+    for f in L.glob("Molex_Micro-Lock_Plus_*"):
+        edit(f.stem, bare if "505575-0771" in f.stem else plug)

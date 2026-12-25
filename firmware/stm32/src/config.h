@@ -52,6 +52,7 @@
 
 // ---- headphones ----
 #define HP_35_LIMIT_DB     (-4.0f) // 3.5 mm socket: 32 ohm headphones run the buffer out of current above this
+#define HP_BAL_LIMIT_DB    (-9.0f) // 4.4 mm socket: two buffers share each side, so 32 ohm headphones look like 16 to each of them. Calculated, 50 mA a buffer
 #define HP_SETTLE_MS       500     // supplies and DAC settle before the relay closes
 // The 4.4 mm socket's switch: does the pin go high (1) or low (0) with a plug in? -1: not known yet, socket stays off.
 // Find it with the bench checklist, then set it here.

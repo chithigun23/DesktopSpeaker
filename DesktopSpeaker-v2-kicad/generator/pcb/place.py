@@ -17,9 +17,9 @@ for n, i in nid.items():
 idx, first = {}, {}
 for i, (r, v) in enumerate(p.items()):
     idx[r] = i
-    fx = spec.FIXED.get(r) or (old.get(r) if only and not re.fullmatch(only, r) else None); x, y, a = fx or (not only and old.get(r)) or (-999, -999, 0)
+    fx = spec.FIXED.get(r) or (old.get(r) if only and not re.fullmatch(only, r) else None); x, y, a = fx or ((keep or not only) and old.get(r)) or (-999, -999, 0)
     R = (-50, -50, 200, 200) if fx else spec.REGION[r]
-    gap = spec.GAP.get(r, .2 if len(v["pads"]) <= 2 else .5)
+    gap = spec.GAP.get(r, spec.SMALL if len(v["pads"]) <= 2 else .5)
     L.append(f"P {r} {int(bool(fx))} {x} {y} {int(a) // 90} {gap} {' '.join(map(str, v['box']))} {' '.join(map(str, R))} {len(v['pads'])} " + " ".join(f"{t[1]} {t[2]} {nid.get(t[3], -1)}" for t in v["pads"]))
     for j, t in enumerate(v["pads"]):
         first.setdefault((r, t[0]), j)
@@ -27,7 +27,7 @@ for a, b, w in spec.NEAR:
     (ra, pa), (rb, pb) = a.split("."), b.split(".")
     L.append(f"N {idx[ra]} {first[ra, pa]} {idx[rb]} {first[rb, pb]} {w}")
 (tmp / "in.txt").write_text("\n".join(L))
-runs = [subprocess.Popen([str(exe), str(tmp / "in.txt"), str(s), secs, "2" if keep else "40"], stdout=subprocess.PIPE, text=True) for s in range(1, 7)]
+runs = [subprocess.Popen([str(exe), str(tmp / "in.txt"), str(s), secs, next((a[2:] for a in sys.argv if a.startswith("t=")), "6" if keep else "40")], stdout=subprocess.PIPE, text=True) for s in range(1, 7)]
 best = None
 for q in runs:
     o = q.communicate()[0].splitlines(); s = o[0].split(); print(" ".join(s[:5]), s[5:][:14])

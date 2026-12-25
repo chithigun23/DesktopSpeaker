@@ -60,8 +60,8 @@ def load():
         walk(fr.Value(i), TopLoc_Location())
     # an unfinished board must not pass the checks by being empty
     near = lambda x, y: any(abs((r[1] + r[2]) / 2 - x) < 8 and abs((r[3] + r[4]) / 2 - y) < 8 and r[6] > 4 and '_PCB' not in r[0] for r in out)
-    missing = [n for n, x, y in (('6.35 mm socket', 92.3, 49), ('4.4 mm socket', 93, 35.9), ('3.5 mm socket', 96.5, 63.9), ('aux socket', 85.6, 86.5), ('USB-C', 31, 87), ('encoder', 87.3, 14.7), ('battery header', 5, 17.7), ('rocker header', 5, 33.7),
-               ('J903', 31, 5), ('J901', 53.5, 5), ('J902', 68.5, 5)) if not near(x, y)]
+    missing = [n for n, x, y in (('6.35 mm socket', 92.3, 49), ('4.4 mm socket', 93, 35.2), ('3.5 mm socket', 96.5, 63.9), ('aux socket', 85.6, 86.5), ('USB-C', 31, 87), ('encoder', 87.3, 14.7), ('battery header', 5, 19.1), ('rocker header', 12.3, 38.9),
+               ('expansion header', 41, 9.2), ('J8', 29.2, 5), ('J6', 53.5, 5), ('J7', 68.5, 5)) if not near(x, y)]
     if missing or not any('_PCB' in r[0] for r in out) or len(out) < 200:
         raise RuntimeError('the exported board is not complete (%d parts, missing: %s). Is it being edited?' % (len(out), missing))
     return out

@@ -290,6 +290,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "e90c1cd1-01b8-5291-a277-8de510049d9c")
+		(solder_paste_margin 0.15)
 	)
 	(pad "2" smd roundrect
 		(at -1 -1.25)
@@ -297,6 +298,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "804abe0f-c719-5fcd-a119-44a85d37085a")
+		(solder_paste_margin 0.15)
 	)
 	(pad "3" smd roundrect
 		(at 1 -1.25)
@@ -304,6 +306,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "01a58992-af25-5893-af7e-304da435d4c3")
+		(solder_paste_margin 0.15)
 	)
 	(pad "4" smd roundrect
 		(at 3 -1.25)
@@ -311,6 +314,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "a2924dd1-3c08-5d2c-8e23-807a4a561c2d")
+		(solder_paste_margin 0.15)
 	)
 	(pad "MP" smd roundrect
 		(at -5.4 2.9)
@@ -318,6 +322,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.15)
 		(uuid "c3ff3d63-4df1-5085-890f-68c8d1a25da2")
+		(solder_paste_margin 0.15)
 	)
 	(pad "MP" smd roundrect
 		(at 5.4 2.9)
@@ -325,6 +330,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.15)
 		(uuid "dddf297e-aedc-5ece-bb3e-0eabfb456cbf")
+		(solder_paste_margin 0.15)
 	)
 	(zone
 		(layer "F.Cu")
@@ -353,13 +359,23 @@
 		)
 		(polygon
 			(pts
-				(xy 6.3 0.05) (xy 6.3 0.95) (xy 4.45 0.95) (xy 4.45 4.85) (xy 6.3 4.85) (xy 6.3 8.1) (xy -6.3 8.1)
-				(xy -6.3 4.85) (xy -4.45 4.85) (xy -4.45 0.95) (xy -6.3 0.95) (xy -6.3 0.05)
+				(xy 6.3 0.05)
+				(xy 6.3 0.95)
+				(xy 4.45 0.95)
+				(xy 4.45 4.85)
+				(xy 6.3 4.85)
+				(xy 6.3 8.1)
+				(xy -6.3 8.1)
+				(xy -6.3 4.85)
+				(xy -4.45 4.85)
+				(xy -4.45 0.95)
+				(xy -6.3 0.95)
+				(xy -6.3 0.05)
 			)
 		)
 	)
 	(embedded_fonts no)
-	(model "${MY_KICAD_LIB}/3dmodels/Molex.3dshapes/Molex_Micro-Lock_Plus_505578-0471_1x04-1MP_P2.00mm_Horizontal.stpZ"
+	(model "${KIPRJMOD}/lib/3d/Molex_Micro-Lock_Plus_505578-0471_1x04-1MP_P2.00mm_Horizontal.stpZ"
 		(offset
 			(xyz 0 0 0)
 		)

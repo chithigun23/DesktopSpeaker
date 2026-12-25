@@ -58,10 +58,27 @@ All MCU pin functions were checked against table 10 of the STM32H503 data sheet.
 ## Headphones (HD 660S2)
 PCM5102A, 470 ohm and 2.2 nF filter, OPA1688 inverting buffer (gain -1.02), 4.7 ohm, relay, then a 6.35 mm socket (NRJ6HF-1-AU) and the 3.5 mm socket in parallel. 2.1 V RMS into 300 ohm. The buffer inverts so that its inputs stay at 0 V: they only work up to 2 V below the positive supply, and a normal follower would pass that near full volume. Firmware inverts the data to match. With 32 ohm headphones the buffer runs out of current about 4 dB below full scale (about 50 mW), so firmware needs a low-impedance limit. 
 
-**Balanced 4.4 mm output (fitted since the afternoon of 2026-12-24).** A second OPA1688 (U1004) inverts both channels, so the headphones see twice the voltage: about 4 V RMS into 300 ohm, or 55 mW, against 15 mW from the single-ended sockets. It has its own relay (K1002) and a socket on the board: G-Switch GT-3321667P-01, LCSC C2762984, about A$11. The whole addition is about A$17 to 20 of parts. It was going to be left off because no normal shop seemed to have a socket, but LCSC has this one. The socket's pins are only 0.8 mm long, shorter than the board is thick, so it is soldered with paste from the top and then topped up through the slots from below. Use one headphone socket at a time.
+**Balanced 4.4 mm output (fitted since the afternoon of 2026-12-24).** A second OPA1688 (U15) inverts both channels, so the headphones see twice the voltage: about 4 V RMS into 300 ohm, or 55 mW, against 15 mW from the single-ended sockets. It has its own relay (K2) and a socket on the board: **PJ-4R001A-5NGD01**, LCSC C56143704, A$2.80. It replaced the G-Switch GT-3321667P-01 (A$11.25) on 2026-12-25: a quarter of the price, and its pins are 2.1 mm long, so they reach through the 1.6 mm board and solder normally from below. The old one's were 0.8 mm. Not checked on a real part yet: the switch contact that senses a plug. Use one headphone socket at a time.
 
 ## Plugs
-Battery (8-way), rocker (6-way), small speakers (2-way) and woofer (3-way, middle pin open, so its cable cannot fit a small speaker's plug) are Molex Micro-Fit 3.0, not the default Micro-Lock Plus: that one's crimps are rated 3.0 A at most, and these paths carry up to 6 A over two or three contacts. Board parts 43045-0800, 43045-0600, 43650-0200 and 43650-0300; housings 43025-0800, 43025-0600, 43645-0200 and 43645-0300; crimps 43030-0007. Plus is pin 1 on every speaker plug.
+All cable plugs are **Molex Micro-Lock Plus 2.0 mm** since 2026-12-25, the default for every project (before: Micro-Fit 3.0). The crimps are rated 3.0 A at most, so currents are shared over two or three contacts, 2.0 A each at most. Use **22 AWG, not thinner**, for battery, rocker and speakers: a search summary of Molex's tin specification gives 2.0 A for 24 AWG, which leaves no margin (I could not open that document). The wires that share a current must be the same length.
+
+| Plug | Board part | Cable housing | Pins |
+|---|---|---|---|
+| J2 battery, 9-way | 505578-0971 | 505570-0901 | 1, 2, 3 plus; 4 empty; 5, 6, 7 minus; 8, 9 thermistor |
+| J3 rocker, 8-way, upright | 505575-0871 | 505570-0801 | 1, 2, 3 to 4, 5, 6 battery current; 7 to 8 signal |
+| J6, J7 small speakers, 4-way | 505578-0471 | 505570-0401 | 1, 2 minus; 3, 4 plus |
+| J8 woofer, 5-way | 505578-0571 | 505570-0501 | 1, 2 minus; 3 empty; 4, 5 plus |
+| J12 expansion, 6-way, upright | 505575-0671 | 505570-0601 | 1 data, 2 +3.3 V, 3 ground, 4 clock, 5 interrupt, 6 +5 V |
+| J13 microphone, 7-way, upright, **not fitted** | 505575-0771 | 505570-0701 | 1 +3.3 V, 2 ground, 3 clock, 4 ground, 5 word select, 6 data, 7 ground |
+
+Crimps: 505572-1000 for all. Every plug on the board has a different number of ways, except the two small speakers, so no cable fits the wrong one. The rocker's plug is upright and inland because at the board edge its wires came 9 mm from the radio's antenna, and Espressif asks for 15.
+
+- **Expansion (J12):** an I2C bus with an interrupt line to the MCU (PB4), for later add-ons such as a display, a remote receiver or a light sensor. +3.3 V is always on, +5 V only while the speaker is on. It shares the bus with the charger and the amplifiers, with 100 ohm (R99, R100) in between.
+  - **Data, clock and interrupt must run on 3.3 V, on a chip powered from pin 2.** Many ready-made 5 V boards pull the bus up to 5 V, which is more than the amplifiers allow. A chip powered only from pin 6 pulls the bus down while +5 V is off, and then the speaker can't start from the battery. Use +5 V only for loads such as a backlight, or add a level shifter that lets go of the bus when it is off.
+  - An add-on must not use the addresses 0x4C, 0x4D and 0x6B.
+  - Supply and ground lie between data and clock, as the I2C specification asks for cables over 10 cm.
+- **Microphone (J13):** for hands-free calls, if wanted later. Only the plug is left off; its series resistors (R97, R98) and capacitor (C148) are on the board. It goes to the radio, which handles the calls (IO32 clock, IO33 word select, IO35 data). The microphone itself needs its own small board with a digital (I2S) microphone, which is not designed yet. Put a 100k pull-down on its data line there: IO35 has no pull resistor of its own.
 
 ## Debug connectors
 MCU: TC2050-IDC-NL (10-pin, legless; the owner's choice of 2026-12-25, one cable for every board, used with an ST-LINK/V2). Pin order of ARM's 10-pin plug and Tag-Connect's TC2050-ARM2010 adapter: 1 +3V3, 2 SWDIO, 3 GND, 4 SWCLK, 5 GND, 6 SWO, 7 BOOT0, 8 open, 9 GND, 10 NRST. Pin 7 is unused by SWD, so it carries BOOT0: joined to pin 1 at power-up it starts ST's USB loader. Pin 8 is open because a debugger may drive it (TDI). The radio has no connector of its own: the MCU holds it in download mode and passes USB data through.
@@ -76,7 +93,7 @@ MCU: TC2050-IDC-NL (10-pin, legless; the owner's choice of 2026-12-25, one cable
 | 1977066-1 button | 0 at Mouser. 1,679 at LCSC (C2972219, A$1.22) |
 | SRP6060FA-100M (6 amplifier coils) | A$2.57 each. SRP5030TA-100M is A$1.51, due 2027-01-12 |
 | G6K-2F-Y-DC5 mute relay | A$7.13, the dearest small part. Kept, because it stops switch-on thumps reaching the headphones |
-| Rocker switch | Two poles (DPST). Apem MR210C2NBB has no DC rating, so not suitable. NKK JWMW21RA1A: 10 A at 30 V DC, hole 15.4 x 25.0 mm, A$22.01, 443 at Mouser. The contacts need a few mA to stay clean; R304 gives that |
+| Rocker switch | Two poles (DPST). Apem MR210C2NBB has no DC rating, so not suitable. NKK JWMW21RA1A: 10 A at 30 V DC, hole 15.4 x 25.0 mm, A$22.01, 443 at Mouser. The contacts need a few mA to stay clean; R23 gives that |
 
 ## Independent review (2026-12-24)
 Two separate reviewers checked the circuit against the data sheets, one for power and one for audio and logic. They found no wrong pins, straps or dividers. Changed because of them: inverting headphone buffer, slow start, two-pole rocker, the USB-PD data line moved off PB4 (its pull-up after reset would feed the unpowered PD chip), aux filter 1 nF to 330 pF (was -1.3 dB at 20 kHz), two more MCU decoupling capacitors, a relay transistor specified for 3.3 V drive (AO3400A), and protection on the balanced option. These changes were checked by the generator's own checks, but not by a second review.

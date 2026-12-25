@@ -1,5 +1,5 @@
 """Extra ground vias wherever there is room, so the ground areas on all layers are tied together. Adds them to routes.json"""
-import json, sys
+import json, re, sys
 from shapely import STRtree
 from shapely.geometry import LineString, Point, Polygon, box
 import spec
@@ -28,7 +28,7 @@ for v in rt["vias"] + cu["vias"]:
         have.append(tuple(v["c"]))
     else:
         other.append(c.buffer(v["d"] / 2))
-ko = [Polygon(k["poly"]) for k in keeps() if k["vias"] or k["tracks"]] + [Point(h).buffer(3.4) for h in spec.HOLES]
+ko = [Polygon(k["poly"]) for k in keeps() if k["vias"] or k["tracks"]] + [Point(h).buffer(3.4) for h in spec.HOLES] + [Polygon(o).buffer(.35) for p in pads() if p["ref"] == "J4" for o in p["poly"]]      # Tag-Connect: 0.51 mm round the contacts
 TO, TS, TH, TK = STRtree(other), STRtree(smd), STRtree(holes), STRtree(ko)
 near = lambda t, c, r: len(t.query(c, "dwithin", r)) > 0
 if dump:
@@ -55,6 +55,14 @@ if dump:
     json.dump(rt, open(HERE / "routes.json", "w")); print(len(new), "more vias"); sys.exit()
 new = []; st = .2; pts = [(round(1 + i * st, 2), round(1 + j * st, 2)) for i in range(int((spec.W - 2) / st) + 1) for j in range(int((spec.H - 2) / st) + 1)]
 ok = [q for q in pts if not near(TO, Point(q), D / 2 + .2) and not near(TS, Point(q), D / 2 + .03) and not near(TH, Point(q), HO / 2 + .27) and not near(TK, Point(q), D / 2 + .1)]
+# where a fast line changes layer, its return current needs a way through close by
+for v in rt["vias"]:
+    if re.search(r"I2S|USB_D|MIC_|SW(CLK|DIO|O)$", v["net"]):
+        d = lambda q: ((q[0] - v["c"][0]) ** 2 + (q[1] - v["c"][1]) ** 2) ** .5
+        if min(map(d, have)) > 1.2:
+            q = min((q for q in ok if all((q[0] - a) ** 2 + (q[1] - b) ** 2 > .36 for a, b in new)), key=d)
+            if d(q) < min(map(d, have)) - .4:
+                have.append(q); new.append(q)
 for need in (PITCH,):
     for q in ok:
         if all((q[0] - a) ** 2 + (q[1] - b) ** 2 >= need ** 2 for a, b in have):

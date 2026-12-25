@@ -23,7 +23,7 @@ def run(*a):
 tmp = Path(tempfile.mkdtemp())
 run("gerbers", "--subtract-soldermask", "-l", ",".join(LAYERS), "-o", tmp)
 run("drill", "--format", "excellon", "--excellon-separate-th", "--excellon-units", "mm", "--excellon-oval-format", "alternate", "-o", str(tmp) + "/")
-run("pos", "--format", "csv", "--units", "mm", "--side", "front", "-o", OUT / "positions.csv")
+run("pos", "--format", "csv", "--units", "mm", "--side", "front", "--exclude-dnp", "-o", OUT / "positions.csv")
 run("pdf", "--mode-single", "-l", "F.Fab,Edge.Cuts", "--exclude-value", "--crossout-DNP-footprints-on-fab-layers", "--scale", "1.8", "-o", tmp / "asm.pdf")
 d = pymupdf.open(tmp / "asm.pdf"); d[0].insert_text((40, 30), f"Desktop speaker board v{VER}: assembly drawing, parts side", fontsize=12); d.save(OUT / "assembly.pdf"); d.close(); (tmp / "asm.pdf").unlink()
 z = OUT / f"{NAME}_v{VER}_gerbers.zip"; z.unlink(missing_ok=True); got = []

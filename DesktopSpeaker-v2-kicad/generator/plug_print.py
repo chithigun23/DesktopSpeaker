@@ -8,7 +8,7 @@ from reportlab.pdfgen import canvas
 from shapely.geometry import Polygon
 import geom, spec
 c = canvas.Canvas(sys.argv[1], pagesize=A4); PW, PH = A4[0] / mm, A4[1] / mm; X0, Y0 = (PW - spec.W) / 2, 62
-NAMES = dict(J301="J301 battery\n43045-0800", J302="J302 rocker\n43045-0600", J901="J901 left\n43650-0200", J902="J902 right\n43650-0200", J903="J903 woofer\n43650-0300", J1001="J1001 6.35 mm", J1002="J1002 3.5 mm", J1003="J1003 4.4 mm", J801="J801 aux in", J101="J101 USB-C", SW701="SW701 knob", SW702="SW702 power")
+NAMES = dict(J2="J2 battery\n505578-0971", J3="J3 rocker\n505575-0871", J6="J6 left\n505578-0471", J7="J7 right\n505578-0471", J8="J8 woofer\n505578-0571", J12="J12 expansion", J13="J13 microphone", J9="J9 6.35 mm", J10="J10 3.5 mm", J11="J11 4.4 mm", J5="J5 aux in", J1="J1 USB-C", J4="J4 debug", SW1="SW1 volume", SW2="SW2 power")
 P = geom.pads()
 
 
@@ -62,5 +62,5 @@ draw(NAMES, X0, Y0)
 for x, y in spec.HOLES:
     hole(X0 + x, Y0 + y, (3.2, 3.2)); T(X0 + x, Y0 + y - 2.6, "M3", 5)
 T(PW / 2, Y0 - 6, "front of the speaker", 8); T(PW / 2, Y0 + spec.H + 8, "rear", 8)
-T(PW / 2, Y0 + spec.H + 18, "Molex plugs: positions checked against drawings SD-43045-001 rev H1 and SD-43650-001 rev D8.", 8)
+T(PW / 2, Y0 + spec.H + 18, "Molex plugs: soldered on top, no holes. Lay the real plugs on their pads. Sizes are from Molex's drawings, not checked against a real plug.", 8)
 ruler(); c.showPage(); c.save(); print("saved", sys.argv[1])

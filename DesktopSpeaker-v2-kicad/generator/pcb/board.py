@@ -81,7 +81,7 @@ def parts():
         keep = [dict(poly=outline(z.Outline()), l=("F" if z.IsOnLayer(P.F_Cu) else "") + ("I" if z.IsOnLayer(P.In1_Cu) else "") + ("B" if z.IsOnLayer(P.B_Cu) else ""), tracks=z.GetDoNotAllowTracks(), vias=z.GetDoNotAllowVias(), pour=z.GetDoNotAllowZoneFills()) for z in f.Zones() if z.GetIsRuleArea()]
         out[r] = dict(box=court(f), pads=[[p.GetNumber(), p.GetPosition().x / 1e6, p.GetPosition().y / 1e6, nets.get((r, p.GetNumber()), "")] for p in f.Pads() if p.GetNumber()], geo=geo, keep=keep, dnp=c["dnp"], value=c["value"])
     json.dump(out, open(HERE / "parts.json", "w"))
-    print(len(out), "parts", {r: v["keep"] for r, v in out.items() if v["keep"] and r in ("U601", "SW702", "J901")})
+    print(len(out), "parts", {r: v["keep"] for r, v in out.items() if v["keep"] and r in ("U8", "SW2", "J6")})
 
 
 def make(name="DesktopSpeaker-v2"):

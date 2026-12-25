@@ -1,5 +1,5 @@
 """Drawing helpers shared by the v2 sheets. Grid units of 2.54 mm, y down (see schgen.py)."""
-from schgen import C0402, C0603, C0805, C1206, R0402, Sheet
+from schgen import BIG, C0402, C0603, C0805, C1206, R0402, R0603, Sheet
 
 DATE = "2026-12-24"
 C1210 = "Capacitor_SMD:C_1210_3225Metric"
@@ -54,7 +54,7 @@ NAMES = dict(P3V3="+3V3", P5V="+5V", P3V3A="+3V3A", HPP="+4V5", HPN="-4V5")
 def across(s, kind, value, x, y, a, b, **k):
     """horizontal two-pin part centred on x: left pin on net a, right pin on net b"""
     if kind in "RC":
-        k.setdefault("fp", {"R": R0402, "C": C0402}[kind])
+        k.setdefault("fp", ({"R": R0603, "C": C0603} if s.name in BIG else {"R": R0402, "C": C0402})[kind])
     up = 2.1 if kind == "C" else 1.8
     o = s.sym({"R": "Device:R", "C": "Device:C", "F": "Device:Fuse"}[kind], kind, value, x, y, rot=90, rp=(x, y - up, None), vp=(x, y - up + 0.7, None), **k)
     left = min(("1", "2"), key=lambda p: o.p(p)[0])

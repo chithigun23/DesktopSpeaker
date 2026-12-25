@@ -2,7 +2,9 @@
 
 First full version, to look at. **Do not print it before the woofer has been measured.**
 
-Everything fits the target size of 163 x 156 x 82 mm. The script finds 0 unintended overlaps, every part can be put in along its real path, and every screw can be reached. No board change is needed.
+Everything fits the target size of 163 x 156 x 82 mm. The script finds 0 unintended overlaps, every part can be put in along its real path, and every screw can be reached.
+
+**Checked again on 2026-12-25** with the remade board: new cable plugs, new 4.4 mm socket, and the rocker, expansion and microphone plugs that stand upright. Only the side plate changed, because the 4.4 mm socket moved 0.7 mm.
 
 - Model: `ai-files/cad/v17/`. Rebuild everything with `python ai-files/cad/v17/build.py` (6 to 12 minutes).
 - Files: `step/` (assembly and every printed part), `stl/` (turned the way they print), `renders/` (9 pictures), `out/` (all check results).
@@ -92,7 +94,7 @@ The two nylon screws cut their own thread in the plastic. Metal ones there would
 3. Pack up from below, plug first through the opening. Close the gland round the wires.
 4. Hatch: tongues in at an angle, swing shut, 2 screws.
 5. Roof down, 2 screws.
-6. Board down, 4 screws. Plug in woofer, battery and speaker cables. The debug connector is open from above.
+6. Board down, 4 screws. Plug in the woofer, battery and speaker cables. If used, plug in the expansion and microphone cables from above. The debug connector is open from above.
 7. Fit the rocker and the light pipe in the shell. Plug the rocker cable into the board. Shell down, 5 screws from below.
 8. Side plate, then rear plate with the button pusher, 2 screws each.
 9. Connect the front drivers and fit them from the front, 8 screws.
@@ -137,12 +139,12 @@ Buy a few spare screws and inserts. The feet and the cable gland are printed in 
 | Sockets to rear plate | 0.39 | pass, tight |
 | Button to pusher | 0.20 | pass |
 | Light to light pipe | 0.75 | pass |
-| Speaker plug J902 to front driver | 3.55 | pass |
-| Speaker plug J901 to front driver | 7.64 | pass |
-| Woofer plug J903 to shell | 9.80 | pass |
-| Battery plug J301 to shell | 6.60 | pass |
-| Rocker plug J302 to shell | 6.60 | pass |
-| Room for wires to bend, 10 mm past each plug | 3.85 left | pass |
+| Speaker plug J7 to front driver | 3.55 | pass |
+| Speaker plug J6 to front driver | 7.02 | pass |
+| Woofer plug J8 to shell | 9.80 | pass |
+| Battery plug J2 to shell | 9.80 | pass |
+| Upright plugs (rocker J3, expansion J12, microphone J13) to the shell above | 3.80 | pass |
+| Wires of the upright plugs, bent flat, to the shell | 0.80 | pass, tight. See "Assumed" |
 | Rocker terminals to front driver | 5.05 | pass |
 | Front driver to woofer box | 0.90 | pass |
 | Woofer magnet to roof | 5.25 | pass |
@@ -153,7 +155,7 @@ Buy a few spare screws and inserts. The feet and the cable gland are printed in 
 | Knob to shell | 0.60 | pass |
 | Woofer screw heads to desk | 7.00 | pass |
 | Antenna to pack | 15.76 | pass (15 wanted) |
-| Antenna to cable plugs and wires | 19.7 | pass |
+| Antenna to cable plugs and wires | 19.6 | pass |
 | Antenna to metal screws and inserts | 20.1 | pass |
 
 The 0.3 to 0.5 mm gaps are smaller than a careless print. Print the two plates first and try them on the board.
@@ -198,8 +200,9 @@ The W3-1876S does not fit: it is 93 mm round with six holes.
 
 ## Assumed
 
-- Pack length 80 mm, and that its 8-way plug passes through the 16 x 12 mm opening.
+- Pack length 80 mm, and that its 9-way plug passes through the 16 x 12 mm opening.
 - Cable plugs 7.7 mm past the board edge. Loose wires are not modelled.
+- **Upright plugs:** they reach 3 mm above their sockets, and their wires bend flat within another 3 mm. I could not get Molex's figure for the height with the plug in. Check it with a real plug before printing the shell.
 - Knob, 3 mm light pipe, foam thicknesses, soft feet on double-sided tape, 4.0 mm holes for the inserts, a snap grommet for the woofer lead.
 - The front chamber's volume is partly estimated.
 - The ribs hold the pack front to back. Sideways and up it needs foam strips. Keep them off the end faces.
@@ -212,18 +215,18 @@ The W3-1876S does not fit: it is 93 mm round with six holes.
 
 ## Changes needed on the board
 
-None. The enclosure relies on these staying where they are (board drawing, mm):
+None now. The enclosure relies on these staying where they are (board drawing, mm):
 
 - The 4 mounting holes, the encoder shaft (87.57, 14.7) and the light (79.25, 2.75).
-- Right edge, socket axes at y 35.9, 50.43 and 63.9. Nothing more than 8.85 past the edge.
+- Right edge, socket axes at y 35.2 (4.4 mm), 50.43 and 63.9. Nothing more than 8.85 past the edge.
 - Rear edge, nothing more than 3.65 past it.
 - Parts at most 14.5 high, 10.5 within 14 of the encoder shaft. Pins at most 2.4 below the board.
 
-The checks used the final board (file of 17:11). `build.py` stops with an error if the board is ever incomplete.
+The checks used the remade board of 2026-12-25. `build.py` stops with an error if the board is ever incomplete.
 
 ## Sources
 
 - Rocker: `ai-files/datasheets/NKK_JW_rocker_series.pdf` (cut-out 25.0 x 15.4 mm)
-- 4.4 mm socket: `ai-files/datasheets/GSwitch_GT-3321667P-01_4.4mm.pdf`
+- 4.4 mm socket: G-Switch PJ-4R001A-5NGD01, data sheet in `ai-files/datasheets/`
 - Woofer: [Parts Express box files](https://www.parts-express.com/pedocs/tech-docs/3D%20Files/TB_4-Pack_Enclosure_3D_Files.zip), [kit manual](https://www.parts-express.com/pedocs/manuals/300-7368_tb-4-pack-subwoofer-kit-assembly-manual.pdf)
 - Front driver: Dayton's STEP and data sheet in `ai-files/cad/parts/`

@@ -31,14 +31,15 @@ def _(s):
             s.tag(net, x + 14 * side, y, x)
         else:
             s.w((x, y), (x + 3 * side, y)); s.port(net, x + 3 * side, y, "l" if side < 0 else "r", kind)
-    s.nc(u, 4, 56)   # PB4 has a pull-up from reset: it would feed the unpowered PD chip
+    s.nc(u, 4)
+    s.pin("EXP_INT_N", u, 56); x, y = u.p(56); s.tag("EXP_INT_N", x + 14 * (-1 if x < 78 else 1), y, x)   # PB4 has a pull-up from reset, so it may only go to a line that idles high
     for n, p in (("NRST", 7), ("BOOT0", 60), ("HSE_IN", 5), ("HSE_OUT", 6), ("VCAP1", 30), ("VCAP2", 62)):
         x, y = u.p(p); s.tag(n, x - 7, y, x)
     # supply pins along the top, grounds along the bottom
     s.w((76, 34), (76, 32), (142, 32)); s.w((76, 32), (74, 32)); pwr(s, "+3V3", 74, 32)
     for x in (77, 78, 79, 80, 81):
         s.w((x, 34), (x, 32))
-    for i, (v, f) in enumerate([("100nF 16V", C0402)] * 4 + [("1uF 16V", C0603), ("10uF 10V", C0603)] + [("100nF 16V", C0402)] * 2):
+    for i, (v, f) in enumerate([("100nF 16V", C0603)] * 4 + [("1uF 16V", C0603), ("10uF 10V", C0603)] + [("100nF 16V", C0603)] * 2):
         s.v("C", v, 100 + 6 * i, 32, "+3V3", "GND", gnd=True, fp=f, note="X7R, one 100 nF at each VDD pin" if i < 4 else "1 uF at VDDA" if i == 4 else "Bulk" if i == 5 else "X7R, at VDDA" if i == 6 else "X7R, at VBAT")
     s.w((78, 70), (79, 70)); s.gnd(78, 70)
 
@@ -84,6 +85,18 @@ def _(s):
     for i, (n, why) in enumerate(dn):
         x = 52 + 11 * i
         s.tag(n, x - 6.5, 83, x); s.v("R", "100k", x, 83, n, "GND", gnd=True, note=why)
+    s.text(116, 82.4, "Expansion plug: screen, sensor or anything else on I2C", 1.6, True)
+    j = s.sym("DS2:505575-0671", "J", "EXPANSION", 130, 90, mpn="505575-0671", fp="DS2:Molex_Micro-Lock_Plus_505575-0671_1x06-1MP_P2.00mm_Vertical", rp=(131.6, 89.2, "left"), vp=(131.6, 90, "left"),
+              note="Micro-Lock Plus 2.0 mm, upright. Pin 1 SDA, 2 +3.3 V (always on), 3 GND, 4 SCL, 5 interrupt, active low (MCU pin PB4), 6 +5 V (only while the speaker is on). SDA and SCL are kept apart by the supply, as the I2C specification asks for a cable over 10 cm. The addresses 0x4C, 0x4D and 0x6B are taken. Up to 300 mA from each supply. Housing 505570-0601, crimps 505572-1000. 6 ways: no other plug in the speaker has 6")
+    pins(s, j, P3V3=2, GND=(3, "MP"), EXP_SCL=4, EXP_SDA=1, EXP_INT_N=5, P5V=6); s.gnd(*j.p("MP"))
+    x, y = j.p(2); s.w((x, y), (x - 9, y)); pwr(s, "+3V3", x - 9, y); s.gnd_side(*j.p(3), right=False)
+    for n, p in (("EXP_SDA", 1), ("EXP_SCL", 4), ("EXP_INT_N", 5)):
+        x, y = j.p(p); s.tag(n, x - 6, y, x)
+    x, y = j.p(6); s.w((x, y), (x - 9, y)); pwr(s, "+5V", x - 9, y)
+    pwr(s, "+3V3", 140, 87); s.v("C", "10uF 10V", 140, 87, "+3V3", "GND", gnd=True, fp=C0603, note="At the expansion plug").late = True; j.late = True
+    for n, y in (("SDA", 90), ("SCL", 93)):
+        s.tag("I2C_" + n, 104, y, 108.5); across(s, "R", "100R", 110, y, "I2C_" + n, "EXP_" + n, fp=R0603, note="Protects the speaker's own bus from what is plugged in").late = 2; s.tag("EXP_" + n, 116, y, 111.5)
+    s.text(95, 97.2, "Add-ons: the I2C side must run on 3.3 V from pin 2.\nUse +5 V only for loads such as a backlight.")
     s.text(8, 97, "Order for the firmware: EN_5V on, wait for +3V3A, then start I2S2 and I2S3 and set HP_EN, DAC_UNMUTE, and HP_RELAY last. Reverse the order before standby.\n"
                   "The aux converter, the DAC and the headphone supply chip must not be driven while +5V and +3V3A are off.")
     s.text(8, 92, "The radio is programmed through this MCU: it holds ESP_IO0 low, pulses ESP_EN and passes USB data to the radio's serial port.\n"
@@ -96,7 +109,7 @@ def _(s):
                  "ESP_EN low switches it off completely. Keep copper and metal away from the antenna end of the module.")
     u = s.sym("RF_Module:ESP32-WROOM-32E", "U", "ESP32-WROOM-32E-N4", 56, 38, fp="DS2:ESP32-WROOM-32E_Drill0.3", mpn="ESP32-WROOM-32E-N4", rp=(57.4, 53, "left"), vp=(57.4, 53.8, "left"))
     pins(s, u, P3V3=2, GND="[1,15,38,39]", EN_RC=3, ESP_IO0=25, ESP_TX=35, ESP_RX=34, I2S1_WS=10, I2S1_CK=11, I2S1_SDI=36)
-    s.nc(u, 4, 5, 6, 7, 8, 9, 12, 13, 14, 16, 23, 24, 26, 27, 28, 29, 30, 31, 33, 37)
+    s.nc(u, 4, 5, 6, 12, 13, 14, 16, 23, 24, 26, 27, 28, 29, 30, 31, 33, 37)
     s.gnd(56, 52)
     pwr(s, "+3V3", 34, 18); s.w((34, 18), (56, 18), (56, 24))
     s.v("C", "22uF 10V", 34, 18, "+3V3", "GND", gnd=True, fp=C0805, note="X5R. Radio bursts reach about 500 mA"); s.v("C", "100nF 16V", 43, 18, "+3V3", "GND", gnd=True, note="X7R, at pin 2")
@@ -107,6 +120,24 @@ def _(s):
     across(s, "R", "10k", 35, u.p(3)[1], "ESP_EN", "EN_RC", note="The MCU pin must not charge 1 uF directly")
     for n, p, k in (("ESP_TX", 35, "output"), ("ESP_RX", 34, "input"), ("I2S1_SDI", 36, "output"), ("I2S1_WS", 10, "input"), ("I2S1_CK", 11, "input")):
         x, y = u.p(p); s.w((x, y), (66, y)); s.port(n, 66, y, "r", k)
+    s.text(86, 24.4, "Microphone plug, not fitted for now", 1.6, True)
+    for n, p in (("MIC_SD", 7), ("MIC_CK_R", 8), ("MIC_WS_R", 9)):
+        s.pin(n, u, p); x, y = u.p(p); s.tag(n, x + 6, y, x)
+    late = []
+    for n, y in (("MIC_CK", 28), ("MIC_WS", 31)):
+        s.tag(n + "_R", 86, y, 90.5); late.append(across(s, "R", "33R", 92, y, n + "_R", n, note="At the radio module")); s.tag(n, 98, y, 93.5)
+    j = s.sym("DS2:505575-0771", "J", "MICROPHONE", 101, 40, mpn="505575-0771", fp="DS2:Molex_Micro-Lock_Plus_505575-0771_1x07-1MP_P2.00mm_Vertical", dnp=True, rp=(102.6, 39.2, "left"), vp=(102.6, 40, "left"),
+              note="Not fitted: solder it on when a microphone is wanted. For a digital I2S microphone, for calls. Pin 1 +3.3 V, 2 GND, 3 bit clock, 4 GND, 5 word clock, 6 data, 7 GND. The radio drives it with its second I2S port: IO32, IO33, IO35. Housing 505570-0701, crimps 505572-1000. 7 ways: no other plug in the speaker has 7")
+    pins(s, j, P3V3=1, GND=(2, 4, 7, "MP"), MIC_CK=3, MIC_WS=5, MIC_SD=6); s.gnd(*j.p("MP"))
+    x, y = j.p(1); s.w((x, y), (x - 3, y)); pwr(s, "+3V3", x - 3, y)
+    late.append(j)
+    for p in (2, 4, 7):
+        s.gnd_side(*j.p(p), right=False)
+    for n, p in (("MIC_CK", 3), ("MIC_WS", 5), ("MIC_SD", 6)):
+        x, y = j.p(p); s.tag(n, x - 6, y, x)
+    pwr(s, "+3V3", 84, 37); late.append(s.v("C", "100nF 16V", 84, 37, "+3V3", "GND", gnd=True, note="X7R, at the microphone plug"))
+    for o in late:
+        o.late = True
     s.text(8, 62, "IO2, IO5, IO12 and IO15 set the start-up mode. They are left open, so the module's own pulls choose the normal one.")
 
 

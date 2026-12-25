@@ -290,6 +290,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "0acf7511-136b-59e1-98a1-7cab4aa04005")
+		(solder_paste_margin 0.15)
 	)
 	(pad "2" smd roundrect
 		(at -2 -1.25)
@@ -297,6 +298,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "c26ca146-da31-55ed-849e-d032ab88e86f")
+		(solder_paste_margin 0.15)
 	)
 	(pad "3" smd roundrect
 		(at 0 -1.25)
@@ -304,6 +306,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "877408e9-c159-5271-af7e-dd37c5aa69df")
+		(solder_paste_margin 0.15)
 	)
 	(pad "4" smd roundrect
 		(at 2 -1.25)
@@ -311,6 +314,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "a6c328cc-5256-5733-b2ac-3836357e2517")
+		(solder_paste_margin 0.15)
 	)
 	(pad "5" smd roundrect
 		(at 4 -1.25)
@@ -318,6 +322,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.25)
 		(uuid "5bcfc341-1ee0-59fe-8cc6-8a4a12720d3b")
+		(solder_paste_margin 0.15)
 	)
 	(pad "MP" smd roundrect
 		(at -6.4 2.9)
@@ -325,6 +330,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.15)
 		(uuid "a267a25f-fcc1-588e-aba8-8d0d2be8b0eb")
+		(solder_paste_margin 0.15)
 	)
 	(pad "MP" smd roundrect
 		(at 6.4 2.9)
@@ -332,6 +338,7 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(roundrect_rratio 0.15)
 		(uuid "0425b584-56ea-5d52-8a7c-3016197f3b3a")
+		(solder_paste_margin 0.15)
 	)
 	(zone
 		(layer "F.Cu")
@@ -360,13 +367,23 @@
 		)
 		(polygon
 			(pts
-				(xy 7.3 0.05) (xy 7.3 0.95) (xy 5.45 0.95) (xy 5.45 4.85) (xy 7.3 4.85) (xy 7.3 8.1) (xy -7.3 8.1)
-				(xy -7.3 4.85) (xy -5.45 4.85) (xy -5.45 0.95) (xy -7.3 0.95) (xy -7.3 0.05)
+				(xy 7.3 0.05)
+				(xy 7.3 0.95)
+				(xy 5.45 0.95)
+				(xy 5.45 4.85)
+				(xy 7.3 4.85)
+				(xy 7.3 8.1)
+				(xy -7.3 8.1)
+				(xy -7.3 4.85)
+				(xy -5.45 4.85)
+				(xy -5.45 0.95)
+				(xy -7.3 0.95)
+				(xy -7.3 0.05)
 			)
 		)
 	)
 	(embedded_fonts no)
-	(model "${MY_KICAD_LIB}/3dmodels/Molex.3dshapes/Molex_Micro-Lock_Plus_505578-0571_1x05-1MP_P2.00mm_Horizontal.stpZ"
+	(model "${KIPRJMOD}/lib/3d/Molex_Micro-Lock_Plus_505578-0571_1x05-1MP_P2.00mm_Horizontal.stpZ"
 		(offset
 			(xyz 0 0 0)
 		)

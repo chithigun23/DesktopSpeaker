@@ -1,8 +1,8 @@
 {
  "overlaps": {
-  "solids": 462,
-  "pairs": 37113,
-  "tested": 682,
+  "solids": 467,
+  "pairs": 39060,
+  "tested": 673,
   "unintended": [],
   "intended": [
    [
@@ -44,8 +44,8 @@
   ],
   "wire_room": []
  },
- "board_key_overlaps": "5903a5785921",
- "board_solids": 373,
+ "board_key_overlaps": "6a692fbafc3f",
+ "board_solids": 374,
  "clearances": {
   "Board and its parts to the shell": {
    "mm": 0.51,
@@ -77,60 +77,80 @@
    "a": "BP_LED_RGB_Wuerth-PLC_x79_y3",
    "b": "Light_pipe"
   },
-  "Cable plug J903_woofer to shell": {
+  "Cable plug J8_woofer to shell": {
    "mm": 9.8,
-   "a": "Plug_J903_woofer",
+   "a": "Plug_J8_woofer",
    "b": "Shell"
   },
-  "Cable plug J903_woofer to front drivers": {
-   "mm": 22.81,
-   "a": "Plug_J903_woofer",
+  "Cable plug J8_woofer to front drivers": {
+   "mm": 20.73,
+   "a": "Plug_J8_woofer",
    "b": "Driver_ND65_R"
   },
-  "Cable plug J901_speaker to shell": {
+  "Cable plug J6_speaker to shell": {
    "mm": 9.8,
-   "a": "Plug_J901_speaker",
+   "a": "Plug_J6_speaker",
    "b": "Shell"
   },
-  "Cable plug J901_speaker to front drivers": {
-   "mm": 7.64,
-   "a": "Plug_J901_speaker",
+  "Cable plug J6_speaker to front drivers": {
+   "mm": 7.02,
+   "a": "Plug_J6_speaker",
    "b": "Driver_ND65_L"
   },
-  "Cable plug J902_speaker to shell": {
-   "mm": 3.79,
-   "a": "Plug_J902_speaker",
+  "Cable plug J7_speaker to shell": {
+   "mm": 2.92,
+   "a": "Plug_J7_speaker",
    "b": "Shell"
   },
-  "Cable plug J902_speaker to front drivers": {
+  "Cable plug J7_speaker to front drivers": {
    "mm": 3.55,
-   "a": "Plug_J902_speaker",
+   "a": "Plug_J7_speaker",
    "b": "Driver_ND65_L"
   },
-  "Cable plug J301_battery to shell": {
-   "mm": 6.6,
-   "a": "Plug_J301_battery",
+  "Cable plug J2_battery to shell": {
+   "mm": 9.8,
+   "a": "Plug_J2_battery",
    "b": "Shell"
   },
-  "Cable plug J301_battery to front drivers": {
-   "mm": 14.9,
-   "a": "Plug_J301_battery",
+  "Cable plug J2_battery to front drivers": {
+   "mm": 13.51,
+   "a": "Plug_J2_battery",
    "b": "Driver_ND65_R"
   },
-  "Cable plug J302_rocker to shell": {
-   "mm": 6.6,
-   "a": "Plug_J302_rocker",
+  "Cable plug J3_rocker to shell": {
+   "mm": 3.8,
+   "a": "Plug_J3_rocker",
    "b": "Shell"
   },
-  "Cable plug J302_rocker to front drivers": {
-   "mm": 31.75,
-   "a": "Plug_J302_rocker",
+  "Cable plug J3_rocker to front drivers": {
+   "mm": 43.94,
+   "a": "Plug_J3_rocker",
    "b": "Driver_ND65_R"
+  },
+  "Cable plug J12_expansion to shell": {
+   "mm": 3.8,
+   "a": "Plug_J12_expansion",
+   "b": "Shell"
+  },
+  "Cable plug J12_expansion to front drivers": {
+   "mm": 25.43,
+   "a": "Plug_J12_expansion",
+   "b": "Driver_ND65_L"
+  },
+  "Cable plug J13_microphone to shell": {
+   "mm": 3.8,
+   "a": "Plug_J13_microphone",
+   "b": "Shell"
+  },
+  "Cable plug J13_microphone to front drivers": {
+   "mm": 42.71,
+   "a": "Plug_J13_microphone",
+   "b": "Driver_ND65_L"
   },
   "Wire bend room to anything but its plug": {
-   "mm": 3.85,
-   "a": "Bend_J902_speaker",
-   "b": "Driver_ND65_L"
+   "mm": 0.8,
+   "a": "Bend_J3_rocker",
+   "b": "Shell"
   },
   "Front drivers to the woofer box": {
    "mm": 0.9,
@@ -148,9 +168,9 @@
    "b": "Driver_ND65_R"
   },
   "Rocker to cable plugs": {
-   "mm": 26.19,
+   "mm": 25.04,
    "a": "Rocker_JWMW21RA1A",
-   "b": "Plug_J301_battery"
+   "b": "Plug_J2_battery"
   },
   "Woofer magnet to the roof": {
    "mm": 5.25,
@@ -198,7 +218,7 @@
    "b": "desk"
   }
  },
- "board_key_clear": "5903a5785921",
+ "board_key_clear": "6a692fbafc3f",
  "antenna": {
   "pack": {
    "mm": 15.76,
@@ -226,9 +246,9 @@
    "b": "Insert_rear_plate_2"
   },
   "cable plugs and wires": {
-   "mm": 19.72,
+   "mm": 19.56,
    "a": "ANT",
-   "b": "Plug_J302_rocker"
+   "b": "Plug_J3_rocker"
   }
  },
  "volumes": {
@@ -248,10 +268,10 @@
    "shell_inside_cavity": 0.0353,
    "drivers": 0.0654,
    "air_in_front_of_the_cones_behind_the_seat": 0.016,
-   "board": 0.0281,
+   "board": 0.0284,
    "plugs_rocker_plates": 0.013
   },
-  "front_net_L": 0.6524141764565125,
+  "front_net_L": 0.6521584322071876,
   "bay_L": 0.2091090310175805,
   "bay_free_L": 0.06459628978886207,
   "vent_open_mm2": 1320.2592896,
@@ -330,7 +350,7 @@
     62.4,
     23.2
    ],
-   "cm3": 5.9,
+   "cm3": 5.8,
    "fits_bed": true
   },
   "Plate_rear": {
@@ -421,5 +441,5 @@
   },
   "inserts": 23
  },
- "board_key_rest": "5903a5785921"
+ "board_key_rest": "6a692fbafc3f"
 }

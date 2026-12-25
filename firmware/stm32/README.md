@@ -93,6 +93,6 @@ firmware/stm32/build-tests/speaker_tests.exe
 
 - **Bluetooth.** The radio is held off. It needs its own firmware, and a way to load it through USB.
 - **Updating over USB.** For now the debugger is needed.
-- **The 4.4 mm socket** stays off until its switch has been measured (`BAL_DET_PLUGGED`).
+- **The 4.4 mm socket** stays off until its switch has been measured (`BAL_DET_PLUGGED`). Its loudest level is 9 dB below that of the 6.35 mm socket (`HP_BAL_LIMIT_DB`), calculated for 32 ohm headphones. For 300 ohm ones alone, such as the HD 660S2, it could go up to 0.
 - **USB numbers** are test numbers (0x1209/0x0001), for private use only.
 - **Sound tuning.** Woofer level and equaliser need a measurement of the finished speaker.

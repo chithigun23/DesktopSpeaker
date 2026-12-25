@@ -71,7 +71,7 @@ HOLES = [(4, 4), (96, 4), (16.5, 86), (96, 86)]
 SHAFT = (87.57, 14.7)         # encoder shaft
 LED = (79.25, 2.75)
 USB_X, BTN_X, AUX_X = 31.0, 51.0, 85.6
-HP44_Y, HP635_Y, HP35_Y = 35.9, 50.43, 63.9     # socket axes; 6.35 mm = J1001 y 43.2 + 7.23 measured on the model
+HP44_Y, HP635_Y, HP35_Y = 35.2, 50.43, 63.9     # socket axes; 6.35 mm = J9 y 43.2 + 7.23 measured on the model
 Z_USB, Z_BTN, Z_PJ, Z_635, Z_44 = 2.98, 3.1, 4.1, 8.1, 4.85     # centres above the underside of the board
 NOSE_635, NOSE_35, NOSE_44, NOSE_AUX = 8.85, 3.65, 3.5, 3.65     # how far the sockets stand past the board edge
 bx = lambda x: BX0 - x

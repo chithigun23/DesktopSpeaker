@@ -1,4 +1,5 @@
 """Draws the whole v2 schematic. python generator/build.py, then generator/check.py"""
+import re
 import sys
 from pathlib import Path
 
@@ -10,7 +11,7 @@ import sheets_power, sheets_logic, sheets_audio  # noqa: they fill SHEETS
 
 V2, PROJECT = HERE.parent, "DesktopSpeaker-v2"
 RAILS = {"GND", "+3V3", "+5V", "+3V3A", "+4V5", "-4V5", "SYS"}
-# sheet: x, y on the first page, ports on the left, ports on the right. Reference numbers follow this order: 100s, 200s, ...
+# sheet: x, y on the first page, ports on the left, ports on the right. Reference numbers run on through the sheets in this order: R1, R2, ... (kept short so more of them fit on the board)
 PLACE = [
     ("USB_PD", 12, 14, [], ["PD_OUT", "USB_DP", "USB_DM", "PD_SCL", "PD_SDA", "PLUG_EVENT"]),
     ("Charger", 48, 14, ["PD_OUT", "I2C_SCL", "I2C_SDA", "CHG_CE_N"], ["BAT", "NTC", "CHG_INT_N"]),
@@ -33,9 +34,14 @@ def draw():
     root = Sheet(PROJECT, "Desktop Speaker v2", DATE, paper="A3")
     root.text(8, 6, "Desktop Speaker v2: 4S battery, all-digital audio, HD 660S2 headphone output", 2.5, True)
     root.text(8, 9, "Drawn by generator/build.py: change the sheets there, not here, or the next build overwrites the change. Supplies (SYS, +5 V, +3.3 V, +3.3 V analogue) join the sheets by name.")
-    children, intent = [], {}
+    children, intent, count = [], {}, {}
+    drawn = {p[0]: SHEETS[p[0]]() for p in PLACE}; number = {n: {} for n in drawn}
+    for late in (False, True, 2):
+        for name, s in drawn.items():
+            for o in sorted((o for o in s.parts if o.late == late), key=lambda o: int(re.search(r"\d+", o.ref)[0])):
+                pre = o.ref.rstrip("0123456789"); count[pre] = count.get(pre, 0) + 1; number[name][o.ref] = f"{pre}{count[pre]}"
     for i, (name, x, y, left, right) in enumerate(PLACE):
-        s = SHEETS[name]()
+        s = drawn[name]
         w, h = 17, max(len(left), len(right)) + 1
         shape = {l[0]: l[5] for l in s.labels}
         assert set(left) | set(right) == set(shape), (name, set(left) ^ set(right) ^ set(shape))
@@ -44,10 +50,7 @@ def draw():
             root.tag(p, px + (-8 if px == x else 8), py, px)
         c = dict(name=name, file=f"{name}.kicad_sch", uuid=uid(PROJECT, name), box=(x, y, w, h), pts=pts, shape=shape)
         root.children.append(c)
-        base, refs = (i + 1) * 100, {}
-        for o in s.parts:
-            pre = o.ref.rstrip("0123456789")
-            refs[o.ref] = f"{pre}{base + int(o.ref[len(pre):])}"
+        refs = number[name]
         for net, v in s.expect.items():
             key = net if net in RAILS or net in shape else f"{name}/{net}"
             for r, p in v:

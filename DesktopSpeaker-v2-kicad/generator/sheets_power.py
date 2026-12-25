@@ -116,25 +116,27 @@ def _(s):
 def _(s):
     s.text(5, 6, "4S1P lithium-ion pack, 12 to 16.8 V, with its own protection and balancing board. The pack must carry the balancer: the charger does not balance.\n"
                  "Current flows both ways here (charge and discharge), so an eFuse cannot be used. Its jobs are split up: the fuse for a short circuit, the transistor for a reversed pack, the pack's own board for over-current.")
-    MF = "Connector_Molex:Molex_Micro-Fit_3.0_43045-0%d00_2x0%d_P3.00mm_Horizontal"
-    j = s.sym("Connector_Generic:Conn_01x08", "J", "BATTERY 4S", 14, 20, mpn="43045-0800", fp=MF % (8, 4), rot=180, rp=(11, 12.6, "left"), vp=(11, 13.4, "left"),
-              note="Micro-Fit 3.0, not Micro-Lock: up to 6 A here, and Micro-Lock allows 3 A per contact. Housing 43025-0800, crimps 43030-0007. Three contacts each for P+ and P-, 20 or 22 AWG. The thermistor has its own two wires")
-    pins(s, j, PACK=(1, 2, 5), NTC=6, NTC_RET=7, GND=(3, 4, 8))
-    y = {k: j.p(k)[1] for k in range(1, 9)}; jx = j.p(1)[0]
-    for k in (1, 2, 5):
+    ML = lambda n: dict(mpn=f"505578-0{n}71", fp=f"DS2:Molex_Micro-Lock_Plus_505578-0{n}71_1x0{n}-1MP_P2.00mm_Horizontal")
+    j = s.sym("DS2:505578-0971", "J", "BATTERY 4S", 14, 20, rot=180, rp=(11, 12.6, "left"), vp=(11, 13.4, "left"),
+              note="Micro-Lock Plus 2.0 mm, 3.0 A at most per contact. Three contacts each for P+ and P-: 2.0 A each at 6 A. Pin 4 stays empty, so P+ is never next to another wire. The thermistor has its own two wires. Housing 505570-0901, crimps 505572-1000, 22 AWG with thin insulation, not thinner", **ML(9))
+    pins(s, j, PACK=(1, 2, 3), GND=(5, 6, 7, "MP"), NTC_RET=8, NTC=9); s.nc(j, 4)
+    y = {k: j.p(k)[1] for k in range(1, 10)}; jx = j.p(1)[0]
+    for k in (1, 2, 3):
         s.tag("PACK", jx + 5, y[k], jx)
-    for k in (3, 4, 8):
+    for k in (5, 6, 7):
         s.gnd_side(jx, y[k], right=True)
-    s.tag("NTC_RET", jx + 5, y[7], jx); s.w((jx, y[6]), (24, y[6])); s.port("NTC", 24, y[6], "r", "passive")
+    mx, my = j.p("MP"); s.w((mx, my), (mx - 3, my)); s.gnd(mx - 3, my)
+    s.tag("NTC_RET", jx + 5, y[8], jx); s.w((jx, y[9]), (24, y[9])); s.port("NTC", 24, y[9], "r", "passive")
     yf = 12
     s.tag("PACK", 26, yf, 30.5); s.flag(28, 10, "GND"); s.w((28, 10), (30, 10)); s.gnd(30, 10)
     across(s, "F", "10A", 32, yf, "PACK", "FUSED", fp="Fuse:Fuse_Littelfuse-NANO2-451_453", mpn="0451010.MRL", note="Very fast. Littelfuse: use at most 75 % all the time, and 96 % of that at 60 C, so 7.2 A against our 6 A. Breaks 400 A at 32 V DC. The pack must trip below it (8 to 12 A)")
-    k = s.sym("Connector_Generic:Conn_01x06", "J", "ROCKER, 2 POLES", 45, 16, mpn="43045-0600", fp=MF % (6, 3), rp=(46.6, 15.6, "left"), vp=(46.6, 16.4, "left"),
-              note="To a two-pole panel rocker. Pole 1: pins 3+6 to 2+5, battery current. Pole 2: pin 4 to 1, signal. Housing 43025-0600, so it cannot be mixed up with the battery")
-    pins(s, k, FUSED=(3, 4, 6), SWITCHED=(2, 5), ON=1)
-    kx = k.p(1)[0]; ky = {n: k.p(n)[1] for n in range(1, 7)}
-    s.tag("FUSED", 38, yf, 33.5); s.tag("FUSED", kx - 5, ky[3], kx)
-    s.tag("FUSED", kx - 5, ky[4], kx); s.tag("FUSED", kx - 5, ky[6], kx); s.tag("SWITCHED", kx - 5, ky[2], kx); s.tag("SWITCHED", kx - 5, ky[5], kx); s.tag("ON", kx - 5, ky[1], kx)
+    k = s.sym("DS2:505575-0871", "J", "ROCKER, 2 POLES", 45, 16, rp=(46.6, 15.6, "left"), vp=(46.6, 16.4, "left"),
+              note="To a two-pole panel rocker. Pole 1: pins 1 to 3 against 4 to 6, battery current, 2.0 A per contact at 6 A (3.0 A allowed). Pole 2: pin 7 against 8, signal. 8 ways, so it cannot be mixed up with the battery. Upright, so that its wires stay 15 mm or more from the radio's antenna. Housing 505570-0801, crimps 505572-1000, 22 AWG with thin insulation, not thinner",
+              mpn="505575-0871", fp="DS2:Molex_Micro-Lock_Plus_505575-0871_1x08-1MP_P2.00mm_Vertical")
+    pins(s, k, FUSED=(1, 2, 3, 7), SWITCHED=(4, 5, 6), ON=8, GND="MP"); s.gnd(*k.p("MP"))
+    kx = k.p(1)[0]; s.tag("FUSED", 38, yf, 33.5)
+    for n, net in enumerate(["FUSED"] * 3 + ["SWITCHED"] * 3 + ["FUSED", "ON"], 1):
+        s.tag(net, kx - 5, k.p(n)[1], kx)
     fet = dict(mpn="SI7101DN-T1-GE3", fp="Package_SO:Vishay_PowerPAK_1212-8_Single")
     # slow start: source to the rocker
     a = s.sym("Transistor_FET:Si7617DN", "Q", "SI7101DN-T1-GE3", 60, 31, rot=270, note="Slow start. Source to the rocker. Off while the rocker is off", rp=(61.4, 25.2, "left"), vp=(61.4, 26, "left"), **fet)

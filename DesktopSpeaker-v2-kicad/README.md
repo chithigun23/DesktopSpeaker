@@ -17,7 +17,7 @@ Open `DesktopSpeaker-v2.kicad_pro` in KiCad 10, or read `../ai-files/DesktopSpea
 
 - `board.py parts` with KiCad's Python, after every schematic change.
 - `placement.json` holds all part positions, `copper.py` the power areas.
-- `route.py 400 60 2 warm` routes, going on from the last result; leave out `warm` to start fresh. Repeat until it reports no problem. Needs g++, numpy and shapely.
+- `route.py 400 60 2 warm` routes, going on from the last result; leave out `warm` to start fresh. Repeat until it reports no problem. Needs g++, numpy and shapely. Then `smooth.py 5` straightens the lines and widens them where there is room.
 - `all.sh OUTFOLDER` stitches the ground, builds the board and runs the design rules (about 4 minutes, let it finish: the copper is filled in the last step). Then `audit.py`, `current.py` and `sliver.py` on `OUTFOLDER/dump.json`.
 - `order.py OUTFOLDER` makes the gerbers, drills, position file and shop lists. `../bom.py` prices the parts (shops and order numbers: `shops.json`), `../plug_print.py out.pdf` makes the full-size hole print.
 

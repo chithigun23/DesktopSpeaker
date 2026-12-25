@@ -6,6 +6,393 @@
 	(paper "A4")
 	(title_block (title "Bluetooth and Wi-Fi radio (ESP32)") (date "2026-12-24") (rev "1.0") (company "Desktop Speaker v2"))
 	(lib_symbols
+		(symbol "DS2:505575-0771"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 10.16 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "505575-0771"
+				(at 1.27 -10.16 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "DS2:Molex_Micro-Lock_Plus_505575-0771_1x07-1MP_P2.00mm_Vertical"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://www.molex.com/en-us/products/part-detail/5055750771"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Molex Micro-Lock Plus 2.0 mm pitch header, 7 circuits, single row, vertical (top entry), SMT, latching, tin, black, mates with 505570-0701"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Manufacturer" "Molex"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "MPN" "505575-0771"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Mating_Housing" "505570-0701"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Mating_Crimp" "505572-1000"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "connector Molex Micro-Lock Plus microlock 2mm latching"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Molex*Micro-Lock*Plus*1x07-1MP*P2.00mm*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "505575-0771_1_1"
+				(rectangle
+					(start -1.27 8.89)
+					(end 1.27 -8.89)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(rectangle
+					(start -1.27 7.747)
+					(end 0 7.493)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 5.207)
+					(end 0 4.953)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 2.667)
+					(end 0 2.413)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 0.127)
+					(end 0 -0.127)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -2.413)
+					(end 0 -2.667)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -4.953)
+					(end 0 -5.207)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -7.493)
+					(end 0 -7.747)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.016 -9.652)
+						(xy 1.016 -9.652)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(text "Mounting"
+					(at 0 -9.271 0)
+					(effects
+						(font
+							(size 0.381 0.381)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 7.62 0)
+					(length 3.81)
+					(name "Pin_1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 5.08 0)
+					(length 3.81)
+					(name "Pin_2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 2.54 0)
+					(length 3.81)
+					(name "Pin_3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "Pin_4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -2.54 0)
+					(length 3.81)
+					(name "Pin_5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -5.08 0)
+					(length 3.81)
+					(name "Pin_6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -7.62 0)
+					(length 3.81)
+					(name "Pin_7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -12.7 90)
+					(length 3.048)
+					(name "MountPin"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "MP"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Device:C"
 			(pin_numbers
 				(hide yes)
@@ -1323,13 +1710,11 @@
 	)
 	(text "Bluetooth and Wi-Fi radio (ESP32)" (exclude_from_sim no) (at 12.7 15.24 0) (effects (font (size 2 2) (thickness 0.3) (bold yes)) (justify left top)) (uuid "8b474ebd-cbf6-5e82-9fb8-9c40992330fd"))
 	(text "The radio receives Bluetooth audio (A2DP) and sends it to the MCU over I2S. It is an I2S slave, so the MCU sets the clock and the radio reports its buffer level by serial.\nESP_EN low switches it off completely. Keep copper and metal away from the antenna end of the module." (exclude_from_sim no) (at 12.7 20.32 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "8deb0ad9-600f-5a4d-ae16-9c16f987bd5f"))
+	(text "Microphone plug, not fitted for now" (exclude_from_sim no) (at 218.44 67.056 0) (effects (font (size 1.6 1.6) (thickness 0.3) (bold yes)) (justify left top)) (uuid "2daf835f-9ffd-5806-a92c-e0f72318e6cd"))
 	(text "IO2, IO5, IO12 and IO15 set the start-up mode. They are left open, so the module's own pulls choose the normal one." (exclude_from_sim no) (at 20.32 162.56 0) (effects (font (size 1.27 1.27)) (justify left top)) (uuid "03c147b7-5975-5ea9-a9c7-e9250a8dcb65"))
 	(no_connect (at 127 76.2) (uuid "7bba3430-1c23-5e0f-8562-93ea71251b2f"))
 	(no_connect (at 127 78.74) (uuid "0f6cfa63-9a35-5718-bc54-bc8121cd6fc7"))
 	(no_connect (at 157.48 127) (uuid "571e80ea-f98d-5d11-9d50-3830710ec41c"))
-	(no_connect (at 157.48 129.54) (uuid "3294a797-f4fb-5509-aec8-b26b45663205"))
-	(no_connect (at 157.48 121.92) (uuid "adf7ed20-8458-57bc-987d-f2e570dc5011"))
-	(no_connect (at 157.48 124.46) (uuid "19034f38-5de4-543e-977b-64c886996c74"))
 	(no_connect (at 157.48 119.38) (uuid "cffce36a-9792-5756-ab92-8297eb9f7879"))
 	(no_connect (at 157.48 91.44) (uuid "71d22e6b-e41a-5970-a5f1-7a86677c18c4"))
 	(no_connect (at 157.48 86.36) (uuid "3e604a81-d2a8-5408-9b94-ff0dad26fb8b"))
@@ -1360,7 +1745,18 @@
 	(wire (pts (xy 157.48 109.22) (xy 167.64 109.22)) (stroke (width 0) (type default)) (uuid "e01fefc3-3f12-5188-b1bf-19e0b23d6a37"))
 	(wire (pts (xy 157.48 114.3) (xy 167.64 114.3)) (stroke (width 0) (type default)) (uuid "2a186f28-2532-5e97-bd1b-34c142744c07"))
 	(wire (pts (xy 157.48 116.84) (xy 167.64 116.84)) (stroke (width 0) (type default)) (uuid "d90d4da6-40cd-56ff-b745-1909987b123c"))
+	(wire (pts (xy 157.48 121.92) (xy 172.72 121.92)) (stroke (width 0) (type default)) (uuid "1550bed2-ad8a-51e8-bba3-f9d8bd3b1c0e"))
+	(wire (pts (xy 157.48 124.46) (xy 172.72 124.46)) (stroke (width 0) (type default)) (uuid "df5f8b82-bdf1-59d2-9b68-952c884645cb"))
+	(wire (pts (xy 157.48 129.54) (xy 172.72 129.54)) (stroke (width 0) (type default)) (uuid "acfe7dc5-11ad-5f13-b48d-7e8254e319b2"))
 	(wire (pts (xy 187.96 71.12) (xy 203.2 71.12)) (stroke (width 0) (type default)) (uuid "6d4abe24-defe-5847-b0ce-11d035a7a86c"))
+	(wire (pts (xy 218.44 76.2) (xy 229.87 76.2)) (stroke (width 0) (type default)) (uuid "62cb9af0-04e1-5de7-8c17-2c5869ffe8a9"))
+	(wire (pts (xy 218.44 83.82) (xy 229.87 83.82)) (stroke (width 0) (type default)) (uuid "681a5226-c5cf-58fa-9497-efb81cdb3548"))
+	(wire (pts (xy 236.22 104.14) (xy 251.46 104.14)) (stroke (width 0) (type default)) (uuid "9c763211-99e6-52ca-910c-7d6e3b3f1302"))
+	(wire (pts (xy 236.22 109.22) (xy 251.46 109.22)) (stroke (width 0) (type default)) (uuid "38bc2025-8200-5cd0-993c-2b7adb5e6822"))
+	(wire (pts (xy 236.22 111.76) (xy 251.46 111.76)) (stroke (width 0) (type default)) (uuid "a81cfefb-0867-5c45-aa30-a9940d88e787"))
+	(wire (pts (xy 237.49 76.2) (xy 248.92 76.2)) (stroke (width 0) (type default)) (uuid "64d77fdf-a7a8-58a8-a1bc-e1bb7cede016"))
+	(wire (pts (xy 237.49 83.82) (xy 248.92 83.82)) (stroke (width 0) (type default)) (uuid "f9cbdb8a-b36f-5f0b-b04c-5300a3ecbde8"))
+	(wire (pts (xy 243.84 99.06) (xy 251.46 99.06)) (stroke (width 0) (type default)) (uuid "99f8f72e-d76d-54e0-870a-3b327ef08af6"))
 	(hierarchical_label "ESP_EN" (shape input) (at 76.2 71.12 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "480e0aa2-cc61-5c67-bd25-d1d4156640e9"))
 	(hierarchical_label "ESP_IO0" (shape input) (at 203.2 71.12 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "da1b87e1-115d-572f-94b6-70c3831314fc"))
 	(hierarchical_label "ESP_TX" (shape output) (at 167.64 73.66 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "15bc704b-665d-5dee-b4bd-618234d88de6"))
@@ -1368,6 +1764,16 @@
 	(hierarchical_label "I2S1_SDI" (shape output) (at 167.64 109.22 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "99691fbd-5fb6-5259-99d1-92f0475cdd39"))
 	(hierarchical_label "I2S1_WS" (shape input) (at 167.64 114.3 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "c6043a83-8376-5366-91e3-d13bffe4c3c7"))
 	(hierarchical_label "I2S1_CK" (shape input) (at 167.64 116.84 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "e25945c0-ce53-5c13-8087-878776b5de2f"))
+	(label "MIC_SD" (at 172.72 129.54 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "9b817e7d-faa7-5ac1-aa81-879e79d72d8f"))
+	(label "MIC_CK_R" (at 172.72 121.92 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "7ac13f46-f686-5b14-9452-fc0a23c221fe"))
+	(label "MIC_WS_R" (at 172.72 124.46 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "03874490-ccc8-53f6-bbc0-6d71fde5031e"))
+	(label "MIC_CK_R" (at 218.44 76.2 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "b2c31614-2d3d-5b10-9431-ebb560ad5f58"))
+	(label "MIC_CK" (at 248.92 76.2 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "894cbc1f-3e06-538d-bc7c-4fd600d1baa4"))
+	(label "MIC_WS_R" (at 218.44 83.82 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "2ad380fe-8501-546f-b1c3-642f677f6ad0"))
+	(label "MIC_WS" (at 248.92 83.82 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "13c3031f-494c-5a07-8f56-36e169cdd954"))
+	(label "MIC_CK" (at 236.22 104.14 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "484179ce-8785-5b4d-a662-fba7e26ea4dc"))
+	(label "MIC_WS" (at 236.22 109.22 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "b6c6b91b-6503-5253-83f4-29e0634b9c82"))
+	(label "MIC_SD" (at 236.22 111.76 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "5887f561-11c7-5ebd-83ef-c47686192728"))
 	(symbol (lib_id "RF_Module:ESP32-WROOM-32E") (at 142.24 101.6 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "3080d7a5-b5e6-5269-8965-8d025b8242a8")
 		(property "Reference" "U1" (at 145.796 139.7 0) (effects (font (size 1.27 1.27)) (justify left)))
 		(property "Value" "ESP32-WROOM-32E-N4" (at 145.796 141.732 0) (effects (font (size 1.27 1.27)) (justify left)))
@@ -1409,21 +1815,21 @@
 		(pin "36" (uuid "082fb029-d571-53e6-8351-5dac4b6293d1"))
 		(pin "37" (uuid "64204742-48af-551b-859f-025ad437e4f5"))
 		(pin "[1,15,38,39]" (uuid "25bd6db0-3238-5a80-8050-148857710e41"))
-		(instances (project "DesktopSpeaker-v2" (path "/f3419588-6eb8-506d-8acb-b64a50a2aaca/ff50b809-d5db-5464-89fc-a33a728a176e" (reference "U601") (unit 1))))
+		(instances (project "DesktopSpeaker-v2" (path "/f3419588-6eb8-506d-8acb-b64a50a2aaca/ff50b809-d5db-5464-89fc-a33a728a176e" (reference "U8") (unit 1))))
 	)
 	(symbol (lib_id "power:GND") (at 142.24 137.16 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "74c76cd2-b187-50c6-bc80-a0598ee5406d")
 		(property "Reference" "#PWR01" (at 142.24 142.24 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Value" "GND" (at 142.24 141.224 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 142.24 137.16 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(pin "1" (uuid "91b60429-15b8-505e-aa68-19736448d7be"))
-		(instances (project "DesktopSpeaker-v2" (path "/f3419588-6eb8-506d-8acb-b64a50a2aaca/ff50b809-d5db-5464-89fc-a33a728a176e" (reference "#PWR601") (unit 1))))
+		(instances (project "DesktopSpeaker-v2" (path "/f3419588-6eb8-506d-8acb-b64a50a2aaca/ff50b809-d5db-5464-89fc-a33a728a176e" (reference "#PWR123") (unit 1))))
 	)
 	(symbol (lib_id "power:+3V3") (at 86.36 50.8 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "a692ed78-e94c-5d59-9d9b-d2489ecc5001")
 		(property "Reference" "#PWR02" (at 86.36 44.704 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Value" "+3V3" (at 86.36 46.482 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 86.36 50.8 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(pin "1" (uuid "4e897b78-98ba-5bd9-b0dc-350a52c40072"))
-		(instances (project "DesktopSpeaker-v2" (path "/f3419588-6eb8-506d-8acb-b64a50a2aaca/ff50b809-d5db-5464-89fc-a33a728a176e" (reference "#PWR602") (unit 1))))
+		(instances (project "DesktopSpeaker-v2" (path "/f3419588-6eb8-506d-8acb-b64a50a2aaca/ff50b809-d5db-5464-89fc-a33a728a176e" (reference "#PWR124") (unit 1))))
 	)
 	(symbol (lib_id "Device:C") (at 86.36 54.61 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "a03a058f-fbf2-5044-8920-2406bfacc6ce")
 		(property "Reference" "C1" (at 89.154 53.594 0) (effects (font (size 1.27 1.27)) (justify left)))
@@ -1432,30 +1838,30 @@
 		(property "Note" "X5R. Radio bursts reach about 500 mA" (at 86.36 54.61 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(pin "1" (uuid "aa12fca0-6fe1-5c23-9031-f9ac8855eaab"))
 		(pin "2" (uuid "24dfc089-f79f-57c7-84bd-717af5aaadfe"))
-		(instances (project "DesktopSpeaker-v2" (path "/f3419588-6eb8-506d-8acb-b64a50a2aaca/ff50b809-d5db-5464-89fc-a33a728a176e" (reference "C601") (unit 1))))
+		(instances (project "DesktopSpeaker-v2" (path "/f3419588-6eb8-506d-8acb-b64a50a2aaca/ff50b809-d5db-5464-89fc-a33a728a176e" (reference "C65") (unit 1))))
 	)
 	(symbol (lib_id "power:GND") (at 86.36 58.42 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "fcf7e6d9-d63c-59b3-b4f8-0b387678f941")
 		(property "Reference" "#PWR03" (at 86.36 63.5 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Value" "GND" (at 86.36 62.484 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 86.36 58.42 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(pin "1" (uuid "f54aabc2-7c0d-52cb-b956-c3451a9d4970"))
-		(instances (project "DesktopSpeaker-v2" (path "/f3419588-6eb8-506d-8acb-b64a50a2aaca/ff50b809-d5db-5464-89fc-a33a728a176e" (reference "#PWR603") (unit 1))))
+		(instances (project "DesktopSpeaker-v2" (path "/f3419588-6eb8-506d-8acb-b64a50a2aaca/ff50b809-d5db-5464-89fc-a33a728a176e" (reference "#PWR125") (unit 1))))
 	)
 	(symbol (lib_id "Device:C") (at 109.22 54.61 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "502f6791-efb7-5019-a2cb-62437e1833c1")
 		(property "Reference" "C2" (at 112.014 53.594 0) (effects (font (size 1.27 1.27)) (justify left)))
 		(property "Value" "100nF 16V" (at 112.014 55.626 0) (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 109.22 54.61 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 109.22 54.61 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Note" "X7R, at pin 2" (at 109.22 54.61 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(pin "1" (uuid "7c07b090-7249-5d46-b7e5-5a7d80cadbfc"))
 		(pin "2" (uuid "9f071ffd-e7fa-55ad-a5a7-e765635a2069"))
-		(instances (project "DesktopSpeaker-v2" (path "/f3419588-6eb8-506d-8acb-b64a50a2aaca/ff50b809-d5db-5464-89fc-a33a728a176e" (reference "C602") (unit 1))))
+		(instances (project "DesktopSpeaker-v2" (path "/f3419588-6eb8-506d-8acb-b64a50a2aaca/ff50b809-d5db-5464-89fc-a33a728a176e" (reference "C66") (unit 1))))
 	)
 	(symbol (lib_id "power:GND") (at 109.22 58.42 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "2997987d-ebf3-5a5c-85ef-a48d05eb7838")
 		(property "Reference" "#PWR04" (at 109.22 63.5 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Value" "GND" (at 109.22 62.484 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 109.22 58.42 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(pin "1" (uuid "d26a1f02-6aa1-502d-817d-883282542855"))
-		(instances (project "DesktopSpeaker-v2" (path "/f3419588-6eb8-506d-8acb-b64a50a2aaca/ff50b809-d5db-5464-89fc-a33a728a176e" (reference "#PWR604") (unit 1))))
+		(instances (project "DesktopSpeaker-v2" (path "/f3419588-6eb8-506d-8acb-b64a50a2aaca/ff50b809-d5db-5464-89fc-a33a728a176e" (reference "#PWR126") (unit 1))))
 	)
 	(symbol (lib_id "Device:C") (at 109.22 74.93 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "6bb3026c-85ab-50c3-b80e-2b26518bb8ce")
 		(property "Reference" "C3" (at 112.014 73.914 0) (effects (font (size 1.27 1.27)) (justify left)))
@@ -1464,39 +1870,131 @@
 		(property "Note" "With the 10k: Espressif's start-up delay. Hold ESP_EN low for 50 ms to reset" (at 109.22 74.93 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(pin "1" (uuid "d8113114-e369-5fbf-8261-b20163c76579"))
 		(pin "2" (uuid "47eb11e3-33a4-5f3f-812f-d0d15b5d69ca"))
-		(instances (project "DesktopSpeaker-v2" (path "/f3419588-6eb8-506d-8acb-b64a50a2aaca/ff50b809-d5db-5464-89fc-a33a728a176e" (reference "C603") (unit 1))))
+		(instances (project "DesktopSpeaker-v2" (path "/f3419588-6eb8-506d-8acb-b64a50a2aaca/ff50b809-d5db-5464-89fc-a33a728a176e" (reference "C67") (unit 1))))
 	)
 	(symbol (lib_id "power:GND") (at 109.22 78.74 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e53a8dd0-3f3e-5ab0-acf3-a016c3ad757f")
 		(property "Reference" "#PWR05" (at 109.22 83.82 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Value" "GND" (at 109.22 82.804 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 109.22 78.74 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(pin "1" (uuid "999c00ea-d627-5dd8-86d5-ee21807c1af8"))
-		(instances (project "DesktopSpeaker-v2" (path "/f3419588-6eb8-506d-8acb-b64a50a2aaca/ff50b809-d5db-5464-89fc-a33a728a176e" (reference "#PWR605") (unit 1))))
+		(instances (project "DesktopSpeaker-v2" (path "/f3419588-6eb8-506d-8acb-b64a50a2aaca/ff50b809-d5db-5464-89fc-a33a728a176e" (reference "#PWR127") (unit 1))))
 	)
 	(symbol (lib_id "Device:R") (at 187.96 67.31 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "53501823-fc0a-52b2-9c46-ebf2c7badc17")
 		(property "Reference" "R1" (at 189.865 66.294 0) (effects (font (size 1.27 1.27)) (justify left)))
 		(property "Value" "10k" (at 189.865 68.326 0) (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 187.96 67.31 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 187.96 67.31 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Note" "Normal start" (at 187.96 67.31 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(pin "1" (uuid "152e0b29-6023-5fa2-ab10-9af496eb2366"))
 		(pin "2" (uuid "e2c46ba1-7a53-573b-8334-cf4a77047aed"))
-		(instances (project "DesktopSpeaker-v2" (path "/f3419588-6eb8-506d-8acb-b64a50a2aaca/ff50b809-d5db-5464-89fc-a33a728a176e" (reference "R601") (unit 1))))
+		(instances (project "DesktopSpeaker-v2" (path "/f3419588-6eb8-506d-8acb-b64a50a2aaca/ff50b809-d5db-5464-89fc-a33a728a176e" (reference "R50") (unit 1))))
 	)
 	(symbol (lib_id "power:+3V3") (at 187.96 63.5 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "17f5b73d-cb68-5608-af45-c63181ee39ec")
 		(property "Reference" "#PWR06" (at 187.96 57.404 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Value" "+3V3" (at 187.96 59.182 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 187.96 63.5 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(pin "1" (uuid "019093d5-3240-5955-9dd0-c3a703e0af34"))
-		(instances (project "DesktopSpeaker-v2" (path "/f3419588-6eb8-506d-8acb-b64a50a2aaca/ff50b809-d5db-5464-89fc-a33a728a176e" (reference "#PWR606") (unit 1))))
+		(instances (project "DesktopSpeaker-v2" (path "/f3419588-6eb8-506d-8acb-b64a50a2aaca/ff50b809-d5db-5464-89fc-a33a728a176e" (reference "#PWR128") (unit 1))))
 	)
 	(symbol (lib_id "Device:R") (at 88.9 71.12 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "fd2eed27-4b5d-5dbf-bce8-73679de81038")
 		(property "Reference" "R2" (at 88.9 66.548 90) (effects (font (size 1.27 1.27))))
 		(property "Value" "10k" (at 88.9 68.326 90) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 88.9 71.12 90) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 88.9 71.12 90) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Note" "The MCU pin must not charge 1 uF directly" (at 88.9 71.12 90) (hide yes) (effects (font (size 1.27 1.27))))
 		(pin "1" (uuid "9aeeeee2-8d83-5339-8a09-0feefbebef0b"))
 		(pin "2" (uuid "cf1cc7ed-bef6-5638-8f76-0b61d38d97d7"))
-		(instances (project "DesktopSpeaker-v2" (path "/f3419588-6eb8-506d-8acb-b64a50a2aaca/ff50b809-d5db-5464-89fc-a33a728a176e" (reference "R602") (unit 1))))
+		(instances (project "DesktopSpeaker-v2" (path "/f3419588-6eb8-506d-8acb-b64a50a2aaca/ff50b809-d5db-5464-89fc-a33a728a176e" (reference "R51") (unit 1))))
+	)
+	(symbol (lib_id "Device:R") (at 233.68 76.2 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "9b5eb28f-fa39-5978-ba01-4f062f07f7c1")
+		(property "Reference" "R3" (at 233.68 71.628 90) (effects (font (size 1.27 1.27))))
+		(property "Value" "33R" (at 233.68 73.406 90) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 233.68 76.2 90) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Note" "At the radio module" (at 233.68 76.2 90) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "ae99138a-48ca-5bb0-839e-37d53939d8d3"))
+		(pin "2" (uuid "bf2eeeb7-44bf-5eff-b3e5-6fa8f7a43cbc"))
+		(instances (project "DesktopSpeaker-v2" (path "/f3419588-6eb8-506d-8acb-b64a50a2aaca/ff50b809-d5db-5464-89fc-a33a728a176e" (reference "R97") (unit 1))))
+	)
+	(symbol (lib_id "Device:R") (at 233.68 83.82 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "6a3a2230-72d7-5aa9-b757-57274066ea0e")
+		(property "Reference" "R4" (at 233.68 79.248 90) (effects (font (size 1.27 1.27))))
+		(property "Value" "33R" (at 233.68 81.026 90) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 233.68 83.82 90) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Note" "At the radio module" (at 233.68 83.82 90) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "fe1f63b8-263b-5fd6-ad0d-0cb6baa7b163"))
+		(pin "2" (uuid "5ac5ea8a-7b8b-5efa-b0d4-694fab72bb14"))
+		(instances (project "DesktopSpeaker-v2" (path "/f3419588-6eb8-506d-8acb-b64a50a2aaca/ff50b809-d5db-5464-89fc-a33a728a176e" (reference "R98") (unit 1))))
+	)
+	(symbol (lib_id "DS2:505575-0771") (at 256.54 106.68 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp yes) (uuid "deab35b1-7405-592c-bdc6-e0bb680ce7d5")
+		(property "Reference" "J1" (at 260.604 104.648 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "MICROPHONE" (at 260.604 106.68 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "DS2:Molex_Micro-Lock_Plus_505575-0771_1x07-1MP_P2.00mm_Vertical" (at 256.54 106.68 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "MPN" "505575-0771" (at 256.54 106.68 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Note" "Not fitted: solder it on when a microphone is wanted. For a digital I2S microphone, for calls. Pin 1 +3.3 V, 2 GND, 3 bit clock, 4 GND, 5 word clock, 6 data, 7 GND. The radio drives it with its second I2S port: IO32, IO33, IO35. Housing 505570-0701, crimps 505572-1000. 7 ways: no other plug in the speaker has 7" (at 256.54 106.68 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "6d738815-ee5d-537d-945f-88743137f1ee"))
+		(pin "2" (uuid "42a73163-db29-5c4f-a81e-680580e270e8"))
+		(pin "3" (uuid "c5e5060a-bb67-5aa9-bbec-c95e7a7d7abf"))
+		(pin "4" (uuid "73b36a84-02d6-55e6-b17d-0716fa6a552b"))
+		(pin "5" (uuid "f5eec518-b926-5db8-81fb-e88b71d570f9"))
+		(pin "6" (uuid "c3d90149-c014-5a66-86f4-d54c7e1e3323"))
+		(pin "7" (uuid "efd2ada7-33b2-5f59-97f5-c09426417233"))
+		(pin "MP" (uuid "f2c50636-f2d7-5707-9e6a-e7b5baa5a8d2"))
+		(instances (project "DesktopSpeaker-v2" (path "/f3419588-6eb8-506d-8acb-b64a50a2aaca/ff50b809-d5db-5464-89fc-a33a728a176e" (reference "J13") (unit 1))))
+	)
+	(symbol (lib_id "power:GND") (at 256.54 119.38 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "164e07b0-b295-5eec-8e9b-fbabef33d118")
+		(property "Reference" "#PWR07" (at 256.54 124.46 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Value" "GND" (at 256.54 123.444 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 256.54 119.38 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "491b5294-747e-5511-ae5b-1dbcbf462184"))
+		(instances (project "DesktopSpeaker-v2" (path "/f3419588-6eb8-506d-8acb-b64a50a2aaca/ff50b809-d5db-5464-89fc-a33a728a176e" (reference "#PWR129") (unit 1))))
+	)
+	(symbol (lib_id "power:+3V3") (at 243.84 99.06 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "16425138-a49f-541c-a3e5-a3cd3e67c3b9")
+		(property "Reference" "#PWR08" (at 243.84 92.964 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Value" "+3V3" (at 243.84 94.742 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 243.84 99.06 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "4c326b89-94b0-5a20-b6d7-d75d061cdd25"))
+		(instances (project "DesktopSpeaker-v2" (path "/f3419588-6eb8-506d-8acb-b64a50a2aaca/ff50b809-d5db-5464-89fc-a33a728a176e" (reference "#PWR130") (unit 1))))
+	)
+	(symbol (lib_id "power:GND") (at 251.46 101.6 270) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "697b0f4c-627a-5665-adb8-acc58e3a7f52")
+		(property "Reference" "#PWR09" (at 246.38 101.6 90) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Value" "GND" (at 248.158 101.6 90) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "Footprint" "" (at 251.46 101.6 90) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "7861886a-d59a-55ab-8900-947f99a5b1db"))
+		(instances (project "DesktopSpeaker-v2" (path "/f3419588-6eb8-506d-8acb-b64a50a2aaca/ff50b809-d5db-5464-89fc-a33a728a176e" (reference "#PWR131") (unit 1))))
+	)
+	(symbol (lib_id "power:GND") (at 251.46 106.68 270) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "deff69ea-f1a2-5ed3-b49d-1bf1bd8b7252")
+		(property "Reference" "#PWR10" (at 246.38 106.68 90) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Value" "GND" (at 248.158 106.68 90) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "Footprint" "" (at 251.46 106.68 90) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "df8babe1-22c8-55d3-b497-301889bc205e"))
+		(instances (project "DesktopSpeaker-v2" (path "/f3419588-6eb8-506d-8acb-b64a50a2aaca/ff50b809-d5db-5464-89fc-a33a728a176e" (reference "#PWR132") (unit 1))))
+	)
+	(symbol (lib_id "power:GND") (at 251.46 114.3 270) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "97f011be-ac2e-5328-a916-8a42c10a0e0c")
+		(property "Reference" "#PWR11" (at 246.38 114.3 90) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Value" "GND" (at 248.158 114.3 90) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "Footprint" "" (at 251.46 114.3 90) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "00729663-4de7-561f-8bca-cc88b4daad04"))
+		(instances (project "DesktopSpeaker-v2" (path "/f3419588-6eb8-506d-8acb-b64a50a2aaca/ff50b809-d5db-5464-89fc-a33a728a176e" (reference "#PWR133") (unit 1))))
+	)
+	(symbol (lib_id "power:+3V3") (at 213.36 99.06 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "df47cfd0-85f3-546e-8119-89ec036e63ee")
+		(property "Reference" "#PWR12" (at 213.36 92.964 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Value" "+3V3" (at 213.36 94.742 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 213.36 99.06 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "8af74f8a-16a7-5ea5-9c6e-f8ae8e6f3f61"))
+		(instances (project "DesktopSpeaker-v2" (path "/f3419588-6eb8-506d-8acb-b64a50a2aaca/ff50b809-d5db-5464-89fc-a33a728a176e" (reference "#PWR134") (unit 1))))
+	)
+	(symbol (lib_id "Device:C") (at 213.36 102.87 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "4cf9666c-9acc-50ec-b330-385de95cc0f3")
+		(property "Reference" "C4" (at 216.154 101.854 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "100nF 16V" (at 216.154 103.886 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 213.36 102.87 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Note" "X7R, at the microphone plug" (at 213.36 102.87 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "2f13c039-99ba-54bd-bea2-7f330a2f17d3"))
+		(pin "2" (uuid "44df032e-fb4f-541a-9da0-5310c3480626"))
+		(instances (project "DesktopSpeaker-v2" (path "/f3419588-6eb8-506d-8acb-b64a50a2aaca/ff50b809-d5db-5464-89fc-a33a728a176e" (reference "C148") (unit 1))))
+	)
+	(symbol (lib_id "power:GND") (at 213.36 106.68 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "95a0e5a4-834c-5b30-b386-7072f28ccf6a")
+		(property "Reference" "#PWR13" (at 213.36 111.76 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Value" "GND" (at 213.36 110.744 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 213.36 106.68 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "ca5f679a-e6ce-59f9-8b69-0e1219336978"))
+		(instances (project "DesktopSpeaker-v2" (path "/f3419588-6eb8-506d-8acb-b64a50a2aaca/ff50b809-d5db-5464-89fc-a33a728a176e" (reference "#PWR135") (unit 1))))
 	)
 	(sheet_instances (path "/" (page "1")))
 	(embedded_fonts no)

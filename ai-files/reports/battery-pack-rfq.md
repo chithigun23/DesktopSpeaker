@@ -1,6 +1,6 @@
 # Battery pack quote request
 
-**Draft, nothing has been sent. Chithi sends it.** 4S1P version for v2, 2026-12-24. The older 1S versions are at the end as history: don't send those.
+**Draft, nothing has been sent. Chithi sends it.** 4S1P version for v2, 2026-12-24; plug changed to Molex Micro-Lock Plus on 2026-12-25. The older 1S versions are at the end as history: don't send those.
 
 Send to: Keeppower (keeppower.com.cn sales), CM Batteries (cmbatteries.com) or any pack assembler. `sourcing-2026-10-12.md` section 4 lists the candidates found. Send it after the enclosure has been approved, because the outline in item 6 comes from it.
 
@@ -15,7 +15,7 @@ I need a custom 4S1P lithium-ion pack for a portable speaker prototype. Please q
 2. **Protection board** on the pack, common port (charge and discharge through the same two terminals), with **cell balancing**:
    - over-charge 4.25 V per cell, over-discharge 2.5 to 2.8 V per cell;
    - continuous discharge 7 A or more, continuous charge 5 A or more;
-   - discharge over-current trip between 8 A and 12 A, with a delay of at least 10 ms. A board that trips above 15 A is not acceptable;
+   - discharge over-current trip between 8 A and 12 A, the closer to 8 A the better, with a delay of at least 10 ms. A board that trips above 15 A is not acceptable;
    - short-circuit protection;
    - own consumption below 20 uA;
    - passive balancing, 40 mA or more per cell. Please state the cell voltage at which balancing starts. I prefer 4.10 to 4.15 V;
@@ -24,14 +24,17 @@ I need a custom 4S1P lithium-ion pack for a portable speaker prototype. Please q
    - a fuse of about 15 A in the positive lead, rated for at least 32 V DC, with a breaking capacity above the pack's short-circuit current (please state both);
    - a thermal cut-off of about 85 C touching the cells, in series with the pack, that holds at least 7 A at 45 C ambient.
 4. **Thermistor:** one 10 kOhm NTC at 25 C, B25/85 about 3435 K (103AT-2 type), glued between two cells at mid-length. **Both of its wires come out separately. Neither may be joined to the pack's negative terminal.**
-5. **Leads and plug:** Molex Micro-Fit 3.0 housing **43025-0800** (genuine Molex, 8-way, 2 rows) with crimps 43030-0007. Lead length 100 mm (+10/-0), measured from the wrap to the back of the plug.
+5. **Leads and plug:** Molex Micro-Lock Plus 2.0 mm housing **505570-0901** (genuine Molex, 9-way, 1 row) with crimps **505572-1000**, crimped with the tool Molex names for them. Lead length 100 mm (+10/-0), measured from the wrap to the back of the plug. The crimp takes 22 to 26 AWG with insulation of 0.9 to 1.5 mm outside diameter.
 
    | Pin | Connection | Wire |
    |---|---|---|
-   | 1, 2, 5 | Pack positive, three wires | 20 AWG each |
-   | 3, 4, 8 | Pack negative, three wires | 20 AWG each |
-   | 6 | Thermistor, wire A | 24 AWG |
-   | 7 | Thermistor, wire B | 24 AWG |
+   | 1, 2, 3 | Pack positive, three wires | 22 AWG each |
+   | 4 | Empty, no crimp | none |
+   | 5, 6, 7 | Pack negative, three wires | 22 AWG each |
+   | 8 | Thermistor, wire A | 24 AWG |
+   | 9 | Thermistor, wire B | 24 AWG |
+
+   All three wires of a group must be the same length, so they share the current.
 
    A wrong pin order destroys the product, so please send a photo of the finished plug with the pin numbers marked.
 6. **Outline:** two by two cells, side by side: 44 x 44 x 80 mm or smaller, including the protection board, wrap and tape. The hard limit is 45.5 x 45.5 x 80 mm. Round the four long edges to about 10 mm radius, following the cells. The leads leave from the top long side, 15 to 20 mm from one end. The pack sits in a closed bay with vents to the outside. Please send a dimensioned drawing with the quote, showing the board, the fuse, the thermal cut-off and where the leads leave.
@@ -42,7 +45,8 @@ Thank you.
 ---
 
 Notes for Chithi
-- **Check the plug before the first connection:** with a meter, pins 1, 2 and 5 positive, 3, 4 and 8 negative, and no connection from pins 6 or 7 to any of them. Then connect with USB unplugged and the rocker off.
+- **Check the plug before the first connection:** with a meter, pins 1, 2 and 3 positive, 5, 6 and 7 negative, and no connection from pins 8 or 9 to any of them. Then connect with USB unplugged and the rocker off.
+- **Why three wires each way:** the crimps are rated 3.0 A at most, and the pack gives up to 6 A, so 2.0 A per contact.
 - **Why the trip point is 8 to 12 A:** the charger chip on the board carries at most 6 A RMS from the battery. The board's own fuse is 10 A and only acts on a short circuit.
 - **Why the separate thermistor wires:** the rocker switch opens one of them, which stops the charger while the battery is switched off.
 - **Balancing only works near full charge.** If firmware stops charging early to save the cells, for example at 4.1 V, a board that starts balancing at 4.2 V never balances. Firmware then needs a full charge now and then.

@@ -58,12 +58,24 @@ syms = [
     box("OPA1688", 4, 5, fp="Package_SO:SOIC-8_3.9x4.9mm_P1.27mm", descr="Dual op-amp, 36 V, low distortion",
         left=((3, "+INA", I, 3), (2, "-INA", I, 1), (5, "+INB", I, -1), (6, "-INB", I, -3)),
         right=((1, "OUTA", O, 2), (7, "OUTB", O, -2)), top=((8, "V+", PI, 0),), bottom=((4, "V-", PI, 0),)),
-    # G-Switch drawing C-GT03321667P-01. 9 and 10 are a switch of their own, not joined to the plug. 11 is the metal shell
-    box("GT-3321667P-01", 5, 7, fp="DS2:Jack_4.4mm_G-Switch_GT-3321667P-01", descr="4.4 mm balanced headphone socket, 5 poles",
-        left=((8, "L+", P, 6), (7, "L+", P, 5), (6, "L-", P, 3), (5, "R+", P, 1), (4, "R+", P, 0), (3, "R-", P, -2), (2, "R-", P, -3), (10, "DETECT", P, -5)),
-        right=((9, "SWITCH", P, 5), (1, "GND", P, 0), (11, "SHELL", P, -5))),
+    # G-Switch drawing PJ-4R001A-5NGD01 A0. 9 and 10 are a switch of their own, not joined to the plug
+    box("PJ-4R001A-5NGD01", 5, 7, fp="DS2:Jack_4.4mm_G-Switch_PJ-4R001A-5NGD01", descr="4.4 mm balanced headphone socket, 5 poles",
+        left=((11, "L+", P, 6), (12, "L+", P, 5), (4, "L-", P, 3), (8, "L-", P, 2), (3, "R+", P, 0), (7, "R+", P, -1), (2, "R-", P, -3), (6, "R-", P, -4), (10, "DETECT", P, -6)),
+        right=((9, "SWITCH", P, 5), (1, "GND", P, 0), (5, "GND", P, -1))),
 ]
-syms += [take(DOCS / "kicad-library/symbols/Molex.kicad_sym", f"505578-0{k}71", None).replace('"Molex:', '"DS2:') for k in (2, 4, 5)]
+syms += [take(DOCS / "kicad-library/symbols/Molex.kicad_sym", n, None).replace('"Molex:', '"DS2:') for n in ("505578-0471", "505578-0571", "505578-0971", "505575-0671", "505575-0771", "505575-0871")]
+
+
+def upside_down(s, n):
+    """pin n at the top instead of pin 1, so the speaker wires do not cross in the drawing"""
+    at = {k: re.search(r'\(pin passive line\s+\(at ([-\d.]+ [-\d.]+ \d+)\)(?:(?!\(pin ).)*?\(number "%d"' % k, s, re.S) for k in range(1, n + 1)}
+    assert all(at.values())
+    for k, m in sorted(at.items(), key=lambda i: -i[1].start()):
+        s = s[:m.start(1)] + at[n + 1 - k][1] + s[m.end(1):]
+    return s
+
+
+syms = [upside_down(s, 4) if '(symbol "505578-0471"' in s else upside_down(s, 5) if '(symbol "505578-0571"' in s else s for s in syms]
 out = V2 / "lib/DS2.kicad_symdir"
 out.mkdir(exist_ok=True)
 for s in syms:

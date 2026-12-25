@@ -221,7 +221,7 @@
 				)
 			)
 			(pin passive line
-				(at -5.08 5.08 0)
+				(at -5.08 -5.08 0)
 				(length 3.81)
 				(name "Pin_1"
 					(effects
@@ -239,7 +239,7 @@
 				)
 			)
 			(pin passive line
-				(at -5.08 2.54 0)
+				(at -5.08 -2.54 0)
 				(length 3.81)
 				(name "Pin_2"
 					(effects
@@ -275,7 +275,7 @@
 				)
 			)
 			(pin passive line
-				(at -5.08 -2.54 0)
+				(at -5.08 2.54 0)
 				(length 3.81)
 				(name "Pin_4"
 					(effects
@@ -293,7 +293,7 @@
 				)
 			)
 			(pin passive line
-				(at -5.08 -5.08 0)
+				(at -5.08 5.08 0)
 				(length 3.81)
 				(name "Pin_5"
 					(effects

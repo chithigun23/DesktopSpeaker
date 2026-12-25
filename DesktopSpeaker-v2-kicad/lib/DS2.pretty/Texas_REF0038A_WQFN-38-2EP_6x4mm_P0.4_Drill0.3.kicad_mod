@@ -425,22 +425,6 @@
 		(thermal_bridge_angle 45)
 		(uuid "4cebaed9-701b-49ee-852b-8dc84efca19b")
 	)
-	(pad "" smd roundrect
-		(at 1.56 -0.69 180)
-		(size 1.4 1.17)
-		(layers "F.Paste")
-		(roundrect_rratio 0.2136752137)
-		(thermal_bridge_angle 45)
-		(uuid "09991e53-3070-4940-83f4-de739d835508")
-	)
-	(pad "" smd roundrect
-		(at 1.56 0.69 180)
-		(size 1.4 1.17)
-		(layers "F.Paste")
-		(roundrect_rratio 0.2136752137)
-		(thermal_bridge_angle 45)
-		(uuid "5f8cbff4-803e-4846-b421-6f5792329e82")
-	)
 	(pad "1" smd roundrect
 		(at -2.925 -1)
 		(size 0.55 0.2)
@@ -820,5 +804,29 @@
 		(rotate
 			(xyz 0 0 0)
 		)
+	)
+	(pad "" smd roundrect
+		(at 1.07 -0.65)
+		(size .48 1.1)
+		(layers "F.Paste")
+		(roundrect_rratio 0.2)
+	)
+	(pad "" smd roundrect
+		(at 1.07 0.65)
+		(size .48 1.1)
+		(layers "F.Paste")
+		(roundrect_rratio 0.2)
+	)
+	(pad "" smd roundrect
+		(at 2.05 -0.65)
+		(size .48 1.1)
+		(layers "F.Paste")
+		(roundrect_rratio 0.2)
+	)
+	(pad "" smd roundrect
+		(at 2.05 0.65)
+		(size .48 1.1)
+		(layers "F.Paste")
+		(roundrect_rratio 0.2)
 	)
 )

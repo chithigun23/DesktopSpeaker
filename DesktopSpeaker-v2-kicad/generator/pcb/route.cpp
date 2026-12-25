@@ -35,41 +35,42 @@ template<class V>void stamp(V&v,int c,const vector<array<int,2>>&o,int s){int x=
 void mark(int j,int s){for(auto&p:R[j].p)for(auto&n:p.n){for(int k=0;k<K;k++)stamp(cnt[(int)n.l][k],n.c,disc[(int)n.k][k],s);stamp(vcnt,n.c,dtv[(int)n.k],s);if(J[j].plane){for(int k=0;k<K;k++)stamp(gcn[(int)n.l][k],n.c,disc[(int)n.k][k],s);stamp(gvc,n.c,dtv[(int)n.k],s);}if(J[j].cls)stamp(soft[J[j].cls],n.c,dsoft,s);}
  for(int c:R[j].via){for(int l=0;l<2;l++)for(int k=0;k<K;k++)stamp(cnt[l][k],c,dvt[k],s);stamp(vcnt,c,dvv,s);stamp(hcnt,c,dhh,s);if(J[j].plane){for(int l=0;l<2;l++)for(int k=0;k<K;k++)stamp(gcn[l][k],c,dvt[k],s);stamp(gvc,c,dvv,s);}}}
 static const int DX[8]={1,1,0,-1,-1,-1,0,1},DY[8]={0,1,1,1,0,-1,-1,-1};
+static const double TC=2.5;   // price of a 45 degree corner. Right angles are not allowed, and a square T-join costs 15. smooth.py straightens the result
 double pres=.6,WH=1.35;thread_local vector<float> gs[2];thread_local vector<uint32_t> seen[2],cl[2];thread_local vector<int> par[2];thread_local vector<int8_t> pd[2],pk[2];thread_local vector<uint8_t> tgt[2];thread_local uint32_t stampid=0;
 void tinit(){if(gs[0].size())return;for(int l=0;l<2;l++){gs[l].assign(NC,0);seen[l].assign(NC,0);cl[l].assign(NC,0);par[l].assign(NC,-1);pd[l].assign(NC,-1);pk[l].assign(NC,0);tgt[l].assign(NC,0);}}
 // cost of a step into cell c on layer l for job j; sets the width class. <0: blocked
 inline double cell(const Job&j,int l,int c,int&k){
  double best=-1;for(int q=j.wmax;q>=j.wmin;q--){int16_t o=own[l][q][c];if(o!=-1&&o!=j.net)continue;double m=1+.55*(WD[j.wmax]/WD[q]-1);double n=cnt[l][q][c]-(j.plane?gcn[l][q][c]:0);double v=m*(1+hist[l][c])+(n>0?pres*(1+min(n,20.)*.05):0);if(best<0||v<best){best=v;k=q;}if(n==0)break;}
  if(best<0)return-1;if(fnet[l][c]!=-1&&fnet[l][c]!=j.net)best*=1+fcost[l][c];if(l==1){best*=j.bmul;if(j.cls==2&&nob[0][c])return-1;if(j.cls==1&&nob[0][c])best+=4;}
- if(j.cls){int o=j.cls;for(int q=1;q<4;q++)if(q!=o||o==1)best+=.35*min<int>(soft[q][c],3)*(q==o?.5:1);if(o==2&&nob[1][c])best+=6;}return best;}
-inline double viac(const Job&j,int c){int16_t o=vown[c];if((o!=-1&&o!=j.net)||vbad[c]||hcnt[c]>60000)return-1;double v=(j.plane?6:20)*(1+vhist[c])+(vcnt[c]-(j.plane?gvc[c]:0)>0?pres*12:0)+(hcnt[c]?pres*25:0);for(int l=0;l<2;l++)if(fnet[l][c]!=-1&&fnet[l][c]!=j.net)v+=fcost[l][c]*2;return v;}
+ if(j.cls){int o=j.cls;for(int q=1;q<4;q++)if(q!=o||o==1)best+=.35*min<int>(soft[q][c],3)*(q==o?.5:1);if(nob[1][c])best+=o==2?6:4;}return best;}
+inline double viac(const Job&j,int c){int16_t o=vown[c];if((o!=-1&&o!=j.net)||vbad[c]||hcnt[c]>60000)return-1;double v=(j.plane?6:j.cls==1?30:22)*(1+vhist[c])+(vcnt[c]-(j.plane?gvc[c]:0)>0?pres*12:0)+(hcnt[c]?pres*25:0);for(int l=0;l<2;l++)if(fnet[l][c]!=-1&&fnet[l][c]!=j.net)v+=fcost[l][c]*2;return v;}
 bool routeJob(int ji){tinit();Job&j=J[ji];Res&r=R[ji];r=Res();int n=j.c.size();vector<vector<array<int,2>>> cells(n);
  for(int i=0;i<n;i++)for(auto&q:j.c[i].p){double best=1e9;int bc=-1;size_t s0=cells[i].size();area(q.second,0,[&](int c,double){double x=(c%NX)*G,y=(c/NX)*G;double in=1e9;for(size_t a=0,b=q.second.size()-1;a<q.second.size();b=a++){double ax=q.second[b][0],ay=q.second[b][1],dx=q.second[a][0]-ax,dy=q.second[a][1]-ay,L=dx*dx+dy*dy,t=L?max(0.,min(1.,((x-ax)*dx+(y-ay)*dy)/L)):0;in=min(in,hypot(x-ax-t*dx,y-ay-t*dy));}
     if(in>=.09)for(int l=0;l<2;l++)if(q.first&(1<<l))cells[i].push_back({c,l});if(-in<best){best=-in;bc=c;}});if(cells[i].size()==s0&&bc>=0)for(int l=0;l<2;l++)if(q.first&(1<<l))cells[i].push_back({bc,l});}
  vector<char> done(n,0);int start=0;if(!j.plane){size_t m=0;for(int i=0;i<n;i++)if(cells[i].size()>m){m=cells[i].size();start=i;}}
  int wx0=NX,wy0=NY,wx1=0,wy1=0;for(auto&v:cells)for(auto&c:v){int x=c[0]%NX,y=c[0]/NX;wx0=min(wx0,x);wx1=max(wx1,x);wy0=min(wy0,y);wy1=max(wy1,y);}{int m=j.plane?120:240;wx0=max(0,wx0-m);wy0=max(0,wy0-m);wx1=min(NX-1,wx1+m);wy1=min(NY-1,wy1+m);}
- vector<array<int,2>> tree=cells[start];done[start]=1;int left=j.plane?1:n-1;r.ok=true;
+ vector<array<int,3>> tree;for(auto&c:cells[start])tree.push_back({c[0],c[1],-1});done[start]=1;int left=j.plane?1:n-1;r.ok=true;
  while(left--){ // target: closest component not joined yet
   int tg=-1;double bd=1e18;double tx0=0,ty0=0,tx1=0,ty1=0;
   if(!j.plane){for(int i=0;i<n;i++)if(!done[i]){double d=1e18;size_t st=max<size_t>(1,tree.size()/400),s2=max<size_t>(1,cells[i].size()/40);for(size_t a=0;a<tree.size();a+=st)for(size_t b=0;b<cells[i].size();b+=s2){double x=tree[a][0]%NX-cells[i][b][0]%NX,y=tree[a][0]/NX-cells[i][b][0]/NX;d=min(d,hypot(x,y));}if(d<bd){bd=d;tg=i;}}
    tx0=ty0=1e9;tx1=ty1=-1e9;for(auto&c:cells[tg]){double x=c[0]%NX,y=c[0]/NX;tx0=min(tx0,x);tx1=max(tx1,x);ty0=min(ty0,y);ty1=max(ty1,y);}}
   stampid++;auto H=[&](int c){if(j.plane)return 0.;double x=c%NX,y=c/NX;double dx=max(0.,max(tx0-x,x-tx1)),dy=max(0.,max(ty0-y,y-ty1));return WH*(max(dx,dy)+(SQ-1)*min(dx,dy));};
   typedef tuple<float,int,int8_t> Q;priority_queue<Q,vector<Q>,greater<Q>> q;if(!j.plane)for(auto&c:cells[tg])tgt[c[1]][c[0]]=1;
-  for(auto&c:tree){int l=c[1],k;if(cell(j,l,c[0],k)<0)continue;gs[l][c[0]]=0;seen[l][c[0]]=stampid;par[l][c[0]]=-1;pd[l][c[0]]=-1;pk[l][c[0]]=k;q.push(Q(H(c[0]),c[0],l));}
+  for(auto&c:tree){int l=c[1],k;if(cell(j,l,c[0],k)<0)continue;gs[l][c[0]]=0;seen[l][c[0]]=stampid;par[l][c[0]]=-1;pd[l][c[0]]=c[2];pk[l][c[0]]=k;q.push(Q(H(c[0]),c[0],l));}
   int ec=-1,el=0;bool endvia=false;long ex=0;
   float gv=1e18;int gvc=-1,gvl=0;
   while(!q.empty()){auto[f,c,l]=q.top();q.pop();if(cl[(int)l][c]==stampid)continue;cl[(int)l][c]=stampid;ex++;float g0=gs[(int)l][c];if(j.plane){if(gvc>=0&&g0>=gv){ec=gvc;el=gvl;endvia=true;break;}if(goal[c]&&par[(int)l][c]!=-1){ec=c;el=l;break;}double v=viac(j,c);if(v>=0&&!nob[2][c]&&g0+v<gv){gv=g0+v;gvc=c;gvl=l;}}
    else if(tgt[(int)l][c]){ec=c;el=l;break;}
    int x=c%NX,y=c/NX,pdv=pd[(int)l][c];
-   for(int d=0;d<8;d++){int t=0;if(pdv>=0){t=abs(d-pdv);t=min(t,8-t);if(t>2)continue;}int a=x+DX[d],b=y+DY[d];if(a<wx0||b<wy0||a>wx1||b>wy1)continue;int e=id(a,b);if(cl[(int)l][e]==stampid)continue;int k;double w=cell(j,l,e,k);if(w<0)continue;float g=g0+w*(d&1?SQ:1)+(t==1?.6:t==2?4:0);if(seen[(int)l][e]!=stampid||g<gs[(int)l][e]){seen[(int)l][e]=stampid;gs[(int)l][e]=g;par[(int)l][e]=c;pd[(int)l][e]=d;pk[(int)l][e]=k;q.push(Q(g+H(e),e,l));}}
+   for(int d=0;d<8;d++){int t=0;if(pdv>=8)t=((d-pdv)&3)==2?3:0;else if(pdv>=0){t=abs(d-pdv);t=min(t,8-t);if(t>1)continue;}int a=x+DX[d],b=y+DY[d];if(a<wx0||b<wy0||a>wx1||b>wy1)continue;int e=id(a,b);if(cl[(int)l][e]==stampid)continue;int k;double w=cell(j,l,e,k);if(w<0)continue;float g=g0+w*(d&1?SQ:1)+(t==1?TC:t==3?15:0);if(seen[(int)l][e]!=stampid||g<gs[(int)l][e]){seen[(int)l][e]=stampid;gs[(int)l][e]=g;par[(int)l][e]=c;pd[(int)l][e]=d;pk[(int)l][e]=k;q.push(Q(g+H(e),e,l));}}
    if(!j.plane){double v=viac(j,c);int o=1-l;if(v>=0&&cl[o][c]!=stampid){int k;double w=cell(j,o,c,k);if(w>=0){float g=g0+v;if(seen[o][c]!=stampid||g<gs[o][c]){seen[o][c]=stampid;gs[o][c]=g;par[o][c]=-2-c;pd[o][c]=-1;pk[o][c]=k;q.push(Q(g+H(c),c,(int8_t)o));}}}}
   }
   if(ec<0&&gvc>=0){ec=gvc;el=gvl;endvia=true;}
   if(!j.plane)for(auto&c:cells[tg])tgt[c[1]][c[0]]=0;
   if(ec<0){r.ok=false;if(tg>=0)done[tg]=1;continue;}
   if(endvia)r.via.push_back(ec);
-  Path p;int c=ec,l=el;while(true){p.n.push_back({c,(int8_t)l,pk[l][c],pd[l][c]});tree.push_back({c,l});int u=par[l][c];if(u==-1)break;if(u<=-2){r.via.push_back(c);r.p.push_back(p);p.n.clear();l=1-l;continue;}c=u;}
-  r.p.push_back(p);if(tg>=0){done[tg]=1;for(auto&e:cells[tg])tree.push_back(e);}
+  Path p;int c=ec,l=el;while(true){p.n.push_back({c,(int8_t)l,pk[l][c],pd[l][c]});tree.push_back({c,l,pd[l][c]<0?-1:8+(pd[l][c]&3)});int u=par[l][c];if(u==-1)break;if(u<=-2){r.via.push_back(c);r.p.push_back(p);p.n.clear();l=1-l;continue;}c=u;}
+  r.p.push_back(p);if(tg>=0){done[tg]=1;for(auto&e:cells[tg])tree.push_back({e[0],e[1],-1});}
  }return r.ok;}
 struct Pool{vector<thread> w;mutex m;condition_variable a,b;vector<int> q;size_t nx=0;int busy=0;bool end=false; // keeps its threads, so their big arrays are set up once
  void start(int n){for(int i=0;i<n;i++)w.emplace_back([this]{unique_lock<mutex> k(m);while(true){a.wait(k,[&]{return end||nx<q.size();});if(end)return;int j=q[nx++];busy++;k.unlock();routeJob(j);k.lock();busy--;if(nx>=q.size()&&!busy)b.notify_all();}});}
@@ -95,7 +96,7 @@ int main(int ac,char**av){ifstream f(av[1]);int iters=atoi(av[2]);mt19937 rg(ato
  int N=J.size();R.resize(N);vector<int> o(N);iota(o.begin(),o.end(),0);stable_sort(o.begin(),o.end(),[&](int a,int b){return J[a].pr<J[b].pr;});
  vector<array<double,4>> bb(N);for(int j=0;j<N;j++){auto&b=bb[j];b={1e9,1e9,-1e9,-1e9};for(auto&c:J[j].c)for(auto&q:c.p)for(auto&p:q.second){b[0]=min(b[0],p[0]-1.5);b[1]=min(b[1],p[1]-1.5);b[2]=max(b[2],p[0]+1.5);b[3]=max(b[3],p[1]+1.5);}}
  double share=.45;int TH=ac>5?atoi(av[5]):6;pool.start(TH); // jobs far apart are routed at the same time
- auto run=[&](vector<int> q,bool keepold){while(q.size()){vector<int> b,rest;for(int j:q){bool ok=(int)b.size()<TH;if(ok)for(int i:b){double w=min(bb[i][2],bb[j][2])-max(bb[i][0],bb[j][0]),h=min(bb[i][3],bb[j][3])-max(bb[i][1],bb[j][1]);auto ar=[&](int k){return(bb[k][2]-bb[k][0])*(bb[k][3]-bb[k][1]);};if(w>0&&h>0&&w*h>share*min(ar(i),ar(j))){ok=false;break;}}if(ok)b.push_back(j);else rest.push_back(j);}
+ auto run=[&](vector<int> q,bool keepold){while(q.size()){vector<int> b,rest;for(int j:q){bool ok=(int)b.size()<(keepold?1:TH);if(ok)for(int i:b){double w=min(bb[i][2],bb[j][2])-max(bb[i][0],bb[j][0]),h=min(bb[i][3],bb[j][3])-max(bb[i][1],bb[j][1]);auto ar=[&](int k){return(bb[k][2]-bb[k][0])*(bb[k][3]-bb[k][1]);};if(w>0&&h>0&&w*h>share*min(ar(i),ar(j))){ok=false;break;}}if(ok)b.push_back(j);else rest.push_back(j);}
    vector<Res> old;for(int j:b){mark(j,-1);old.push_back(R[j]);}
    pool.go(b);
    for(size_t i=0;i<b.size();i++){if(keepold&&(!R[b[i]].ok||conflicts(b[i],false)))R[b[i]]=old[i];mark(b[i],1);}q=rest;}};
@@ -103,11 +104,12 @@ int main(int ac,char**av){ifstream f(av[1]);int iters=atoi(av[2]);mt19937 rg(ato
   ifstream w(av[6]);string line;map<string,int> nm;for(int j=0;j<N;j++)nm[J[j].name]=j;int cur=-1;while(getline(w,line)){stringstream s(line);string a;s>>a;if(a=="N"){string b;s>>b;cur=nm.count(b)?nm[b]:-1;if(cur>=0)R[cur].ok=true;}else if(cur>=0&&a=="T"){int l,n;s>>l>>n;Path p;for(int i=0;i<n;i++){int x,y,k;s>>x>>y>>k;p.n.push_back({id(x,y),(int8_t)l,(int8_t)k,0});}R[cur].p.push_back(p);}else if(cur>=0&&a=="V"){int x,y;s>>x>>y;R[cur].via.push_back(id(x,y));}}
   // drop what now touches fixed copper
   vector<int> miss;for(int j=0;j<N;j++){bool bad=!R[j].ok;for(auto&p:R[j].p)for(auto&n:p.n){int16_t q=own[(int)n.l][(int)n.k][n.c];if(q!=-1&&q!=J[j].net)bad=true;}for(int c:R[j].via)if((vown[c]!=-1&&vown[c]!=J[j].net)||vbad[c])bad=true;if(bad){R[j]=Res();miss.push_back(j);}else mark(j,1);}
-  fprintf(stderr,"warm start, %d jobs new\n",(int)miss.size());it0=(atoi(av[3])*3)%10+1;pres=.6*pow(1.22,it0);share=0;run(miss,false);}
- else run(o,false);int bestc=INT_MAX;vector<Res> best;double t1=el();
- for(int it=1;it<=iters&&el()<lim;it++){pres=min(80.,.6*pow(1.22,it+it0));vector<int> bad;int tot=0,fail=0;for(int j:o){mark(j,-1);int n=conflicts(j,true);mark(j,1);if(!R[j].ok)fail++;if(n||!R[j].ok)bad.push_back(j);tot+=n;}
+  {ifstream h(string(av[6])+".hist",ios::binary);if(h){for(int l=0;l<2;l++)h.read((char*)hist[l].data(),NC*4);h.read((char*)vhist.data(),NC*4);h.read((char*)&it0,4);it0=max(0,it0-3);}}fprintf(stderr,"warm start, %d jobs new\n",(int)miss.size());pres=min(80.,.6*pow(1.22,it0));share=0;run(miss,false);}
+ else run(o,false);int bestc=INT_MAX,last=it0;vector<Res> best;double t1=el();
+ for(int it=1;it<=iters&&el()<lim;it++){pres=min(80.,.6*pow(1.22,it+it0));last=it+it0;vector<int> bad;int tot=0,fail=0;for(int j:o){mark(j,-1);int n=conflicts(j,true);mark(j,1);if(!R[j].ok)fail++;if(n||!R[j].ok)bad.push_back(j);tot+=n;}
   if(it>6)share=0;int sc=tot+fail*1000+(int)bad.size()*150;if(sc<bestc){bestc=sc;best=R;}if(it%5==1||bad.empty())fprintf(stderr,"%d t%.0f conflicts %d jobs %d unrouted %d\n",it,el(),tot,(int)bad.size(),fail);if(bad.empty())break;
   if(it>25||atoi(av[3])>1)shuffle(bad.begin(),bad.end(),rg);run(bad,false);}
+ {ofstream h(string(av[1])+".s"+av[3]+".hist",ios::binary);for(int l=0;l<2;l++)h.write((char*)hist[l].data(),NC*4);h.write((char*)vhist.data(),NC*4);h.write((char*)&last,4);}   // prices learned so far, for a warm start
  if(best.size()){for(int j=0;j<N;j++)mark(j,-1);R=best;for(int j=0;j<N;j++)mark(j,1);}
  if(bestc==0){pres=60;WH=1.;for(int rep=0;rep<2&&el()<lim*1.3;rep++)run(o,true);}
  int tot=0;for(int j=0;j<N;j++){mark(j,-1);int n=conflicts(j,false);mark(j,1);if(n||!R[j].ok)printf("X %s %d %d\n",J[j].name.c_str(),n,(int)R[j].ok);tot+=n;}

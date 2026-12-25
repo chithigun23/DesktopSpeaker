@@ -9,7 +9,7 @@ Do the steps in order. Write down each reading. **If a reading is outside its li
 - Bench supply, 0 to 20 V, with a current limit. Multimeter. Oscilloscope if you have one.
 - ST-LINK/V2 and the TC2050-IDC-NL cable. The cable has no legs: use Tag-Connect's clip, or hold it on by hand. Either Tag-Connect's TC2050-ARM2010 adapter, or six jumper wires:
 
-| TC2050 cable, J501 | Signal | ST-LINK/V2, 20-pin plug |
+| TC2050 cable, J4 | Signal | ST-LINK/V2, 20-pin plug |
 |---|---|---|
 | 1 | +3V3 | 1 (it only measures the voltage) |
 | 2 | SWDIO | 7 |
@@ -22,37 +22,38 @@ Do the steps in order. Write down each reading. **If a reading is outside its li
   - **Small USB-stick copies of the ST-LINK/V2 have a 10-pin plug with another order.** Never push the cable straight on. Go by the names printed on it: SWDIO, SWCLK, GND and RST. **Leave its 3.3 V and 5 V pins open**, because they put power out.
   - Update the ST-LINK with STM32CubeProgrammer first. One has worked with this chip's sister (STM32H523) before.
 - Three 4 to 8 ohm, 25 W resistors as dummy loudspeakers. Real loudspeakers come last.
-- The battery cable (8-way) with bare ends, a 10 k resistor joined between its pins 6 and 7, and the rocker with its cable.
+- The battery cable (9-way) with bare ends, a 10 k resistor joined between its pins 8 and 9, and the rocker with its cable.
 - A plain 5 V USB charger, a USB-C charger of 45 W or more, a computer.
 
 | Plug | Pins |
 |---|---|
-| J301 battery | plus: 1, 2, 5. Minus: 3, 4, 8. Thermistor: 6 and 7 |
-| J302 rocker | pole 1: 3 and 6 to 2 and 5. Pole 2: 4 to 1 |
-| J901 left, J902 right | plus 1, minus 2 |
-| J903 woofer | plus 1, minus 3, pin 2 empty |
+| J2 battery | plus: 1, 2, 3. Pin 4 empty. Minus: 5, 6, 7. Thermistor: 8 and 9 |
+| J3 rocker | pole 1: 1, 2, 3 to 4, 5, 6. Pole 2: 7 to 8 |
+| J6 left, J7 right | minus 1 and 2, plus 3 and 4 |
+| J8 woofer | minus 1 and 2, pin 3 empty, plus 4 and 5 |
+| J12 expansion | 1 data, 2 +3.3 V, 3 ground, 4 clock, 5 interrupt, 6 +5 V (only while the speaker is on). Leave it empty for these tests |
 
 **Never plug in USB while a bench supply stands in for the battery**, until step 5 says how. The charger pushes current into the "battery", and a bench supply can't take it.
 
 ## 1. Before any power
 
-1. Look at every fine-pitch part under magnification: U101, U201, U501, U901, U902, U1002. Look for bridges, and check pin 1 on every chip, diode and electrolytic capacitor.
+1. Look at every fine-pitch part under magnification: U1, U3, U7, U10, U11, U13. Look for bridges, and check pin 1 on every chip, diode and electrolytic capacitor.
 2. Resistance to ground, red probe on the net. None may be a short (below about 20 ohm, once the capacitors have charged):
 
 | Net | Where | Reading |
 |---|---|---|
-| SYS | large capacitors at L201, U901, U902 | |
-| Battery input | J301 pin 1 | |
-| +3V3 | J501 pin 1 | |
-| +5V | L402, the side away from U402 | |
-| +3V3A | U403 pin 5 | |
-| USB power | J101 | |
+| SYS | large capacitors at L1, U10, U11 | |
+| Battery input | J2 pin 1 | |
+| +3V3 | J4 pin 1 | |
+| +5V | L3, the side away from U5 | |
+| +3V3A | U6 pin 5 | |
+| USB power | J1 | |
 
-3. Each loudspeaker output: J901 1 to 2, J902 1 to 2, J903 1 to 3. No short, and no short to ground or SYS.
+3. Each loudspeaker output: J6 1 to 3, J7 1 to 3, J8 1 to 4. No short, and no short to ground or SYS.
 
 ## 2. Battery side, no firmware
 
-Loudspeakers off, USB unplugged. Bench supply to J301 (plus and minus as above): **15.0 V, limit 0.2 A**. Rocker off.
+Loudspeakers off, USB unplugged. Bench supply to J2 (plus and minus as above): **15.0 V, limit 0.2 A**. Rocker off.
 
 1. Supply on, rocker off: less than 1 mA. SYS stays near 0 V.
 2. Rocker on. The supply may sit at its limit for a moment, then fall below 20 mA.
@@ -90,7 +91,7 @@ Bench supply disconnected, rocker off. Same bench firmware.
 
 ## 5. Charging, with the real battery
 
-Do this only when the pack has arrived and its plug has been checked with a meter: pins 1, 2, 5 plus, pins 3, 4, 8 minus, nothing from 6 or 7 to any of them, and 9 to 11 k between 6 and 7 at 25 C.
+Do this only when the pack has arrived and its plug has been checked with a meter: pins 1, 2, 3 plus, pins 5, 6, 7 minus, nothing from 8 or 9 to any of them, and 9 to 11 k between 8 and 9 at 25 C.
 
 Don't leave it alone for the first full charge. Keep it on a surface that can't burn, with a way to pull the plug.
 
@@ -100,7 +101,7 @@ Don't leave it alone for the first full charge. Keep it on a surface that can't 
 4. USB-C charger. `source: 20000 mV ...`. Battery current climbs to about **2000 mA**, never above 2200. Check with the meter that the pack's voltage agrees within 1 %.
 5. Unplug and plug in again five times. Each time the log must show `plugged in` first and `source:` after it, and the charging current must climb again.
 6. Rocker off while charging: charging stops within a second and the light blinks blue. Rocker on: it carries on.
-7. After 15 minutes at 2 A: U201 and L201 below 80 C. The pack below 40 C.
+7. After 15 minutes at 2 A: U3 and L1 below 80 C. The pack below 40 C.
 8. The first charge goes to **16.64 V**, later ones to 16.40 V. It must stop by itself and go green. **If the pack passes 16.75 V, unplug.**
 
 ## 6. Amplifiers, into resistors
@@ -109,10 +110,10 @@ Pack unplugged. Keep charging off for these steps: `-DBENCH_CHARGE=0`. Power fro
 
 1. **Only the front amplifier first:** `-DBENCH_AMPS=1` is the front pair alone, `2` the woofer alone, `3` both. Start with 1.
 2. Button on. After about a second: `output: speakers`, and no `amp` line. Each output: less than 30 mV DC across the resistor.
-3. Now `2`. **This is the step that can destroy U902.** The firmware reads the parallel mode back before it lets the chip start. If the log says `amp 1: output mode did not hold`, stop. Watch the supply: more than 0.3 A without sound means off, at once.
+3. Now `2`. **This is the step that can destroy U11.** The firmware reads the parallel mode back before it lets the chip start. If the log says `amp 1: output mode did not hold`, stop. Watch the supply: more than 0.3 A without sound means off, at once.
 4. Then `3`. Play a 1 kHz tone from a phone into the aux input, at the start-up volume. The front outputs carry it, the woofer output almost nothing. At 60 Hz it is the other way round.
 5. Turn up slowly with the supply limit at 4 A. Limits with a sine wave: front no more than **7.2 V RMS**, woofer no more than **8 V RMS**, at any volume and frequency.
-6. After 5 minutes loud: U901, U902 and the six coils below 90 C.
+6. After 5 minutes loud: U10, U11 and the six coils below 90 C.
 7. Lower the supply slowly from 15 V. Below 13.2 V the loudest level falls. Below 12.0 V for 5 s, or 11.2 V at once, the speaker goes off.
 
 ## 7. Headphones
@@ -142,7 +143,7 @@ Sleep current, input current at 5 V, charge current and stop voltage, 4.4 mm soc
 ST's own loader is built into the MCU and works on its USB pins (AN2606, section 57). It loads a program, but shows no log, so this list can't be followed with it alone. Use it to update a tested board, or to rescue one whose firmware hangs.
 
 1. Battery and bench supply disconnected, everything unplugged, no debugger on the cable.
-2. TC2050 cable on J501. At its free end, join pin 7 (BOOT0) to pin 1 (+3V3) with a jumper wire. Pins 3 and 5 between them are ground: don't touch them.
+2. TC2050 cable on J4. At its free end, join pin 7 (BOOT0) to pin 1 (+3V3) with a jumper wire. Pins 3 and 5 between them are ground: don't touch them.
 3. Plug USB into the computer. It should find a new ST DFU device. Load `speaker.elf` with STM32CubeProgrammer, connection USB.
 4. Unplug, take the jumper off, plug in again.
 

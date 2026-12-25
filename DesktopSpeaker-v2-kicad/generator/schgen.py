@@ -93,6 +93,7 @@ class SymDef:
 
 
 class Part:
+    late = False     # numbered after all others, so adding it does not change their numbers. 2: after those
     def __init__(self, d, ref, x, y, rot):
         self.d, self.ref, self.x, self.y, self.rot = d, ref, x, y, rot
 
@@ -103,6 +104,8 @@ class Part:
 
 
 R0402, C0402, C0603 = "Resistor_SMD:R_0402_1005Metric", "Capacitor_SMD:C_0402_1005Metric", "Capacitor_SMD:C_0603_1608Metric"
+R0603 = "Resistor_SMD:R_0603_1608Metric"
+BIG = {"Battery", "MCU", "Radio", "Controls", "Aux_in", "Headphones"}     # 0603 parts on these sheets, easier to place by hand. The rest keep 0402: they must sit tight against a power chip
 C0805, C1206 = "Capacitor_SMD:C_0805_2012Metric", "Capacitor_SMD:C_1206_3216Metric"
 
 
@@ -156,7 +159,7 @@ class Sheet:
     def v(self, kind, value, x, ytop, a, b, gnd=False, **k):
         """vertical two-pin part, top pin at x,ytop on net a, bottom on net b"""
         libid = {"R": "Device:R", "C": "Device:C"}[kind]
-        k.setdefault("fp", {"R": R0402, "C": C0402}[kind])
+        k.setdefault("fp", ({"R": R0603, "C": C0603} if self.name in BIG else {"R": R0402, "C": C0402})[kind])
         if kind == "C":   # the capacitor symbol is wider than the resistor
             k.setdefault("rp", (x + 1.1, ytop + 1.1, "left"))
             k.setdefault("vp", (x + 1.1, ytop + 1.9, "left"))

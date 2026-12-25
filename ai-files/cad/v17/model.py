@@ -326,12 +326,16 @@ def pack(size=None):
 def plugs():
     """cable plugs on the board and the room their wires need to bend (keep-out)"""
     z0 = P.BZ + P.BT; out = OrderedDict()
-    for n, a, b, h in (('J903_woofer', 24.67, 37.33, 5.6), ('J901_speaker', 48.67, 58.33, 5.6), ('J902_speaker', 63.67, 73.33, 5.6)):
+    for n, a, b, h in (('J8_woofer', 22.2, 36.2, 5.6), ('J6_speaker', 47.5, 59.5, 5.6), ('J7_speaker', 62.5, 74.5, 5.6)):
         out['Plug_' + n] = val(box(P.bx(b), P.bx(a), P.BY0 - 7.7, P.BY0 - .02, z0 - .3, z0 + h))
         out['Bend_' + n] = val(box(P.bx(b), P.bx(a), P.BY0 - 17.7, P.BY0 - 7.71, z0, z0 + h))
-    for n, a, b, h in (('J301_battery', 9.62, 25.78, 8.8), ('J302_rocker', 27.12, 40.28, 8.8)):
+    for n, a, b, h in (('J2_battery', 8.1, 30.1, 5.6),):
         out['Plug_' + n] = val(box(P.BX0 + .02, P.BX0 + 7.7, P.by(a), P.by(b), z0 - .3, z0 + h))
         out['Bend_' + n] = val(box(P.BX0 + 7.71, P.BX0 + 17.7, P.by(a), P.by(b), z0, z0 + h))
+    # upright plugs: 3 mm more than the header, then 3 mm for the wires (assumed). Expansion and microphone only when something is connected
+    for n, x0, x1, y0, y1 in (('J3_rocker', 2.3, 22.3, 36.4, 41.4), ('J12_expansion', 38.2, 43.2, 1.2, 17.2), ('J13_microphone', 37.1, 42.1, 29.0, 47.0)):
+        out['Plug_' + n] = val(box(P.bx(x1), P.bx(x0), P.by(y0), P.by(y1), z0 + 8.7, z0 + 11.6))
+        out['Bend_' + n] = val(box(P.bx(x1), P.bx(x0), P.by(y0), P.by(y1), z0 + 11.61, z0 + 14.6))
     return out
 
 def cord():
@@ -352,7 +356,7 @@ def socket_seals():
     """soft closed-cell foam stuck to the inside of the two plates; each hole is punched slightly small and grips the socket's nose"""
     zb = P.BZ + P.BT + .1; o = OrderedDict()
     o['Seal_6.35mm'] = val(box(XE - 1.9, XE - 1.1, P.by(41.4), P.by(56.6), zb, P.BZ + 14.2).cut(cylx(5.65, Y635, Z635, -90, 0)))
-    o['Seal_4.4mm'] = val(box(XE - .95, XE - .05, P.by(31.9), P.by(39.9), zb, P.BZ + 8.0).cut(cylx(3.3, Y44, Z44, -90, 0)))
+    o['Seal_4.4mm'] = val(box(XE - .95, XE - .05, P.by(P.HP44_Y - 4), P.by(P.HP44_Y + 4), zb, P.BZ + 8.0).cut(cylx(3.3, Y44, Z44, -90, 0)))
     o['Seal_3.5mm'] = val(box(XE - 1.5, XE - .9, Y35 - 6.0, Y35 + 6.0, zb, P.BZ + 7.0).cut(cylx(3.05, Y35, ZPJ, -90, 0)))
     o['Seal_aux'] = val(box(XA - 6.0, XA + 6.0, YE + .9, YE + 1.5, zb, P.BZ + 7.0).cut(cyly(3.05, XA, ZPJ, 140, 170)))
     o['Seal_usb_button'] = val(box(XB - 5.0, XU + 7.5, YE + .1, YE + .95, P.BZ, P.BZ + 7.5).cut(box(XU - 4.6, XU + 4.6, 140, 170, P.BZ + 1.0, P.BZ + 4.95)).cut(cyly(1.25, XB, ZBTN + .3, 140, 170)))

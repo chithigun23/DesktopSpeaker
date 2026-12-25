@@ -43,7 +43,14 @@
    "ok": true
   },
   {
-   "step": "6b battery and rocker plugs pushed in from the side",
+   "step": "6b battery plug pushed in from the side",
+   "positions": 31,
+   "worst_mm3": 0.0,
+   "at": null,
+   "ok": true
+  },
+  {
+   "step": "6c rocker, expansion and microphone plugs pushed in from above",
    "positions": 31,
    "worst_mm3": 0.0,
    "at": null,

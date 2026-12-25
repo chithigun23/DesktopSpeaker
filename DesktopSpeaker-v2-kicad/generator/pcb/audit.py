@@ -19,7 +19,7 @@ for l in ("F", "I1", "I2", "B"):
     print(f"ground on {l}: {len(n)} areas, {sum(a for _, a, _ in n):.0f} mm2; without a via: {[x for x in n if not x[0]]}; one via only: {sum(x[0] == 1 for x in n)}")
 # ---- fast and quiet lines on the bottom above the SYS area of the third layer (their return path)
 sys_ = unary_union([Polygon(z["poly"], z["holes"]).buffer(0) for z in D["zones"] if z["l"] == "I2" and z["net"] != "GND"]); gi2 = unary_union([Polygon(z["poly"], z["holes"]).buffer(0) for z in D["zones"] if z["l"] == "I2" and z["net"] == "GND"]); gi1 = unary_union([Polygon(z["poly"], z["holes"]).buffer(0) for z in D["zones"] if z["l"] == "I1"])
-FAST = r"I2S|USB_D|HSE_"; ANA = r"/Headphones/(BUF|FIN|BIN|BB|DAC|HP_|HPN|FBN)|/Aux_in|C80[13]-Pad1|ILIM|PROG|NTC|BATP|U40[12]-FB"
+FAST = r"I2S|USB_D|HSE_"; ANA = r"USB_D|I2S|/Headphones/(BUF|FIN|BIN|BB|DAC|HP_|HPN|FBN)|/Aux_in|C7[24]-Pad1|ILIM|PROG|NTC|BATP|U[45]-FB"
 over, nog = defaultdict(float), defaultdict(float)
 for t in T:
     if re.search(FAST + "|" + ANA, t["net"]):

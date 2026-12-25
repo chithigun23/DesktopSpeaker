@@ -45,18 +45,21 @@ def amp(s, x, y, tag, i2s, mono):
         s.w((x + 13, y0), (x + 20, y0), (x + 20, yl), (x + 23.5, yl)); s.coil("10uH", x + 25, yl, net, out, **COIL)
         s.w((x + 26.5, yl), (x + 38, yl)); s.v("C", "680nF 50V", x + 31, yl, out, "GND", gnd=True, fp=C0805, note="X7R")
 
-    def plug(name, a, b, ya, yb, yc, n=2):
-        """a: speaker plus, always pin 1. b: minus, the last pin. n: 3 for the woofer, so its cable does not fit a small speaker's plug"""
-        j = s.sym(f"Connector_Generic:Conn_01x0{n}", "J", name, x + 43, yc, mpn=f"43650-0{n}00", fp=f"Connector_Molex:Molex_Micro-Fit_3.0_43650-0{n}00_1x0{n}_P3.00mm_Horizontal", note=f"Micro-Fit 3.0, not Micro-Lock: a 4 ohm speaker can take more than the 3 A its contacts allow. Housing 43645-0{n}00, crimps 43030-0007" + (". 3-way so it cannot be swapped with a small speaker" if n == 3 else ""), rp=(x + 44.5, yc - 0.3, "left"), vp=(x + 44.5, yc + 0.5, "left"))
-        pins(s, j, **{a: 1, b: n}); y1, y2 = j.p(1)[1], j.p(n)[1]
-        if n == 3:
-            s.nc(j, 2)
-        s.w((x + 38, ya), (x + 38, y1), (x + 41, y1)); s.w((x + 38, yb), (x + 38, y2), (x + 41, y2))
+    def plug(name, a, b, ya, yb, yc, n=4):
+        """a: speaker plus, always the last two pins. b: minus, pins 1 and 2. n: 5 for the woofer, so its cable does not fit a small speaker's plug"""
+        j = s.sym(f"DS2:505578-0{n}71", "J", name, x + 43, yc, mpn=f"505578-0{n}71", fp=f"DS2:Molex_Micro-Lock_Plus_505578-0{n}71_1x0{n}-1MP_P2.00mm_Horizontal", note=f"Micro-Lock Plus 2.0 mm, 3.0 A at most per contact. Two contacts per wire: {'2.0' if n == 5 else '1.5'} A each at worst. Housing 505570-0{n}01, crimps 505572-1000, 22 AWG, not thinner" + (". 5-way so it cannot be swapped with a small speaker" if n == 5 else ""), rp=(x + 44.5, yc - 0.3, "left"), vp=(x + 44.5, yc + 0.5, "left"))
+        pins(s, j, **{a: (n - 1, n), b: (1, 2)}); s.pin("GND", j, "MP"); s.gnd(*j.p("MP"))
+        if n == 5:
+            s.nc(j, 3)
+        for y0, group in ((ya, (n, n - 1)), (yb, (1, 2))):      # the symbol has its last pin at the top
+            s.w((x + 38, y0), (x + 38, j.p(group[1])[1]))
+            for k in group:
+                s.w((x + 38, j.p(k)[1]), j.p(k))
 
     if mono:
         s.w((x + 20, y - 8), (x + 20, y - 6)); s.w((x + 13, y - 8), (x + 20, y - 8)); s.w((x + 20, y + 2), (x + 20, y + 4)); s.w((x + 13, y + 2), (x + 20, y + 2))
         leg(N("OP"), "SPK_W_P", y - 6, y - 6); leg(N("ON"), "SPK_W_N", y + 4, y + 4)
-        plug("WOOFER", "SPK_W_P", "SPK_W_N", y - 6, y + 4, y - 2, 3)
+        plug("WOOFER", "SPK_W_P", "SPK_W_N", y - 6, y + 4, y - 2, 5)
     else:
         leg(ap, "SPK_L_P", y - 8, y - 13); leg(am, "SPK_L_N", y - 6, y - 6); plug("LEFT", "SPK_L_P", "SPK_L_N", y - 13, y - 6, y - 11)
         leg(bp, "SPK_R_P", y + 2, y + 2); leg(bm, "SPK_R_N", y + 4, y + 9); plug("RIGHT", "SPK_R_P", "SPK_R_N", y + 2, y + 9, y + 6)
@@ -68,7 +71,7 @@ def _(s):
                  "The crossover and EQ run in the MCU, and each chip checks its own clocks, temperature and current.")
     s.text(60, 10.6, "Left and right: stereo, one bridge per speaker", 1.6, True)
     amp(s, 62, 36, "F", "I2S2", False)
-    s.text(110, 60.6, "Speaker plugs: plus is pin 1 on all three, so LEFT and RIGHT cables are the same.\nThe woofer plug has 3 ways, so its cable cannot go into a small speaker's plug.")
+    s.text(110, 60.6, "Speaker plugs: minus is pins 1 and 2 and plus the last two pins on all three, so LEFT and RIGHT cables are the same.\nTwo contacts share each wire's current. The woofer plug has 5 ways, so its cable cannot go into a small speaker's plug.")
     s.text(8, 98, "WARNING for the firmware: the woofer chip starts in stereo mode, which would short its two halves together.\nSet PBTL (register 0x02, bit 2) and read it back before it leaves deep sleep, and again after every\nPDN or supply reset.")
     s.text(60, 60.6, "Woofer: both halves in parallel (PBTL)", 1.6, True)
     amp(s, 62, 87, "W", "I2S1", True)
@@ -91,7 +94,7 @@ def _(s):
     s.w((25, 34), (23, 34), (23, 38)); s.gnd(23, 38)
     s.w((29, 37), (31, 37)); s.gnd(30, 37)
     s.w((29, 24), (31, 24)); s.w((30, 24), (30, 16), (60, 16)); pwr(s, "+3V3A", 30, 16)
-    for i, (v, f) in enumerate([("100nF 16V", C0402)] * 3 + [("10uF 10V", C0603)] * 2):
+    for i, (v, f) in enumerate([("100nF 16V", C0603)] * 3 + [("10uF 10V", C0603)] * 2):
         s.v("C", v, 36 + 6 * i, 16, "+3V3A", "GND", gnd=True, fp=f, note="X7R, one at each supply pin" if i < 3 else "X5R")
     s.tag("DAC_L", 40, 26, 35); s.tag("DAC_R", 40, 27, 35)
     s.w((35, 29), (38, 29)); s.w((35, 32), (38, 32)); s.v("C", "2.2uF 10V", 38, 29, "CAPP", "CAPM", fp=C0603, note="X7R")
@@ -142,12 +145,12 @@ def _(s):
     for n, x in (("HPN_LN", 94), ("HPN_RN", 103)):
         s.tag(n, x - 5, 101, x); s.v("R", "10k", x, 101, n, "GND", gnd=True, note="Holds the line at 0 V while the relay is open")
     relay_stage(s, 80, ("LN", "RN"), "HPN", "Balanced output: inverted copies", True)
-    b = s.sym("DS2:GT-3321667P-01", "J", "4.4 mm BALANCED", 149, 79, mpn="GT-3321667P-01", note="For the HD 660S2's 4.4 mm plug. LCSC C2762984. Pins 9 and 10 are a switch of their own: firmware learns whether it opens or closes with a plug. Its pins are 0.8 mm long, so they end inside the board: paste from the top, then solder into the slots from below", rp=(144, 70.4, "left"), vp=(144, 71.2, "left"))
-    pins(s, b, HP_L=(7, 8), HPN_LN=6, HP_R=(4, 5), HPN_RN=(2, 3), GND=(1, 9, 11), BAL_DET=10)
-    for n, ps in (("HP_L", (8, 7)), ("HPN_LN", (6,)), ("HP_R", (5, 4)), ("HPN_RN", (3, 2)), ("BAL_DET", (10,))):
+    b = s.sym("DS2:PJ-4R001A-5NGD01", "J", "4.4 mm BALANCED", 149, 79, mpn="PJ-4R001A-5NGD01", note="For the HD 660S2's 4.4 mm plug. LCSC C56143704. Pins 9 and 10 are a switch of their own: firmware learns whether it opens or closes with a plug. Its pins are 2.1 mm long and come out under the board, so it is soldered from below with an iron", rp=(144, 70.4, "left"), vp=(144, 71.2, "left"))
+    pins(s, b, HP_L=(11, 12), HPN_LN=(4, 8), HP_R=(3, 7), HPN_RN=(2, 6), GND=(1, 5, 9), BAL_DET=10)
+    for n, ps in (("HP_L", (11, 12)), ("HPN_LN", (4, 8)), ("HP_R", (3, 7)), ("HPN_RN", (2, 6)), ("BAL_DET", (10,))):
         for p in ps:
             x, y = b.p(p); s.tag(n, x - 3, y, x)
-    for p in (9, 1, 11):
+    for p in (9, 1, 5):
         x, y = b.p(p); s.gnd_side(x, y, right=True)
     s.w((141, 90), (148, 90)); s.port("BAL_DET", 148, 90, "r", "output")
     s.v("R", "100k", 141, 87, "+3V3A", "BAL_DET", note="For the socket's switch, pins 9 and 10"); pwr(s, "+3V3A", 141, 87)

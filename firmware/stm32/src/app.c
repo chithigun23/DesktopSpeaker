@@ -75,7 +75,13 @@ static void out_change(out_t to) {
     }
     say("output: %s", to == OUT_PHONES ? "headphones" : to == OUT_SPEAKERS ? "speakers" : "none");
 }
-static bool balanced_in(void) { return BAL_DET_PLUGGED >= 0 && pin_get(BAL_DET) == (BAL_DET_PLUGGED == 1); }
+// The other two sockets have a filter on the board. This one is read every 10 ms and must stay the same for 200 ms
+static bool balanced_in(void) {
+    static bool is; static int n;
+    bool now = BAL_DET_PLUGGED >= 0 && pin_get(BAL_DET) == (BAL_DET_PLUGGED == 1);
+    if (now == is) n = 0; else if (++n >= 20) { is = now; n = 0; }
+    return is;
+}
 
 // ---- on and off ----
 static float source_watts(void) { return a.plugged && a.c.power_good ? a.src.mv * (float)a.src.ma * 0.8e-6f : 0; }
@@ -216,9 +222,9 @@ static void tick_10(void) {
     }
     // the sockets' switches settle in 0.5 s, and only have their supply while the speaker is on
     if (now_ms() - a.t_on < 1000) return;
-    bool j35 = pin_get(HP35_DET), full = pin_get(HP635_DET) || balanced_in();
-    out_t to = j35 || full ? OUT_PHONES : OUT_SPEAKERS;
-    dsp_headphone_limit(j35 ? HP_35_LIMIT_DB : 0);
+    bool j35 = pin_get(HP35_DET), bal = balanced_in(), full = pin_get(HP635_DET);
+    out_t to = j35 || full || bal ? OUT_PHONES : OUT_SPEAKERS;
+    dsp_headphone_limit(bal ? HP_BAL_LIMIT_DB : j35 ? HP_35_LIMIT_DB : 0);
     if (to != a.out) out_change(to);
     if (a.out == OUT_PHONES && !pin_get(HP_RELAY) && now_ms() - a.t_out > HP_SETTLE_MS) { pin_set(HP_RELAY, true); wait_ms(10); dsp_output(SOUND_HEADPHONES); }
 }

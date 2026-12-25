@@ -97,8 +97,8 @@
     ],
     "source": "Built from GCT drawing USB4080 rev A4, 14/10/24; small undimensioned details scaled from the drawing"
   },
-  "Molex_Micro-Fit_3.0_43045-0800_2x04_P3.00mm_Horizontal": {
-    "file": "Molex_Micro-Fit_43045-0800.step",
+  "Jack_4.4mm_G-Switch_PJ-4R001A-5NGD01": {
+    "file": "G-Switch_PJ-4R001A-5NGD01.step",
     "offset": [
       0,
       0,
@@ -109,10 +109,10 @@
       0,
       0
     ],
-    "source": "Built by micro_fit.py from the Molex drawings SD-43045-001 rev H1 and SD-43650-001 rev D8 (ai-files/datasheets). Corners simplified"
+    "source": "Built from G-Switch's drawing PJ-4R001A-5NGD01 A0 by jack44.py"
   },
-  "Molex_Micro-Fit_3.0_43045-0600_2x03_P3.00mm_Horizontal": {
-    "file": "Molex_Micro-Fit_43045-0600.step",
+  "Molex_Micro-Lock_Plus_505578-0471_1x04-1MP_P2.00mm_Horizontal": {
+    "file": "Molex_Micro-Lock_Plus_505578-0471_1x04-1MP_P2.00mm_Horizontal.stpZ",
     "offset": [
       0,
       0,
@@ -123,10 +123,10 @@
       0,
       0
     ],
-    "source": "Built by micro_fit.py from the Molex drawings SD-43045-001 rev H1 and SD-43650-001 rev D8 (ai-files/datasheets). Corners simplified"
+    "source": "Chithi's kicad-library, built from Molex's drawing; not checked against a real plug"
   },
-  "Molex_Micro-Fit_3.0_43650-0200_1x02_P3.00mm_Horizontal": {
-    "file": "Molex_Micro-Fit_43650-0200.step",
+  "Molex_Micro-Lock_Plus_505578-0571_1x05-1MP_P2.00mm_Horizontal": {
+    "file": "Molex_Micro-Lock_Plus_505578-0571_1x05-1MP_P2.00mm_Horizontal.stpZ",
     "offset": [
       0,
       0,
@@ -137,10 +137,10 @@
       0,
       0
     ],
-    "source": "Built by micro_fit.py from the Molex drawings SD-43045-001 rev H1 and SD-43650-001 rev D8 (ai-files/datasheets). Corners simplified"
+    "source": "Chithi's kicad-library, built from Molex's drawing; not checked against a real plug"
   },
-  "Molex_Micro-Fit_3.0_43650-0300_1x03_P3.00mm_Horizontal": {
-    "file": "Molex_Micro-Fit_43650-0300.step",
+  "Molex_Micro-Lock_Plus_505578-0971_1x09-1MP_P2.00mm_Horizontal": {
+    "file": "Molex_Micro-Lock_Plus_505578-0971_1x09-1MP_P2.00mm_Horizontal.stpZ",
     "offset": [
       0,
       0,
@@ -151,10 +151,10 @@
       0,
       0
     ],
-    "source": "Built by micro_fit.py from the Molex drawings SD-43045-001 rev H1 and SD-43650-001 rev D8 (ai-files/datasheets). Corners simplified"
+    "source": "Chithi's kicad-library, built from Molex's drawing; not checked against a real plug"
   },
-  "Jack_4.4mm_G-Switch_GT-3321667P-01": {
-    "file": "G-Switch_GT-3321667P-01.step",
+  "Molex_Micro-Lock_Plus_505575-0671_1x06-1MP_P2.00mm_Vertical": {
+    "file": "Molex_Micro-Lock_Plus_505575-0671_1x06-1MP_P2.00mm_Vertical.stpZ",
     "offset": [
       0,
       0,
@@ -165,6 +165,34 @@
       0,
       0
     ],
-    "source": "Built by jack44.py from G-Switch's drawing C-GT03321667P-01 (ai-files/datasheets)"
+    "source": "Chithi's kicad-library, built from Molex's drawing; not checked against a real plug"
+  },
+  "Molex_Micro-Lock_Plus_505575-0771_1x07-1MP_P2.00mm_Vertical": {
+    "file": "Molex_Micro-Lock_Plus_505575-0771_1x07-1MP_P2.00mm_Vertical.stpZ",
+    "offset": [
+      0,
+      0,
+      0
+    ],
+    "rotate": [
+      0,
+      0,
+      0
+    ],
+    "source": "Chithi's kicad-library, built from Molex's drawing; not checked against a real plug"
+  },
+  "Molex_Micro-Lock_Plus_505575-0871_1x08-1MP_P2.00mm_Vertical": {
+    "file": "Molex_Micro-Lock_Plus_505575-0871_1x08-1MP_P2.00mm_Vertical.stpZ",
+    "offset": [
+      0,
+      0,
+      0
+    ],
+    "rotate": [
+      0,
+      0,
+      0
+    ],
+    "source": "Chithi's kicad-library, built from Molex's drawing; not checked against a real plug"
   }
 }
