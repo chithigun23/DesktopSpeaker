@@ -1,6 +1,6 @@
 # Microphone board for the desktop speaker
 
-v1.0, 20 x 17.75 mm, 2 layers, 1.0 mm. Plugs into J13 of the speaker board. Why and how: `../ai-files/reports/mic-board-2026-12-25.md`. Not ordered or built.
+v1.0, 20.8 x 17.75 mm, 2 layers, 1.0 mm. Plugs into J13 of the speaker board. Why and how: `../ai-files/reports/mic-board-2026-12-25.md`. Not ordered or built.
 
 The schematic and the board are drawn by `generator/`, so a change made in KiCad is lost at the next build:
 

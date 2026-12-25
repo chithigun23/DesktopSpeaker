@@ -29,6 +29,8 @@ for name, s in (("DMM-4026-B-I2S-R", symbol()), ("505578-0771", plug())):
 
 # ---- plug footprint
 t = (DOCS / f"footprints/Molex.pretty/{PLUG}.kicad_mod").read_text(encoding="utf-8").replace("${MY_KICAD_LIB}/3dmodels/Molex.3dshapes/", "${KIPRJMOD}/lib/3d/")
+# the printed outline behind the side tabs is left out: it would cross the board's bare border, and the board edge shows the same line
+t, cut = re.subn(r'\n\t\(fp_line\n(?:\t\t.*\n)+?\t\)', lambda m: "" if '"F.SilkS"' in m[0] and max(float(y) for y in re.findall(r"\((?:start|end) \S+ (\S+)\)", m[0])) > 5.5 else m[0], t); assert cut >= 10
 (MIC / f"lib/MIC.pretty/{PLUG}.kicad_mod").write_text(t, encoding="utf-8", newline="\n"); shutil.copy(DOCS / f"3dmodels/Molex.3dshapes/{PLUG}.stpZ", MIC / "lib/3d")
 
 # ---- microphone footprint, seen from the parts side: the data sheet's bottom view mirrored. Origin = middle of the body, sound hole at (0, 1)

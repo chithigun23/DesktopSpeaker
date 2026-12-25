@@ -199,7 +199,7 @@ def shell():
     # microphone board: two screw posts, a pad for the gasket round the sound hole, and a rib under the board's rear edge
     for x, y in MIC_SCR:
         s = s.union(cyl(3.0, x, y, P.MIC_Z, P.ZTOP_IN + .5))
-    s = s.union(cyl(P.MIC_GASKET[0], *MIC_PORT, P.MIC_Z + P.MIC_GASKET[2], P.ZTOP_IN + .5)).union(box(P.MIC_X0 + 4, P.MIC_X0 + 16, P.MIC_Y0 + P.MIC_D - .85, P.MIC_Y0 + P.MIC_D + .15, P.MIC_Z, P.ZTOP_IN + .5))
+    s = s.union(cyl(P.MIC_GASKET[0], *MIC_PORT, P.MIC_Z + P.MIC_GASKET[2], P.ZTOP_IN + .5)).union(box(P.MIC_X0 + 4.4, P.MIC_X0 + 16.4, P.MIC_Y0 + P.MIC_D - .85, P.MIC_Y0 + P.MIC_D + .15, P.MIC_Z, P.ZTOP_IN + .5))
     # ---- cuts
     for x, y in MIC_SCR:
         s = s.cut(cyl(P.M2_R, x, y, P.MIC_Z - 1, P.MIC_Z + P.M2_L + .7))
@@ -353,7 +353,7 @@ def mic():
         b = s.BoundingBox(); out['Mic_PCB' if b.xlen > 19 and b.ylen > 16 and b.zlen < 1.2 else 'Mic_part_%d' % i] = s.rotate(V(), V(1, 0, 0), 180).translate(V(P.MIC_X0, P.MIC_Y0, P.MIC_Z))
     a, b, t = P.MIC_GASKET; out['Seal_mic'] = val(cyl(a, *MIC_PORT, P.MIC_Z, P.MIC_Z + t).cut(cyl(b, *MIC_PORT, P.MIC_Z - 1, P.MIC_Z + 2)))
     z, y = P.MIC_Z - P.MIC_T, P.MIC_Y0 + P.MIC_D
-    out['Plug_mic_board'] = val(box(P.MIC_X0 + 1, P.MIC_X0 + 19, y + .02, y + 7.7, z - 5.6, z + .3)); out['Bend_mic_board'] = val(box(P.MIC_X0 + 1, P.MIC_X0 + 19, y + 7.71, y + 17.7, z - 5.6, z))
+    out['Plug_mic_board'] = val(box(P.MIC_X0 + 1.4, P.MIC_X0 + 19.4, y + .02, y + 7.7, z - 5.6, z + .3)); out['Bend_mic_board'] = val(box(P.MIC_X0 + 1.4, P.MIC_X0 + 19.4, y + 7.71, y + 17.7, z - 5.6, z))
     return out
 
 def cord():

@@ -99,10 +99,10 @@ PL_FL, PL_FOAM, PL_REB = 2.0, 0.5, 1.0     # flange, foam squeezed, how deep the
 FOOT_H = 12.0                 # [C] printed TPU foot
 
 # ---- microphone board (optional), hangs under the shell's top, parts side down, plug to the rear. Seen from above its drawing is mirrored: X = MIC_X0 + x, Y = MIC_Y0 + y
-MIC_X0, MIC_Y0, MIC_Z = -7.9, 24.5, 76.5  # board corner (0,0); Z of its bare side
-MIC_W, MIC_D, MIC_T = 20.0, 17.75, 1.0     # as in DesktopSpeaker-mic-kicad/generator/board.py
-MIC_HOLES = [(2.2, 2.2), (17.8, 2.2)]
-MIC_PORT = (9.0, 3.1)
+MIC_X0, MIC_Y0, MIC_Z = -8.3, 24.5, 76.5  # board corner (0,0); Z of its bare side
+MIC_W, MIC_D, MIC_T = 20.8, 17.75, 1.0     # as in DesktopSpeaker-mic-kicad/generator/board.py
+MIC_HOLES = [(2.6, 2.2), (18.2, 2.2)]
+MIC_PORT = (9.4, 3.1)
 MIC_GASKET = (3.6, 1.5, 1.0)               # outer and inner radius, squeezed thickness
 MIC_HOLE_R, MIC_SKIN = 1.0, 0.6            # sound hole, stopped short of the outside: drill the last bit open only when the microphone is fitted
 M2_R, M2_L = 1.6, 3.0                      # [A] M2 heat-set insert, 3 mm long, for a 3.2 mm hole

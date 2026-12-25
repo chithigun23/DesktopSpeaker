@@ -6,8 +6,8 @@ import pcbnew as P
 HERE = Path(__file__).resolve().parent; MIC = HERE.parent; NAME = "DesktopSpeaker-mic"; KI = Path("C:/Program Files/KiCad/10.0")
 sys.path.insert(0, str(MIC.parent / "DesktopSpeaker-v2-kicad/generator"))
 from schgen import parse
-W, H, R, T = 20.0, 17.75, 1.0, 1.0            # board, corner radius, thickness
-OX, OY = 50.0, 50.0; mm = P.FromMM; v = lambda x, y: P.VECTOR2I(mm(OX + x), mm(OY + y))
+A, Z, H, R, T = -.4, 20.4, 17.75, 1.0, 1.0      # left and right side of the board, depth, corner radius, thickness. 20.8 mm wide, so the bare border fits beside the plug's side tabs
+OX, OY = 50.0 - A, 50.0; mm = P.FromMM; v = lambda x, y: P.VECTOR2I(mm(OX + x), mm(OY + y))
 HOLES = [(2.2, 2.2), (17.8, 2.2)]; PORT = (9.0, 3.1); PLUG_Y = H - 7.65     # the plug sits at the edge exactly as the side plugs of the speaker board do
 PLACE = {"U1": (10, 3.1, 270), "J1": (10, PLUG_Y, 0), "R1": (4.9125, 5.8, None), "C1": (7.0, 2.6, 270), "C2": (5.4, 2.6, 270), "R2": (14.2, 4.4, None), "R3": (16.9, 5.5, None), "R4": (8.6, 6.6, None), "R5": (11.6, 6.6, None)}
 FIRST = {"R1": ("+3V3", "left"), "R2": ("SD_MIC", "up"), "R3": ("SD", "left"), "R4": ("SCK", "left"), "R5": ("WS", "right")}     # which net's pad points where
@@ -63,20 +63,21 @@ def shape(kind, *pts, layer=P.Edge_Cuts, w=.1):
 
 
 k = R * (1 - .5 ** .5)
-for a, c in (((R, 0), (W - R, 0)), ((W, R), (W, H - R)), ((W - R, H), (R, H)), ((0, H - R), (0, R))):
+for a, c in (((A + R, 0), (Z - R, 0)), ((Z, R), (Z, H - R)), ((Z - R, H), (A + R, H)), ((A, H - R), (A, R))):
     shape(P.SHAPE_T_SEGMENT, a, c)
-for a, m, c in (((0, R), (k, k), (R, 0)), ((W - R, 0), (W - k, k), (W, R)), ((W, H - R), (W - k, H - k), (W - R, H)), ((R, H), (k, H - k), (0, H - R))):
+for a, m, c in (((A, R), (A + k, k), (A + R, 0)), ((Z - R, 0), (Z - k, k), (Z, R)), ((Z, H - R), (Z - k, H - k), (Z - R, H)), ((A + R, H), (A + k, H - k), (A, H - R))):
     shape(P.SHAPE_T_ARC, a, m, c)
 
 
-# bare ground border, 0.5 mm wide, 0.32 mm from the edge, like the other boards. In front it stops at the plug. At the back the solder mask has one 0.3 mm break:
-# JLC reads a closed ring of mask opening as the board edge
-D = .57; E = D + (R - D) * (1 - .5 ** .5); STOP = PLUG_Y - 2.0; GAP = H / 2
+# bare ground border, 0.5 mm wide, 0.32 mm from the edge, all the way round both sides, like the other boards. The solder mask has one 0.3 mm break on each side, because
+# JLC reads a closed ring of mask opening as the board edge: in front it is hidden under the plug, at the back it is halfway down one side
+D = .57; E = D + (R - D) * (1 - .5 ** .5); a_, z_, r_ = A + D, Z - D, H - D
 for side, cu, mask in (("front", P.F_Cu, P.F_Mask), ("back", P.B_Cu, P.B_Mask)):
-    top = [("a", (D, R), (E, E), (R, D)), ("l", (R, D), (W - R, D)), ("a", (W - R, D), (W - E, E), (W - D, R))]
-    low = [("l", (W - D, R), (W - D, H - R)), ("a", (W - D, H - R), (W - E, H - E), (W - R, H - D)), ("l", (W - R, H - D), (R, H - D)), ("a", (R, H - D), (E, H - E), (D, H - R))]
-    legs = [("l", (D, R), (D, STOP)), ("l", (W - D, R), (W - D, STOP))]
-    for lay, parts in ((cu, top + (legs if side == "front" else low + [("l", (D, H - R), (D, R))])), (mask, top + (legs if side == "front" else low + [("l", (D, H - R), (D, GAP + .4)), ("l", (D, GAP - .4), (D, R))]))):
+    turns = [("a", (a_, R), (A + E, E), (A + R, D)), ("a", (Z - R, D), (Z - E, E), (z_, R)), ("a", (z_, H - R), (Z - E, H - E), (Z - R, r_)), ("a", (A + R, r_), (A + E, H - E), (a_, H - R))]
+    sides = [("l", (A + R, D), (Z - R, D)), ("l", (z_, R), (z_, H - R)), ("l", (Z - R, r_), (A + R, r_)), ("l", (a_, H - R), (a_, R))]
+    n = 2 if side == "front" else 3; (_, p, q) = sides[n]; g_ = (3.4, r_) if side == "front" else (a_, H / 2); u = (.4, 0) if side == "front" else (0, .4)      # .4 + .4 less two round ends of .25 = .3
+    broken = sides[:n] + sides[n + 1:] + [("l", p, (g_[0] + u[0], g_[1] + u[1])), ("l", (g_[0] - u[0], g_[1] - u[1]), q)]
+    for lay, parts in ((cu, turns + sides), (mask, turns + broken)):
         for k_, *pts in parts:
             s = shape(P.SHAPE_T_ARC if k_ == "a" else P.SHAPE_T_SEGMENT, *pts, layer=lay, w=.5)
             if lay == cu:
@@ -137,7 +138,7 @@ def zone(layer, pts, net=None):
 import math
 circle = lambda x, y, r: [(x + r * math.cos(math.radians(a)), y + r * math.sin(math.radians(a))) for a in range(0, 360, 15)]
 for l in LAY.values():
-    zone(l, [(.3, .3), (W - .3, .3), (W - .3, H - .3), (.3, H - .3)], short["GND"])
+    zone(l, [(A + .3, .3), (Z - .3, .3), (Z - .3, H - .3), (A + .3, H - .3)], short["GND"])
     for x, y in HOLES:
         zone(l, circle(x, y, 2.3)).SetZoneName("screw head")
 zone(P.F_Cu, circle(*PORT, .6)).SetZoneName("no copper inside the solder ring")

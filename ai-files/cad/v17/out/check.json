@@ -160,7 +160,7 @@
   "Wire bend room to anything but its plug": {
    "mm": 0.67,
    "a": "Bend_J8_woofer",
-   "b": "Mic_part_4"
+   "b": "Mic_part_6"
   },
   "Front drivers to the woofer box": {
    "mm": 0.9,
