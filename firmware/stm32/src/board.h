@@ -4,6 +4,8 @@
 #define PLL2_FRAC 1245u                 // 8 MHz x (49 + 1245/8192) / 8 = 49.152 MHz. One step is 2.48 ppm
 void board_init(void);
 void watchdog_feed(void);
+void pins_init(void);
+void pin_mode(GPIO_TypeDef *g, int n, uint32_t mode, bool od, uint32_t af, uint32_t speed);
 void pin_af(GPIO_TypeDef *g, int n, int af, bool od);
 void pin_float(GPIO_TypeDef *g, int n);
 void usb_poll(void);

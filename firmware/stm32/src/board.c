@@ -10,30 +10,6 @@ static bool crystal;
 void SysTick_Handler(void) { ms++; }
 uint32_t now_ms(void) { return ms; }
 
-// ---- pins ----
-typedef struct { GPIO_TypeDef *port; uint8_t n; enum { IN, OUT, OD } dir; bool start; } def_t;
-#define A_ GPIOA
-#define B_ GPIOB
-#define C_ GPIOC
-static const def_t def[PIN_COUNT] = {
-    [AMP_PDN_N] = { C_, 4, OUT, 0 }, [AMP_FAULT_N] = { C_, 5, IN }, [ESP_EN] = { C_, 7, OUT, 0 }, [CHG_CE_N] = { C_, 14, OUT, 0 },
-    [BTN_POWER_N] = { C_, 13, IN }, [LED_R_N] = { A_, 0, OD, 1 }, [LED_G_N] = { A_, 1, OD, 1 }, [LED_B_N] = { B_, 10, OD, 1 },
-    [PLUG_EVENT] = { A_, 2, IN }, [AUX_DET] = { A_, 3, IN }, [DAC_UNMUTE] = { A_, 4, OUT, 0 }, [HP_EN] = { A_, 5, OUT, 0 },
-    [ENC_A] = { A_, 6, IN }, [ENC_B] = { A_, 7, IN }, [EN_5V] = { A_, 8, OUT, 0 }, [BAL_DET] = { A_, 15, IN }, [BTN_ENC_N] = { B_, 0, IN },
-    [HP35_DET] = { B_, 1, IN }, [HP635_DET] = { B_, 2, IN }, [HP_RELAY] = { B_, 8, OUT, 0 },
-};
-void pin_set(pin_t p, bool high) { def[p].port->BSRR = 1u << (def[p].n + (high ? 0 : 16)); }
-bool pin_get(pin_t p) { return def[p].port->IDR >> def[p].n & 1; }
-static void pin_mode(GPIO_TypeDef *g, int n, uint32_t mode, bool od, uint32_t af, uint32_t speed) {
-    MODIFY_REG(g->AFR[n >> 3], 0xFu << (n & 7) * 4, af << (n & 7) * 4);
-    MODIFY_REG(g->OTYPER, 1u << n, (uint32_t)od << n);
-    MODIFY_REG(g->OSPEEDR, 3u << 2 * n, speed << 2 * n);
-    MODIFY_REG(g->PUPDR, 3u << 2 * n, 0);
-    MODIFY_REG(g->MODER, 3u << 2 * n, mode << 2 * n);
-}
-void pin_af(GPIO_TypeDef *g, int n, int af, bool od) { pin_mode(g, n, 2, od, (uint32_t)af, 1); }
-void pin_float(GPIO_TypeDef *g, int n) { pin_mode(g, n, 3, false, 0, 0); }
-
 // ---- clocks: 24 MHz crystal. PLL1 240 MHz core and 48 MHz USB, PLL2 49.152 MHz audio ----
 static bool wait_for(volatile uint32_t *r, uint32_t mask) { for (uint32_t n = 0; n < 400000; n++) if (*r & mask) return true; return false; }
 static bool clocks(void) {
@@ -187,10 +163,7 @@ void board_init(void) {
     RCC->APB3ENR |= RCC_APB3ENR_RTCAPBEN;
     MODIFY_REG(RCC->CCIPR4, RCC_CCIPR4_I2C1SEL | RCC_CCIPR4_I2C2SEL, 2u << RCC_CCIPR4_I2C1SEL_Pos | 2u << RCC_CCIPR4_I2C2SEL_Pos);
     (void)RCC->APB3ENR;
-    for (int p = 0; p < PIN_COUNT; p++) {                // level first, then direction
-        pin_set((pin_t)p, def[p].start);
-        pin_mode(def[p].port, def[p].n, def[p].dir == IN ? 0 : 1, def[p].dir == OD, 0, 0);
-    }
+    pins_init();
     PWR->DBPCR |= PWR_DBPCR_DBP;
     if (PWR->PMSR & PWR_PMSR_SBF) woke = PWR->WUSR;
     sleep_if_asked();

@@ -35,6 +35,24 @@ All numbers are in `src/config.h`, with the reason beside each.
 - **Woofer amplifier:** never leaves deep sleep unless its parallel mode reads back right.
 - **Loudspeakers:** voltage, cone travel and average power each have a limiter.
 
+## Saving battery
+
+- **Off and unplugged:** Standby, the chip's deepest sleep, with the watchdog stopped. About 4 uA for the chip and 65 uA for the whole board, calculated.
+- **Unused pins:** analog, without a pull, so a floating pin draws nothing. The list is `unused` in `src/pins.c`. A pin that gets a job must leave the list; `pins_test` checks that. ST's data sheet says most pins start that way, but B3 and B4 start as debug pins, B4 with its pull-up on. This helps while the speaker is on. In Standby the pins are off anyway.
+- **On:** the core sleeps between jobs, and unused parts of the chip have no clock.
+
+Left out until a board can be measured. The numbers are from ST's data sheet at 240 MHz, on the 3.3 V supply:
+
+| Idea | Saves at most | When it helps | Why not yet |
+|---|---|---|---|
+| Core at 150 MHz instead of 240 | 13 mA | speaker on | the sound calculation needs its time measured first |
+| Flash clock off while the core sleeps | 1.9 mA | speaker on | could disturb waking up |
+| USB clock off while unplugged | 0.6 mA | speaker on, on battery | could disturb plugging in again |
+| Second audio clock (PLL2) off without sound | under 1 mA | off but plugged in | no battery saved |
+| Sound buses and DMA clocks off without sound | 0.9 mA | off but plugged in | no battery saved |
+
+All of these together are about 0.06 W. The amplifiers and the 5 V supply probably use far more, so measure those first. Shortening the 15 minutes of silence before switching off may well save the most.
+
 ## Build
 
 GNU Arm compiler (ST's 14.3 works), CMake and Ninja. Set the compiler's folder once:
@@ -77,6 +95,12 @@ cmake --build firmware/stm32/build-tests
 firmware/stm32/build-tests/speaker_tests.exe
 ```
 
+```powershell
+firmware/stm32/build-tests/pins_test.exe
+```
+
+The first takes about 2 minutes. The second checks that every pin of the chip is either used or set to analog.
+
 `tests/test.c` is a pretend board: charger, amplifiers, USB-C chip and pins. It checks the hardware rules on every simulated millisecond. It knows only what the data sheets say.
 
 ## Files
@@ -86,7 +110,8 @@ firmware/stm32/build-tests/speaker_tests.exe
 | `app.c` | what the speaker does: power, charging, outputs, protection |
 | `charger.c`, `pd.c`, `amp.c` | one chip each |
 | `dsp.c` | crossover, limiters, volume, audio clock trim |
-| `board.c`, `audio_hw.c`, `usb.c` | the MCU |
+| `pins.c` | what each pin does at rest, and the list of unused pins |
+| `board.c`, `audio_hw.c`, `usb.c` | the rest of the MCU |
 | `third_party` | ST and ARM headers (Apache-2.0), TinyUSB 0.21 (MIT), unchanged |
 
 ## Not done yet
