@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desktop speaker</title>
+<link rel="stylesheet" href="style.css?v=@VER@">
+</head>
+<body>
+<main>
+<p class="back"><a href="/">Home</a></p>
+<h1>Desktop speaker</h1>
+<p class="lead">A battery speaker for the desk: two front speakers, a woofer that fires down, sound over USB-C or a cable, and headphone sockets strong enough for the HD&nbsp;660S2. Our own circuit boards, software and printed box.</p>
+<p>Updated @DATE@. This is the second design. The first one is kept <a href="v1/">on its old page</a>.</p>
+<div class="note hold"><p><b>On hold since 24 December 2026, to save money.</b> Both boards are finished and approved. Nothing has been ordered, built or measured.</p></div>
+<nav><a href="#model">3D model</a><a href="#status">Where it&rsquo;s at</a><a href="#does">What it does</a><a href="#diagram">Diagram</a><a href="#board">Speaker board</a><a href="#mic">Microphone board</a><a href="#power">Battery and power</a><a href="#phones">Headphones</a><a href="#box">Box</a><a href="#software">Software</a><a href="#cost">Cost</a><a href="#parts">Parts list</a><a href="#open">Still to do</a><a href="#files">Files</a></nav>
+<figure class="hero"><a href="img/front.jpg"><img src="img/front.jpg" alt="The speaker from the front left: a dark box with two round grilles, a volume knob on top and headphone sockets on the side"></a></figure>
+
+<h2 id="model">3D model</h2>
+<p>Drag to turn it, scroll or pinch to zoom.</p>
+<div id="view"><div id="viewmsg">Loading the 3D model (@MB@ MB)</div></div>
+<div class="ctl">
+<label>Take apart <input id="sa" type="range" min="0" max="100" value="0"><output id="oa">0 %</output></label>
+<label>Cut open <input id="sc" type="range" min="-85" max="85" value="85"><output id="oc">off</output></label>
+</div>
+<div class="btns"><button data-show="all" data-look="front" aria-pressed="true">Whole speaker</button><button data-show="open" data-look="front" aria-pressed="false">Shell off</button><button data-show="board" data-look="board" aria-pressed="false">Board only</button><button data-turn="rear">From behind</button><button data-turn="under">From below</button><button data-turn="top">From above</button><button id="home">Reset</button></div>
+
+<h2 id="status">Where it&rsquo;s at</h2>
+<div class="scroll"><table class="stack st"><thead><tr><th>Piece</th><th>State</th><th>Next, when the hold ends</th></tr></thead><tbody>
+<tr><td>Speaker board</td><td>Finished, v1.0. Remade and approved on 25 December. Order files ready.</td><td>Try real cable plugs on the full-size print, then order</td></tr>
+<tr><td>Microphone board</td><td>Finished, v1.0. Optional, for hands-free calls. Approved on 25 December.</td><td>Order it with the speaker board, or leave it out</td></tr>
+<tr><td>Box</td><td>Modelled in full. 0 overlaps, and every part can be put in.</td><td>Buy and measure the woofer before printing</td></tr>
+<tr><td>Battery pack</td><td>Specified. The quote request is written, not sent.</td><td>Choose who gets it</td></tr>
+<tr><td>Speaker software</td><td>Version 0.1. Tested on a PC only.</td><td>First power-up on a real board</td></tr>
+<tr><td>Bluetooth and calls</td><td>The parts are on the board. The software isn&rsquo;t written.</td><td>Write it after the first power-up</td></tr>
+</tbody></table></div>
+
+<h2 id="does">What it does</h2>
+<div class="scroll"><table class="stack st"><tbody>
+<tr><td>Sound in</td><td>USB-C from a computer, 3.5 mm cable. Bluetooth later.</td></tr>
+<tr><td>Speakers</td><td>Two Dayton Audio ND65-4 in front, one Tang Band W3-2052SC woofer firing down</td></tr>
+<tr><td>Headphones</td><td>6.35 mm, 4.4 mm balanced and 3.5 mm. Plugging in turns the speakers off.</td></tr>
+<tr><td>Power</td><td>Any USB-C charger up to 20 V. Battery about 72 Wh.</td></tr>
+<tr><td>Controls</td><td>Volume knob (press to mute), power button, one coloured light, and a battery switch for storage</td></tr>
+<tr><td>Size</td><td>163 x 156 x 82 mm, and 103 mm high with feet and knob</td></tr>
+<tr><td>Add-ons</td><td>A plug for later extras, such as a display or a remote, and one for the microphone</td></tr>
+</tbody></table></div>
+
+<h2 id="diagram">What connects to what</h2>
+<figure><div class="scroll">@DIAGRAM@</div><figcaption>Red is power, blue is sound and data. Dashed parts are optional or not in use yet.</figcaption></figure>
+<p>All sound passes through the processor as digital data. So the knob works for every source, and the processor splits the sound between the front speakers and the woofer.</p>
+
+<h2 id="board">Speaker board</h2>
+<p>100 x 90 mm, four layers, with all 306 parts on one side. The first design was 128 x 138 mm. The number stays v1.0 until a made board has been tested.</p>
+<div class="two"><figure><a href="img/board-top.png"><img src="img/board-top.png" alt="Top of the speaker board with all parts" loading="lazy"></a><figcaption>Top. Cable plugs along two edges, headphone sockets on the right, USB-C at the bottom.</figcaption></figure><figure><a href="img/board-bottom.png"><img src="img/board-bottom.png" alt="Bottom of the speaker board, tracks only" loading="lazy"></a><figcaption>Bottom. Tracks only, no parts.</figcaption></figure></div>
+<figure class="mid"><a href="img/board-view.png"><img src="img/board-view.png" alt="The speaker board seen at an angle" loading="lazy"></a></figure>
+<h3>Checks</h3>
+<div class="scroll"><table class="stack st"><tbody>
+<tr><td>Design rules</td><td>0 violations, 0 unconnected, 0 differences from the schematic</td></tr>
+<tr><td>3D models</td><td>All 306 parts have one</td></tr>
+<tr><td>Copper against current</td><td>The largest voltage drop is 43 mV, on the feed to the amplifiers at 6 A</td></tr>
+<tr><td>Ground</td><td>One unbroken ground layer, 1,131 vias</td></tr>
+<tr><td>Looked over</td><td>Two fresh reviewers checked the remade board. No wrong pins or shorts, and what they found was fixed or judged harmless.</td></tr>
+<tr><td>Finish</td><td>Green, ENIG (flat gold pads)</td></tr>
+</tbody></table></div>
+<h3>Plugs</h3>
+<p>All cables use Molex Micro-Lock Plus 2.0 mm plugs. Each has a different number of contacts, except the two front speakers, so a cable can&rsquo;t go in the wrong place. Use 22 AWG wire, not thinner, for the battery, switch and speakers.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Plug</th><th>For</th><th>Contacts</th><th>Board part</th><th>Cable housing</th></tr></thead><tbody>
+<tr><td>J2</td><td>Battery</td><td data-l="Contacts" class="n">9</td><td>505578-0971</td><td>505570-0901</td></tr>
+<tr><td>J3</td><td>Battery switch, upright</td><td data-l="Contacts" class="n">8</td><td>505575-0871</td><td>505570-0801</td></tr>
+<tr><td>J6, J7</td><td>Front speakers</td><td data-l="Contacts" class="n">4</td><td>505578-0471</td><td>505570-0401</td></tr>
+<tr><td>J8</td><td>Woofer</td><td data-l="Contacts" class="n">5</td><td>505578-0571</td><td>505570-0501</td></tr>
+<tr><td>J12</td><td>Add-ons, upright</td><td data-l="Contacts" class="n">6</td><td>505575-0671</td><td>505570-0601</td></tr>
+<tr><td>J13</td><td>Microphone, upright, not fitted</td><td data-l="Contacts" class="n">7</td><td>505575-0771</td><td>505570-0701</td></tr>
+</tbody></table></div>
+<p>Debugging uses the legless TC2050 cable with an ST-LINK/V2, the same as the other boards.</p>
+<div class="note"><p><b>Add-ons on J12:</b> their data lines must run on 3.3 V. A 5 V board can harm the amplifiers.</p></div>
+<h3>Building it by hand</h3>
+<p>One person can do it at home, but not with a soldering iron alone. It needs a stencil and a hot plate or small oven, then an iron for the plugs and sockets. <a href="reports/hand-assembly.html">Order of work</a>.</p>
+
+<h2 id="mic">Microphone board</h2>
+<p>A small board of our own for hands-free calls, 20.8 x 17.75 mm. It plugs into the speaker board and sits under the top of the box. Leaded HASL, with a silver border all the way round both sides.</p>
+<div class="two"><figure><a href="img/mic-top.png"><img src="img/mic-top.png" alt="Front of the microphone board with its silver border" loading="lazy"></a><figcaption>Front: microphone at the top, cable plug at the bottom.</figcaption></figure><figure><a href="img/mic-bottom.png"><img src="img/mic-bottom.png" alt="Back of the microphone board with the pin list, logo and version" loading="lazy"></a><figcaption>Back: pin list, logo and the sound hole. The short break in the border keeps JLCPCB from reading it as the board&rsquo;s edge.</figcaption></figure></div>
+<figure class="mid"><a href="img/microphone-section.png"><img src="img/microphone-section.png" alt="Cut through the top of the box at the microphone" loading="lazy"></a><figcaption>In the box. The sound hole stops 0.6 mm below the surface, so the box stays airtight. Drill it through only when fitting a microphone.</figcaption></figure>
+<ul><li>Microphone: PUI Audio DMM-4026-B-I2S-R.</li><li>0 rule violations, 0 unconnected, and it fits the box without touching anything.</li><li>Parts, plug and cable cost A$22.40. The bare boards aren&rsquo;t priced yet.</li><li>It does nothing until the software for calls is written.</li></ul>
+
+<h2 id="power">Battery and power</h2>
+<p>Four 21700 cells in series: 14.4 V, 5 Ah, about 72 Wh. The pack needs its own protection board that also balances the cells.</p>
+<div class="scroll"><table class="stack st"><thead><tr><th>What could go wrong</th><th>What stops it</th></tr></thead><tbody>
+<tr><td>Short circuit</td><td>A 10 A fuse, and the pack&rsquo;s own board</td></tr>
+<tr><td>Battery wired backwards</td><td>A transistor blocks it, as long as USB is unplugged. With USB in, only the fuse acts.</td></tr>
+<tr><td>Surge when switching on</td><td>A slow start, 0.6 A instead of tens of amps</td></tr>
+<tr><td>Too much from USB</td><td>The USB power chip cuts out, and a clamp holds the voltage</td></tr>
+<tr><td>Amplifiers drawing too much</td><td>The software keeps the battery current below 6 A</td></tr>
+</tbody></table></div>
+<p>An eFuse can&rsquo;t sit in the battery lead, because current flows both ways through it. Switched off, the board should draw about 65 uA, well under the goal of 100. That is calculated, not measured.</p>
+
+<h2 id="phones">Headphones</h2>
+<p>Made for the HD 660S2, at 300 ohm.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Socket</th><th class="n">Level</th><th class="n">Power into 300 ohm</th></tr></thead><tbody>
+<tr><td>6.35 mm and 3.5 mm</td><td class="n" data-l="Level">2.1 V</td><td class="n" data-l="Power">15 mW</td></tr>
+<tr><td>4.4 mm balanced</td><td class="n" data-l="Level">about 4 V</td><td class="n" data-l="Power">55 mW</td></tr>
+</tbody></table></div>
+<ul><li>These are what the circuit can do, calculated. Use one socket at a time.</li><li>The software keeps the 3.5 mm socket quieter, and limits the 4.4 mm one to 9 dB below the 6.35 mm one until it has been measured.</li><li>The 4.4 mm socket stays off for now, because its plug switch has to be checked on a real part first.</li></ul>
+
+<h2 id="box">Box</h2>
+<p>Printed in parts that fit the MK4S: a base with the woofer chamber and battery bay, a roof the board stands on, a shell over everything, and two connector plates.</p>
+<div class="two"><figure><a href="img/exploded.png"><img src="img/exploded.png" alt="The speaker taken apart" loading="lazy"></a><figcaption>Taken apart.</figcaption></figure><div>
+<figure><a href="img/shell-off.png"><img src="img/shell-off.png" alt="The speaker without its shell" loading="lazy"></a><figcaption>Shell off. Yellow blocks are the cable plugs.</figcaption></figure>
+<figure><a href="img/underside.png"><img src="img/underside.png" alt="The underside with the woofer guard and battery hatch" loading="lazy"></a><figcaption>Underside: woofer guard and vented battery hatch.</figcaption></figure></div>
+<figure><a href="img/section-woofer.png"><img src="img/section-woofer.png" alt="Cut through the woofer" loading="lazy"></a><figcaption>Cut through the woofer.</figcaption></figure><figure><a href="img/section-pack.png"><img src="img/section-pack.png" alt="Cut through the battery" loading="lazy"></a><figcaption>Cut through the battery.</figcaption></figure></div>
+<div class="scroll"><table class="stack st"><tbody>
+<tr><td>Fit</td><td>0 unintended overlaps. Every part goes in along its real path, and a screwdriver reaches every screw.</td></tr>
+<tr><td>Screws</td><td>29, plus 2 with the microphone</td></tr>
+<tr><td>Woofer chamber</td><td>0.41 litres, near the low end of the 0.40 to 0.55 wanted</td></tr>
+<tr><td>Front chamber</td><td>About 0.65 litres. The target of 0.8 isn&rsquo;t met, which costs about 0.6 dB of bass at 100 Hz.</td></tr>
+<tr><td>Battery pack</td><td>Ask for 44 x 44 x 80 mm or less</td></tr>
+<tr><td>Headphone plugs</td><td>Straight plugs only. The 4.4 and 3.5 mm sockets sit about 10.5 mm deep.</td></tr>
+</tbody></table></div>
+<div class="note hold"><p><b>Don&rsquo;t print it yet.</b> The woofer&rsquo;s sizes come from photos and shop tables, so measure a real one first. The battery&rsquo;s gas vent is an estimate, not a proof.</p></div>
+
+<h2 id="software">Software</h2>
+<p>Version 0.1 charges the battery, switches the speaker on and off, and plays USB and cable sound through the speakers or headphones. It is tested on a PC against pretend chips, and has never run on a board.</p>
+<div class="two"><div><h3>The light</h3><div class="scroll"><table><tbody>
+<tr><td>Green</td><td>On, or charged</td></tr><tr><td>Blue</td><td>On, headphones</td></tr><tr><td>Green, blinking</td><td>Muted</td></tr><tr><td>Orange</td><td>Charging</td></tr><tr><td>Blue, blinking</td><td>Plugged in, but the battery switch is off</td></tr><tr><td>Red for a few seconds</td><td>Not enough battery</td></tr><tr><td>Red, blinking</td><td>Fault</td></tr></tbody></table></div></div>
+<div><h3>By itself</h3><ul><li>Charges to 4.10 V per cell, which is easier on the battery than full. One charge in 21 goes higher to balance the cells.</li><li>Switches off after 15 minutes of silence on battery.</li><li>Sleeps after 5 seconds when off and unplugged.</li><li>Limits the speakers&rsquo; voltage, cone travel and average power.</li><li>Since 26 December, the chip&rsquo;s unused pins are switched off to save the battery.</li></ul>
+<h3>Not written yet</h3><ul><li>Bluetooth and calls</li><li>Updating over USB</li><li>Sound tuning, which needs a finished speaker to measure</li></ul></div></div>
+
+<h2 id="cost">Cost</h2>
+<p>In Australian dollars, for one speaker. Prices are from 24 and 25 December 2026 and probably leave out GST.</p>
+<div class="scroll narrow"><table><tbody>
+<tr><td>Board parts, plugs and battery switch</td><td class="n">@PARTS@</td></tr>
+<tr><td>Five bare boards, green</td><td class="n">41</td></tr>
+<tr><td>Stencil</td><td class="n">about 11</td></tr>
+<tr><td>Board delivery</td><td class="n">about 25</td></tr>
+<tr><td>Ready-crimped cable leads</td><td class="n">26</td></tr>
+<tr><td>Front speakers and woofer, without delivery</td><td class="n">120</td></tr>
+<tr><td><b>Priced so far</b></td><td class="n"><b>about @TOTAL@</b></td></tr>
+<tr><td>Battery pack</td><td class="n">no quote yet</td></tr>
+<tr><td>Screws, inserts, foam, plastic</td><td class="n">not priced</td></tr>
+<tr><td>Microphone, optional, without its bare board</td><td class="n">22</td></tr>
+</tbody></table></div>
+
+<h2 id="parts">Parts list</h2>
+<p>@LINES@ lines for one speaker board, its cables and the battery switch. All were in stock on 25 December. Check again before ordering.</p>
+<div class="note"><p><b>Watch:</b> the amplifier chip TAS5825MRHBR was down to 58 at LCSC, and the board needs two. LCSC C14663 (100 nF) has since run out: use C282519, or Mouser 603-CC603KRX7R9BB104.</p></div>
+<details><summary>Show all @LINES@ lines</summary><div class="scroll"><table class="parts"><thead><tr><th>Shop</th><th>Order number</th><th>Part</th><th>Maker</th><th>Used at</th><th class="n">Buy</th><th class="n">Total, A$</th><th class="n">Stock, 25 Dec</th></tr></thead><tbody>
+@ROWS@
+</tbody></table></div></details>
+
+<h2 id="open">Still to do</h2>
+<h3>To decide or buy, when the hold ends</h3>
+<ul><li><b>Woofer first.</b> It is a clearance item and may be gone. The second choice, Tang Band W3-2345S, needs a changed base.</li><li><b>Battery quote.</b> Suggested makers are LithoTop, CM Batteries and Keeppower. Ask them about the gas vent too.</li><li><b>Cable plugs.</b> Try real ones on the full-size print before ordering the board.</li></ul>
+<h3>To measure on the first board</h3>
+<ul><li>Voltage peak when the battery is plugged in, and the slow start</li><li>Current when switched off, after a day</li><li>Headphone output, and the 4.4 mm socket&rsquo;s plug switch</li><li>The sound data lines, with an oscilloscope</li></ul>
+
+<h2 id="files">Files</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>File</th><th>What it is</th><th class="n">Size</th></tr></thead><tbody>
+@FILES@
+</tbody></table></div>
+<h3>Reports</h3>
+<ul>
+@REPORTS@
+</ul>
+<p>The board&rsquo;s order files are on the desktop PC, in <b>JLC order - on hold</b>. They aren&rsquo;t here, so nobody orders from an old copy.</p>
+</main>
+<script src="lib/three.min.js"></script>
+<script src="lib/OrbitControls.js"></script>
+<script src="viewer.js?v=@VER@"></script>
+</body>
+</html>
